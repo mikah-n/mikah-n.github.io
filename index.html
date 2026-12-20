@@ -166,7 +166,7 @@ let me=JSON.parse(localStorage.getItem(KEY+'_s')||'{}'),pane,dirty=false,busy=fa
 
 // ---------- همگام‌سازی: pull → merge by id → push (فقط در صورت تغییر) ----------
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));dirty=true;sync()};
-function badge(s){const e=$('sb');e.className='chip '+(s==='ok'?'ok':s==='err'?'err':'');e.lastChild.textContent={ok:'زنده',err:'خطای اتصال',off:'محلی'}[s]}
+function badge(s,c){const e=$('sb');e.className='chip '+(s==='ok'?'ok':s==='err'?'err':'');e.lastChild.textContent={ok:'زنده',err:'خطای اتصال',off:'محلی',wait:'در حال اتصال…'}[s]+(c?' ('+c+')':'')}
 const sig=o=>[(o.logs||[]).length,(o.notifs||[]).length,(o.comments||[]).length,Object.keys(o.students||{}).length,(o.notifs||[]).filter(n=>n.read).length,(o.comments||[]).filter(c=>c.read).length].join();
 function mergeIn(r){
   const by=(a,b,f)=>{const m=new Map();[...a,...b].forEach(x=>m.set(x.id,m.has(x.id)?f(m.get(x.id),x):x));return[...m.values()]};
@@ -179,14 +179,15 @@ const cfg=()=>S.cfg.b&&S.cfg.k?S.cfg:CLOUD;
 let q=Promise.resolve();const sync=()=>(q=q.then(run,run));
 async function run(){
   const{b,k}=cfg();if(!b||!k){badge('off');return}
+  if(!primed)badge('wait');
   try{
     const u='https://api.jsonbin.io/v3/b/'+encodeURIComponent(b),h={'X-Master-Key':k};
-    const r=await fetch(u+'/latest',{headers:h,cache:'no-store'});if(!r.ok)throw r.status;
+    const r=await fetch(u+'/latest',{headers:h,cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw r.status;
     const rec=(await r.json()).record||{};
     const kl=new Set(S.logs.map(l=>l.id)),kc=new Set(S.comments.map(c=>c.id)),was=sig(S);
     mergeIn(rec);
     if(sig(S)!==sig(rec))dirty=true;
-    if(dirty){const p=await fetch(u,{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments})});if(!p.ok)throw p.status;dirty=false}
+    if(dirty){const p=await fetch(u,{method:'PUT',signal:AbortSignal.timeout(12000),headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments})});if(!p.ok)throw p.status;dirty=false}
     localStorage.setItem(KEY,JSON.stringify(S));badge('ok');
     if(primed){
       const fl=S.logs.filter(l=>!kl.has(l.id)&&l.by!=='adv'),fc=S.comments.filter(c=>!kc.has(c.id)&&c.code===me.code);
@@ -195,7 +196,7 @@ async function run(){
     }
     if(me.role&&(!primed||sig(S)!==was))render();
     primed=true;
-  }catch(e){badge('err')}
+  }catch(e){badge('err',e&&e.name?'زمان‌بر':e)}
 }
 setInterval(()=>{if(me.role&&!document.hidden)sync()},8000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='MOMENTUM | شتاب یادگیری';if(me.role)sync()}});
