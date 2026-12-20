@@ -156,7 +156,7 @@ const kpi=(i,c,k,v)=>`<div><span class="ic ${c}">${ic(i)}</span><span class="mut
 const LG={a:'M20 32L62 10V44Z',b:'M62 10L104 32L62 44Z',l:'M10 46L38 62V70L22 62V94L10 102Z',r:'M84 62L108 48V100L84 86Z',s:'M6 98C40 76 82 46 110 30C86 54 46 84 6 98Z',k:'M106 54h8l2 14h-12z'};
 $('mk').innerHTML=`<path d="${LG.a}" fill="currentColor"/><path d="${LG.b}" fill="currentColor" opacity=".78"/><path d="${LG.l}" fill="currentColor"/><path d="${LG.r}" fill="currentColor" opacity=".85"/><path d="${LG.s}" style="fill:var(--sw,url(#sw))"/><path d="M110 30V50" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="110" cy="29" r="3.2" fill="currentColor"/><path d="${LG.k}" fill="currentColor"/>`;
 function mark(x,X,Y,z,col,sw){x.save();x.translate(X,Y);x.scale(z,z);x.fillStyle=col;[['a',1],['b',.78],['l',1],['r',.85],['k',1]].forEach(([k,o])=>{x.globalAlpha=o;x.fill(new Path2D(LG[k]))});x.globalAlpha=1;x.fillStyle=sw;x.fill(new Path2D(LG.s));x.restore()}
-const CLOUD={b:'6b27974b1b791d55a1004e3c',k:'$2a$10$X0YAFOZtsj3aLryffK5RO.oVxbpfV36MVwsx8R9YG6k7hz2wISbu'};
+const CLOUD={b:'6b27974b1b791d55a1004e3c',k:'$2a$10$X0YAFOZtsj3aLryffK5RO.oVxbpfV36MVwsx8R9YG6k7hz2wISbu.'};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0));
 function setTh(t){document.documentElement.dataset.th=t;localStorage.setItem(KEY+'_t',t);$('th').innerHTML=ic(t==='dark'?'sun':'moon',18);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0b0e1c':'#f4f5fb'}
 const toggleTh=()=>setTh(document.documentElement.dataset.th==='dark'?'light':'dark');
