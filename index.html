@@ -13,7 +13,7 @@
 [data-th=dark]{color-scheme:dark;--bg:#0b0e1c;--bg1:#1d1f52;--bg2:#2b1a24;--s:#141932;--f:#1b2140;--ink:#eef0ff;--m:#9aa2c7;--b:#262d4d;--nav:rgba(20,25,50,.92);--c1:#9a9cff;--c2:#ff9a63;--c3:#3fd9a8;--c4:#6cb6ff;--c5:#ff7a93;--c6:#ffc247;--sh:0 10px 30px rgba(0,0,0,.4);--sw:#a78bfa}
 *{box-sizing:border-box;margin:0}
 body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(520px 320px at 95% 0,var(--bg1),transparent 70%),radial-gradient(440px 320px at 0 18%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);min-height:100vh;line-height:1.7;padding-bottom:104px}
-.app{max-width:760px;margin:auto;padding:16px}
+.app{max-width:780px;margin:auto;padding:16px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin-bottom:16px;background:var(--nav);backdrop-filter:blur(14px);border:1px solid var(--b);border-radius:22px;box-shadow:var(--sh)}
 .logo{display:flex;gap:10px;align-items:center}
 .lm{width:52px;height:48px;color:var(--ink);flex:none}
@@ -26,32 +26,35 @@ body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(520px
 .ok .dot{background:#12b886;animation:p 2s infinite}.err .dot{background:#f03e5f}
 @keyframes p{0%{box-shadow:0 0 0 0 rgba(18,184,134,.5)}70%{box-shadow:0 0 0 7px transparent}}
 .card{background:var(--s);border:1px solid var(--b);border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+.subcard{background:var(--f);border:1px solid var(--b);border-radius:18px;padding:14px;margin-bottom:10px}
 h1,h2{font-weight:800}h2{font-size:1.12rem}h3{font-size:.98rem;margin-bottom:10px;font-weight:700}
 .hd{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none}
 .t1{background:rgba(91,94,244,.15);color:var(--c1)}.t2{background:rgba(240,106,31,.15);color:var(--c2)}.t3{background:rgba(18,184,134,.15);color:var(--c3)}.t4{background:rgba(31,134,232,.15);color:var(--c4)}.t5{background:rgba(240,62,95,.14);color:var(--c5)}
-label{display:block;font-size:.8rem;color:var(--m);margin:10px 0 5px}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--b);background:var(--f);color:var(--ink);font:inherit;font-size:.92rem;outline:0;transition:.15s}
+label{display:block;font-size:.78rem;color:var(--m);margin:8px 0 4px;font-weight:500}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:13px;border:1.5px solid var(--b);background:var(--f);color:var(--ink);font:inherit;font-size:.9rem;outline:0;transition:.15s}
 input:focus,select:focus,textarea:focus{border-color:#5b5ef4;background:var(--s);box-shadow:0 0 0 4px rgba(91,94,244,.16)}
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:76px;resize:vertical}
 button{cursor:pointer;border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:.88rem;transition:.18s}
 button:active{transform:scale(.97)}
 .pri{background:var(--g);color:#fff;width:100%;margin-top:14px;box-shadow:0 10px 22px rgba(91,94,244,.32)}
 .gh{background:var(--f);color:var(--c1);border:1px solid var(--b)}
+.del{background:rgba(240,62,95,.12);color:var(--c5);padding:6px 10px;font-size:.74rem}
 .sm{padding:6px 12px;font-size:.76rem}
 .hidden{display:none!important}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .heroart{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--g);color:#fff;border-radius:30px;padding:24px;overflow:hidden;box-shadow:0 18px 40px rgba(91,94,244,.3)}
 .heroart h1{font-size:1.35rem;line-height:1.55}.heroart p{opacity:.85;font-size:.84rem;margin-top:6px}
 .big{width:44%;max-width:230px;height:auto;aspect-ratio:120/110}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:14px}
 .kp>div{background:var(--s);border:1px solid var(--b);border-radius:22px;padding:14px;box-shadow:var(--sh)}
-.kp .ic{margin-bottom:8px}.kp b{display:block;font-size:1.35rem;font-weight:800}
+.kp .ic{margin-bottom:8px}.kp b{display:block;font-size:1.28rem;font-weight:800}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--g);color:#fff;border:0;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(91,94,244,.35)}
 .hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);top:-90px;left:-60px}
 .hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,138,76,.35);bottom:-50px;right:30%}
 .hero>*{position:relative;z-index:1}.hero .chip{background:rgba(255,255,255,.2);color:#fff}.o8{opacity:.8;font-size:.82rem}
-.ring{width:150px;height:150px;flex:none}
+.ring{width:146px;height:146px;flex:none}
 .rt,.rf{fill:none;stroke-width:10;stroke-linecap:round}.rt{stroke:rgba(255,255,255,.22)}
 .rf{transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dasharray .8s}
 .rv{font-size:30px;font-weight:800;fill:#fff}.rl{font-size:8.5px;fill:rgba(255,255,255,.8)}
@@ -60,15 +63,17 @@ button:active{transform:scale(.97)}
 .bar i{width:100%;border-radius:9px;background:var(--b);display:block;min-height:5px}
 .bar i.on{background:linear-gradient(#9fa1fb,#5b5ef4)}.bar i.hit{background:linear-gradient(#4fe0b2,#12b886)}.bar span{font-size:.66rem;color:var(--m)}
 .mini{height:46px;margin-top:12px}.mini .bar span{display:none}
-.it{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:var(--f);border:1px solid var(--b);margin-bottom:9px}
+.it{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:20px;background:var(--f);border:1px solid var(--b);margin-bottom:9px}
 .it>div:nth-child(2),.it>div:first-child:not(.dt):not(.av){flex:1;min-width:0}.it .muted{display:block;overflow-wrap:anywhere}
 .live{border-right:4px solid #ff8a4c;background:rgba(255,138,76,.09)}
 .dt{width:50px;height:54px;border-radius:16px;background:var(--s);border:1px solid var(--b);display:grid;place-content:center;text-align:center;line-height:1.2;flex:none}
 .dt b{font-size:1.15rem;color:var(--c1)}.dt span{font-size:.62rem;color:var(--m)}
 .av{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
 .cm{display:flex;gap:6px;margin-top:6px;padding:8px 10px;border-radius:12px;background:rgba(91,94,244,.13);font-size:.78rem}.cm svg{flex:none;margin-top:3px;color:var(--c1)}
+.ses-tag{display:inline-flex;align-items:center;gap:6px;background:var(--s);border:1px solid var(--b);border-radius:10px;padding:4px 8px;font-size:.74rem;margin:4px 4px 0 0}
 .emp{text-align:center;padding:18px 0}.emp svg{width:120px}
 .codebox{width:100%;min-height:110px;font-family:monospace;font-size:.78rem;background:var(--f);color:var(--c1);border:1.5px solid var(--b);border-radius:14px;padding:10px;direction:ltr}
+.summary-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(91,94,244,.08);border:1px dashed var(--c1);font-size:.82rem}
 nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:6px;background:var(--nav);backdrop-filter:blur(16px);border:1px solid var(--b);border-radius:24px;z-index:9;box-shadow:0 16px 40px rgba(0,0,0,.18)}
 nav button{background:none;color:var(--m);padding:7px 16px;border-radius:18px;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.4}
 nav .on{background:var(--g);color:#fff;box-shadow:0 8px 18px rgba(91,94,244,.35)}
@@ -94,7 +99,7 @@ input[type=range]{padding:0;accent-color:#5b5ef4}
 </header>
 
 <section id="auth" class="g2">
-  <div class="heroart"><div><h1>مسیر کنکور رو با شتاب برو</h1><p style="letter-spacing:4px;font-size:.68rem;opacity:.9">STUDY. TRACK. IMPROVE.</p><p>گزارش شبانه، رصد لحظه‌ای مشاور و نمودار پیشرفت؛ همه در یک جا.</p></div>
+  <div class="heroart"><div><h1>مسیر کنکور رو با شتاب برو</h1><p style="letter-spacing:4px;font-size:.68rem;opacity:.9">STUDY. TRACK. IMPROVE.</p><p>گزارش شبانه جامع، فهرست کشویی کتب درسی، آمار تست و درصد و رصد زنده مشاور.</p></div>
   <svg class="lm big" style="--sw:#ffd27a;color:#fff"><use href="#mk"/></svg></div>
   <div class="card">
     <div class="hd"><span class="ic t1" data-i="book"></span><h2>ورود دانش‌آموز</h2></div><p class="muted">فقط کد اختصاصی‌ات رو وارد کن.</p>
@@ -121,15 +126,30 @@ input[type=range]{padding:0;accent-color:#5b5ef4}
 <section id="stu" class="hidden">
   <div class="pane" id="p-home"></div>
   <div class="pane card hidden" id="p-log">
-    <h3>ثبت گزارش امروز</h3>
-    <div class="g2" style="gap:0 14px">
-      <div><label for="ld">تاریخ</label><input id="ld" type="date"></div>
-      <div><label for="lh">ساعت مطالعه</label><input id="lh" type="number" step=".5" min="0" max="24" inputmode="decimal"></div>
-      <div><label for="lt">تعداد تست</label><input id="lt" type="number" min="0" inputmode="numeric"></div>
-      <div><label for="lq">کیفیت تمرکز: <b id="lqv">۸</b> از ۱۰</label><input id="lq" type="range" min="1" max="10" value="8" oninput="$('lqv').textContent=fa(this.value)"></div>
+    <h3>ثبت گزارش جامع روزانه</h3>
+    <div class="subcard">
+      <h3 style="font-size:.86rem;margin-bottom:6px">زمان‌بندی روزانه (خواب و شروع مطالعه)</h3>
+      <div class="g3">
+        <div><label for="ld">تاریخ</label><input id="ld" type="date"></div>
+        <div><label for="lwake">ساعت بیداری</label><input id="lwake" type="time" value="06:30"></div>
+        <div><label for="lstart">شروع مطالعه</label><input id="lstart" type="time" value="07:30"></div>
+        <div><label for="lsleep">ساعت خواب شب</label><input id="lsleep" type="time" value="23:30"></div>
+        <div><label for="lq">کیفیت تمرکز: <b id="lqv">۸</b> از ۱۰</label><input id="lq" type="range" min="1" max="10" value="8" oninput="$('lqv').textContent=fa(this.value)"></div>
+      </div>
     </div>
-    <label for="ln">مباحث و تعهدات فردا</label><textarea id="ln"></textarea>
-    <button class="pri" onclick="addLog()">ثبت و ارسال به مشاور</button>
+
+    <div class="subcard">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <h3 style="font-size:.86rem;margin:0">پارت‌های درسی (انتخاب کشویی کتاب، فصل و گفتار/درس)</h3>
+        <button class="gh sm" type="button" onclick="addSessionRow()">+ افزودن درس/پارت جدید</button>
+      </div>
+      <div id="sesWrap"></div>
+      <div id="sesSummary" class="summary-strip">مجموع امروز: <b>۰ ساعت</b> · <b>۰ تست</b> · <b>۰ تمرین</b> · میانگین درستی: <b>—</b></div>
+    </div>
+
+    <label for="ln">جمع‌بندی امروز، نقاط ضعف و تعهدات فردا</label>
+    <textarea id="ln" placeholder="مثلاً مرور سریع گفتار ۲ زیست، رفع اشکال تست‌های غلط فیزیک، تعهد برای شروع ساعت ۷ فردا…"></textarea>
+    <button class="pri" onclick="addLog()">ثبت گزارش جامع و ارسال به مشاور</button>
   </div>
   <div class="pane hidden" id="p-hist"></div>
   <div class="pane card hidden" id="p-card"><h3>کارت گزارش</h3><canvas id="cv" width="1080" height="1350"></canvas><button class="pri" onclick="dl()">دانلود PNG</button></div>
@@ -138,7 +158,7 @@ input[type=range]{padding:0;accent-color:#5b5ef4}
 <section id="adv" class="hidden">
   <div class="pane" id="p-live"></div>
   <div class="pane hidden" id="p-kids"></div>
-  <div class="pane hidden" id="p-rep"><input id="q" placeholder="جستجوی نام یا کد…" oninput="rRep()" style="margin-bottom:12px"><div id="repList"></div></div>
+  <div class="pane hidden" id="p-rep"><input id="q" placeholder="جستجوی نام، کد یا درس…" oninput="rRep()" style="margin-bottom:12px"><div id="repList"></div></div>
 </section>
 </div>
 <nav id="nav" class="hidden"></nav>
@@ -164,6 +184,115 @@ const kpi=(i,c,k,v)=>`<div><span class="ic ${c}">${ic(i)}</span><span class="mut
 const LG={a:'M20 32L62 10V44Z',b:'M62 10L104 32L62 44Z',l:'M10 46L38 62V70L22 62V94L10 102Z',r:'M84 62L108 48V100L84 86Z',s:'M6 98C40 76 82 46 110 30C86 54 46 84 6 98Z',k:'M106 54h8l2 14h-12z'};
 $('mk').innerHTML=`<path d="${LG.a}" fill="currentColor"/><path d="${LG.b}" fill="currentColor" opacity=".78"/><path d="${LG.l}" fill="currentColor"/><path d="${LG.r}" fill="currentColor" opacity=".85"/><path d="${LG.s}" style="fill:var(--sw,url(#sw))"/><path d="M110 30V50" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="110" cy="29" r="3.2" fill="currentColor"/><path d="${LG.k}" fill="currentColor"/>`;
 function mark(x,X,Y,z,col,sw){x.save();x.translate(X,Y);x.scale(z,z);x.fillStyle=col;[['a',1],['b',.78],['l',1],['r',.85],['k',1]].forEach(([k,o])=>{x.globalAlpha=o;x.fill(new Path2D(LG[k]))});x.globalAlpha=1;x.fillStyle=sw;x.fill(new Path2D(LG.s));x.restore()}
+
+// ---------- بانک فهرست کتب درسی تجربی (پایه دهم، یازدهم و دوازدهم) ----------
+const STUDY_TYPES=['مطالعه اولیه و خط‌کشی','مطالعه عمقی و مفهومی','مرور و جمع‌بندی','تست آموزشی','تست زمان‌دار','تست ترکیبی و سنجشی','تحلیل آزمون','حل تمرین تشریحی','خلاصه‌نویسی / فلش‌کارت'];
+const TEST_TYPES=['تست آموزشی','تست زمان‌دار','تست سنجشی/آزمون','تست ترکیبی','تست‌های نشان‌دار / غلط','تمرین کتاب درسی'];
+
+const CURRICULUM={
+  "زیست‌شناسی دهم":{
+    "فصل ۱: دنیای زنده":["گفتار ۱: زیست‌شناسی چیست؟","گفتار ۲: گستره حیات","گفتار ۳: یاخته و بافت در بدن انسان"],
+    "فصل ۲: گوارش و جذب مواد":["گفتار ۱: ساختار و عملکرد لوله گوارش","گفتار ۲: جذب مواد و تنظیم فعالیت دستگاه گوارش","گفتار ۳: تنوع گوارش در جانداران"],
+    "فصل ۳: تبادلات گازی":["گفتار ۱: سازوکار دستگاه تنفس در انسان","گفتار ۲: تهویه ششی","گفتار ۳: تنوع تبادلات گازی"],
+    "فصل ۴: گردش مواد در بدن":["گفتار ۱: قلب","گفتار ۲: رگ‌ها","گفتار ۳: خون","گفتار ۴: تنوع گردش مواد در جانداران"],
+    "فصل ۵: تنظیم اسمزی و دفع مواد زائد":["گفتار ۱: هم‌ایستایی و کلیه‌ها","گفتار ۲: فرایند تشکیل ادرار و تخلیه آن","گفتار ۳: تنوع دفع و تنظیم اسمزی در جانداران"],
+    "فصل ۶: از یاخته تا گیاه":["گفتار ۱: ویژگی‌های یاخته گیاهی","گفتار ۲: سامانه بافتی","گفتار ۳: ساختار گیاهان"],
+    "فصل ۷: جذب و انتقال مواد در گیاهان":["گفتار ۱: تغذیه گیاهی","گفتار ۲: جانداران مؤثر در تغذیه گیاهی","گفتار ۳: انتقال مواد در گیاهان"]
+  },
+  "زیست‌شناسی یازدهم":{
+    "فصل ۱: تنظیم عصبی":["گفتار ۱: یاخته‌های بافت عصبی","گفتار ۲: ساختار دستگاه عصبی"],
+    "فصل ۲: حواس":["گفتار ۱: گیرنده‌های حسی","گفتار ۲: حواس ویژه","گفتار ۳: گیرنده‌های حسی جانوران"],
+    "فصل ۳: دستگاه حرکتی":["گفتار ۱: استخوان‌ها و اسکلت","گفتار ۲: ماهیچه و حرکت"],
+    "فصل ۴: تنظیم شیمیایی":["گفتار ۱: ارتباط شیمیایی","گفتار ۲: غده‌های درون‌ریز"],
+    "فصل ۵: ایمنی":["گفتار ۱: نخستین خط دفاعی: ورود ممنوع","گفتار ۲: دومین خط دفاعی: واکنش‌های عمومی ولی سریع","گفتار ۳: سومین خط دفاعی: دفاع اختصاصی"],
+    "فصل ۶: تقسیم یاخته":["گفتار ۱: فام‌تن (کروموزوم)","گفتار ۲: رشتمان (میتوز)","گفتار ۳: کاستمان (میوز) و تولیدمثل جنسی"],
+    "فصل ۷: تولیدمثل":["گفتار ۱: دستگاه تولیدمثل در مرد","گفتار ۲: دستگاه تولیدمثل در زن","گفتار ۳: رشد و نمو جنین","گفتار ۴: تولیدمثل در جانوران"],
+    "فصل ۸: تولیدمثل نهاندانگان":["گفتار ۱: تولیدمثل غیرجنسی","گفتار ۲: تولیدمثل جنسی","گفتار ۳: از یاخته تخم تا گیاه"],
+    "فصل ۹: پاسخ گیاهان به محرک‌ها":["گفتار ۱: تنظیم‌کننده‌های رشد در گیاهان","گفتار ۲: پاسخ به محیط"]
+  },
+  "زیست‌شناسی دوازدهم":{
+    "فصل ۱: مولکول‌های اطلاعاتی":["گفتار ۱: نوکلئیک اسیدها","گفتار ۲: همانندسازی دنا","گفتار ۳: پروتئین‌ها"],
+    "فصل ۲: جریان اطلاعات در یاخته":["گفتار ۱: رونویسی","گفتار ۲: به سوی پروتئین","گفتار ۳: تنظیم بیان ژن"],
+    "فصل ۳: انتقال اطلاعات در نسل‌ها":["گفتار ۱: مفاهیم پایه","گفتار ۲: انواع صفات"],
+    "فصل ۴: تغییر در اطلاعات وراثتی":["گفتار ۱: تغییر در ماده وراثتی جانداران","گفتار ۲: تغییر در جمعیت‌ها","گفتار ۳: تغییر در گونه‌ها"],
+    "فصل ۵: از ماده به انرژی":["گفتار ۱: تأمین انرژی","گفتار ۲: اکسایش بیشتر","گفتار ۳: زیستن مستقل از اکسیژن"],
+    "فصل ۶: از انرژی به ماده":["گفتار ۱: فتوسنتز: تبدیل انرژی نور به انرژی شیمیایی","گفتار ۲: واکنش‌های فتوسنتزی","گفتار ۳: فتوسنتز در شرایط دشوار"],
+    "فصل ۷: فناوری‌های نوین زیستی":["گفتار ۱: زیست‌فناوری و مهندسی ژنتیک","گفتار ۲: فناوری مهندسی پروتئین و بافت","گفتار ۳: کاربردهای زیست‌فناوری"],
+    "فصل ۸: رفتارهای جانوران":["گفتار ۱: اساس رفتار","گفتار ۲: انتخاب طبیعی و رفتار","گفتار ۳: ارتباط و زندگی گروهی"]
+  },
+  "شیمی دهم":{
+    "فصل ۱: کیهان زادگاه عنصرها":["عنصرها و خاستگاه آن‌ها","جرم اتمی میانگین و ایزوتوپ‌ها","طیف نشری خطی و مدل بور","آرایش الکترونی اتم‌ها"],
+    "فصل ۲: ردپای گازها در زندگی":["هواکره و ساختار آن","قوانین گازها و استوکیومتری واکنش‌ها","واکنش‌های سوختن و گرما"],
+    "فصل ۳: آب، آهنگ زندگی":["محلول‌ها و انحلال‌پذیری","غلظت مولی و درصدی","نیروهای بین مولکولی و خواص آب"]
+  },
+  "شیمی یازدهم":{
+    "فصل ۱: قدر هدایای زمینی را بدانیم":["الگوها و روندهای جدول دوره‌ای","فلزها و نافلزها","هیدروکربن‌ها و آلکان‌ها"],
+    "فصل ۲: در پی غذای سالم":["آنتالپی و گرمای واکنش","قانون هس","سینتیک و سرعت واکنش"],
+    "فصل ۳: پوشاک، نیازی پایان‌ناپذیر":["پلیمرها و درشت‌مولکول‌ها","واکنش‌های پلیمری‌شدن","الیاف طبیعی و ساختگی"]
+  },
+  "شیمی دوازدهم":{
+    "فصل ۱: مولکول‌ها در خدمت تندرستی":["اسیدها و بازها","pH و ثابت یونش","پاک‌کننده‌های صابونی و غیرصابونی"],
+    "فصل ۲: آسایش و رفاه در سایه شیمی":["اکسایش و کاهش","سلول‌های گالوانی","برقکافت و آبکاری"],
+    "فصل ۳: شیمی جلوه‌ای از هنر، زیبایی و ماندگاری":["جامدهای یونی، مولکولی و کووالانسی","رنگ و رنگدانه‌ها"],
+    "فصل ۴: شیمی، راهی به سوی آینده‌ای روشن‌تر":["مبدل‌های کاتالیستی","فناوری‌های سبز و تعادل شیمیایی"]
+  },
+  "فیزیک دهم":{
+    "فصل ۱: فیزیک و اندازه‌گیری":["مدل‌سازی در فیزیک","کمیت‌های فیزیکی و یکاها","دقت و خطای اندازه‌گیری","چگالی"],
+    "فصل ۲: ویژگی‌های فیزیکی مواد":["حالت‌های ماده و نیروهای بین مولکولی","فشار در شاره‌ها","شناوری و اصل ارشمیدس","اصل برنولی"],
+    "فصل ۳: کار، انرژی و توان":["کار انجام‌شده توسط نیروی ثابت","انرژی جنبشی و پتانسیل","پایستگی انرژی مکانیکی","توان و بازده"],
+    "فصل ۴: دما و گرما":["دما و دماسنجی","انبساط گرمایی","گرما و ظرفیت گرمایی","تغییر حالت‌های ماده","روش‌های انتقال گرما"]
+  },
+  "فیزیک یازدهم":{
+    "فصل ۱: الکتریسیته ساکن":["بار الکتریکی و قانون کولن","میدان الکتریکی","پتانسیل الکتریکی","خازن"],
+    "فصل ۲: جریان الکتریکی و مدارهای جریان مستقیم":["جریان و مقاومت الکتریکی","قانون اهم و توان","مدارهای سری و موازی","نیروی محرکه و مقاومت درونی"],
+    "فصل ۳: مغناطیس و القای الکترومغناطیسی":["میدان مغناطیسی و نیروی مغناطیسی","میدان مغناطیسی سیم و سیم‌لوله","شار مغناطیسی و قانون فاراده","خودالقا و جریان متناوب"]
+  },
+  "فیزیک دوازدهم":{
+    "فصل ۱: حرکت بر خط راست":["شناخت حرکت","حرکت با سرعت ثابت","حرکت با شتاب ثابت","سقوط آزاد"],
+    "فصل ۲: دینامیک و حرکت دایره‌ای":["قوانین نیوتن","نیروهای خاص (اصطکاک، کشسانی، گرانش)","حرکت دایره‌ای یکنواخت"],
+    "فصل ۳: نوسان و موج":["نوسان هماهنگ ساده","موج و مشخصات آن","موج‌های الکترومغناطیسی و صوت","بازتاب، شکست و تداخل"],
+    "فصل ۴: آشنایی با فیزیک اتمی و هسته‌ای":["اثر فوتوالکتریک و طیف اتمی","لیزر","ساختار هسته و واپاشی پرتوزا"]
+  },
+  "ریاضی دهم":{
+    "فصل ۱: مجموعه، الگو و دنباله":["مجموعه‌های متناهی و نامتناهی","متمم مجموعه","الگو و دنباله حسابی و هندسی"],
+    "فصل ۲: مثلثات":["نسبت‌های مثلثاتی","دایره مثلثاتی","روابط بین نسبت‌های مثلثاتی"],
+    "فصل ۳: توان‌های گویا و عبارت‌های جبری":["ریشه و توان گویا","اتحادها و تجزیه"],
+    "فصل ۴: معادله‌ها و نامعادله‌ها":["معادله درجه دوم","تعیین علامت و نامعادله"],
+    "فصل ۵: تابع":["مفهوم تابع","دامنه و برد","انواع توابع"],
+    "فصل ۶: شمارش بدون شمردن":["اصل جمع و ضرب","جایگشت و ترکیب"],
+    "فصل ۷: آمار و احتمال":["آمار توصیفی","مفاهیم احتمال"]
+  },
+  "ریاضی یازدهم":{
+    "فصل ۱: هندسه تحلیلی و جبر":["معادله خط","فاصله نقطه از خط","معادله‌های گویا و رادیکالی"],
+    "فصل ۲: هندسه":["ترسیم‌های هندسی","قضیه تالس و تشابه"],
+    "فصل ۳: تابع":["توابع نمایی و لگاریتمی","معادلات نمایی و لگاریتمی"],
+    "فصل ۴: مثلثات":["واحدهای اندازه‌گیری زاویه","توابع مثلثاتی","فرمول‌های جمع و تفریق"],
+    "فصل ۵: حد و پیوستگی":["مفهوم حد","حدهای یک‌طرفه","پیوستگی"],
+    "فصل ۶: آمار و احتمال":["احتمال شرطی","پیشامدهای مستقل"]
+  },
+  "ریاضی دوازدهم":{
+    "فصل ۱: تابع":["توابع چندجمله‌ای و گویا","ترکیب توابع و تابع معکوس"],
+    "فصل ۲: مثلثات":["تناوب و تانژانت","معادلات مثلثاتی"],
+    "فصل ۳: حد بی‌نهایت و حد در بی‌نهایت":["حد بی‌نهایت","حد در بی‌نهایت و مجانب‌ها"],
+    "فصل ۴: مشتق":["مفهوم مشتق و مشتق‌پذیری","قواعد مشتق‌گیری","کاربرد مشتق (اکسترمم‌ها و بهینه‌سازی)"],
+    "فصل ۵: هندسه":["مقاطع مخروطی (دایره، سهمی، بیضی)"],
+    "فصل ۶: احتمال":["قانون احتمال کل و بیز","آزمایش برنولی"]
+  },
+  "زمین‌شناسی یازدهم":{
+    "فصل ۱: آفرینش و تکامل زمین":["پیدایش منظومه شمسی و زمین","تاریخچه زمین و فسیل‌ها"],
+    "فصل ۲: منابع معدنی و ذخایر انرژی":["کانی‌ها و سنگ‌ها","سوخت‌های فسیلی و انرژی‌های نو"],
+    "فصل ۳: منابع آب و خاک":["آب‌های زیرزمینی","خاک و فرسایش"],
+    "فصل ۴: مخاطرات زمین‌شناختی":["زمین‌لرزه","آتشفشان و زمین‌لغزش"]
+  },
+  "عمومی / زبان / ادبیات / دینی / عربی":{
+    "ادبیات فارسی":["قرابت معنایی","آرایه‌های ادبی","دستور زبان","لغت و املا"],
+    "عربی":["ترجمه و تعریب","قواعد","درک مطلب"],
+    "زبان انگلیسی":["گرامر","واژگان","کلوز تست و ریدینگ"],
+    "دین و زندگی":["مطالعه متن و آیات","مرور پیام‌ها"],
+    "سلامت و بهداشت / هویت":["مطالعه خط به خط کتاب","مرور نکات امتحانی"]
+  }
+};
+
 const CLOUD={b:'6b27974b1b791d55a1004e3c',k:'$2a$10$X0YAFOZtsj3aLryffK5RO.oVxbpfV36MVwsx8R9YG6k7hz2wISbu.'};
 function setTh(t){document.documentElement.dataset.th=t;localStorage.setItem(KEY+'_t',t);$('th').innerHTML=ic(t==='dark'?'sun':'moon',18);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0b0e1c':'#f4f5fb'}
 const toggleTh=()=>setTh(document.documentElement.dataset.th==='dark'?'light':'dark');
@@ -182,7 +311,7 @@ if(!S.students||!Object.keys(S.students).length){
 let me=(()=>{try{return JSON.parse(localStorage.getItem(KEY+'_s')||'{}')}catch{return{}}})();
 let pane,dirty=false,primed=false;
 
-// ---------- همگام‌سازی: محلی (BroadcastChannel/storage) + ابری (pull → merge → push) ----------
+// ---------- همگام‌سازی: محلی + ابری ----------
 function broadcastLocal(){if(channel)channel.postMessage({type:'momentum_sync',ts:Date.now()})}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));dirty=true;broadcastLocal();sync()};
 function badge(s,c){const e=$('sb');e.className='chip '+(s==='ok'?'ok':s==='err'?'err':'');e.lastChild.textContent={ok:'زنده',err:'خطای اتصال',off:'محلی',wait:'در حال اتصال…'}[s]+(c?' ('+c+')':'')}
@@ -201,7 +330,8 @@ async function run(){
   if(!primed)badge('wait');
   try{
     const u='https://api.jsonbin.io/v3/b/'+encodeURIComponent(b),h={'X-Master-Key':k};
-    const r=await fetch(u+'/latest',{headers:h,cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw r.status;
+    const r=await fetch(u+'/latest',{headers:h,cache:'no-store',signal:AbortSignal.timeout(12000)});
+    if(!r.ok)throw r.status;
     const rec=(await r.json()).record||{};
     const kl=new Set(S.logs.map(l=>l.id)),kc=new Set(S.comments.map(c=>c.id)),was=sig(S);
     mergeIn(rec);
@@ -218,12 +348,85 @@ async function run(){
     }
     if(me.role&&(!primed||sig(S)!==was))render();
     primed=true;
-  }catch(e){badge('err',e&&e.name==='TimeoutError'?'زمان‌بر':e)}
+  }catch(e){
+    const msg=e===401?'401 (VPN را خاموش یا کلید را چک کنید)':(e&&e.name==='TimeoutError'?'زمان‌بر':e);
+    badge('err',msg);
+  }
 }
 setInterval(()=>{if(me.role&&!document.hidden)sync()},8000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='MOMENTUM | شتاب یادگیری';if(me.role)sync()}});
 window.addEventListener('storage',e=>{if(e.key===KEY){const fresh=loadLocal();mergeIn(fresh);render()}});
 if(channel)channel.onmessage=()=>{const fresh=loadLocal();mergeIn(fresh);render()};
+
+// ---------- پارت‌های درسی کشویی ----------
+let sesCounter=0;
+function addSessionRow(pref={}){
+  const id='ses_'+(++sesCounter);
+  const subjects=Object.keys(CURRICULUM);
+  const div=document.createElement('div');
+  div.className='subcard';div.id=id;div.dataset.ses='1';
+  div.innerHTML=`
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <b style="font-size:.82rem;color:var(--c1)">پارت درسی #${sesCounter}</b>
+      <button type="button" class="del" onclick="removeSes('${id}')">حذف پارت</button>
+    </div>
+    <div class="g2">
+      <div><label>درس و پایه</label><select class="s-subj" onchange="fillChapters('${id}')">${subjects.map(s=>`<option value="${esc(s)}" ${pref.subj===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label>فصل / مبحث</label><select class="s-chap" onchange="fillTopics('${id}')"></select></div>
+      <div><label>گفتار / زیرفصل</label><select class="s-topic"></select></div>
+      <div><label>ریز موضوع / یادداشت مبحث</label><input class="s-subtopic" placeholder="مثلاً ص ۱۴ تا ۱۹، شکل قلب…" value="${esc(pref.subtopic||'')}"></div>
+      <div><label>نوع مطالعه</label><select class="s-stype">${STUDY_TYPES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></div>
+      <div><label>ساعت مطالعه این پارت</label><input class="s-hrs" type="number" step=".25" min="0" max="16" value="${pref.hrs||''}" oninput="calcSesSummary()" placeholder="مثلاً 2"></div>
+      <div><label>نوع تست</label><select class="s-ttype">${TEST_TYPES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></div>
+      <div class="g3" style="grid-column:1/-1">
+        <div><label>تعداد کل تست</label><input class="s-tests" type="number" min="0" value="${pref.tests||''}" oninput="calcSesSummary()" placeholder="۰"></div>
+        <div><label>تست درست</label><input class="s-ok" type="number" min="0" value="${pref.ok||''}" oninput="calcSesSummary()" placeholder="۰"></div>
+        <div><label>تعداد تمرین تشریحی</label><input class="s-ex" type="number" min="0" value="${pref.ex||''}" oninput="calcSesSummary()" placeholder="۰"></div>
+      </div>
+    </div>`;
+  $('sesWrap').appendChild(div);
+  fillChapters(id,pref.chap,pref.topic);
+  calcSesSummary();
+}
+function fillChapters(id,selChap,selTopic){
+  const el=$(id);if(!el)return;
+  const subj=el.querySelector('.s-subj').value;
+  const chaps=Object.keys(CURRICULUM[subj]||{});
+  const cEl=el.querySelector('.s-chap');
+  cEl.innerHTML=chaps.map(c=>`<option value="${esc(c)}" ${selChap===c?'selected':''}>${esc(c)}</option>`).join('');
+  fillTopics(id,selTopic);
+}
+function fillTopics(id,selTopic){
+  const el=$(id);if(!el)return;
+  const subj=el.querySelector('.s-subj').value,chap=el.querySelector('.s-chap').value;
+  const topics=(CURRICULUM[subj]||{})[chap]||[];
+  el.querySelector('.s-topic').innerHTML=topics.map(t=>`<option value="${esc(t)}" ${selTopic===t?'selected':''}>${esc(t)}</option>`).join('');
+}
+function removeSes(id){
+  const el=$(id);if(!el)return;
+  if(document.querySelectorAll('#sesWrap [data-ses]').length<=1)return toast('حداقل یک پارت درسی باید باشد.');
+  el.remove();calcSesSummary();
+}
+function readSessions(){
+  return [...document.querySelectorAll('#sesWrap [data-ses]')].map(el=>({
+    subj:el.querySelector('.s-subj').value,
+    chap:el.querySelector('.s-chap').value,
+    topic:el.querySelector('.s-topic').value,
+    subtopic:el.querySelector('.s-subtopic').value.trim().slice(0,120),
+    stype:el.querySelector('.s-stype').value,
+    ttype:el.querySelector('.s-ttype').value,
+    hours:cl(el.querySelector('.s-hrs').value,0,16),
+    tests:cl(el.querySelector('.s-tests').value,0,1000),
+    ok:cl(el.querySelector('.s-ok').value,0,1000),
+    ex:cl(el.querySelector('.s-ex').value,0,500)
+  }));
+}
+function calcSesSummary(){
+  const list=readSessions();
+  const h=list.reduce((a,s)=>a+s.hours,0),t=list.reduce((a,s)=>a+s.tests,0),ok=list.reduce((a,s)=>a+Math.min(s.ok,s.tests),0),ex=list.reduce((a,s)=>a+s.ex,0);
+  const acc=t>0?Math.round(ok/t*100)+'%':'—';
+  $('sesSummary').innerHTML=`مجموع امروز: <b>${fa(h)} ساعت</b> · <b>${fa(t)} تست</b> · <b>${fa(ex)} تمرین</b> · درصد درستی: <b>${acc}</b>`;
+}
 
 // ---------- ابزارها ----------
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),3200)}
@@ -232,7 +435,13 @@ const hrs=(L,k)=>L.filter(l=>l.day===k).reduce((a,l)=>a+Number(l.hours||0),0);
 const streak=L=>{let s=0,i=hrs(L,dayKey(Date.now()))>0?0:1;while(L.some(l=>l.day===dayKey(Date.now()-i*864e5))){s++;i++}return s};
 const bars=(L,goal=8,cls='')=>{let h='';for(let i=6;i>=0;i--){const k=dayKey(Date.now()-i*864e5),v=hrs(L,k);h+=`<div class="bar" title="${fdate(k)}: ${fa(v)}"><i class="${v>=goal?'hit':v>0?'on':''}" style="height:${Math.max(4,Math.min(100,v/goal*100))}%"></i><span>${new Date(k+'T12:00:00').toLocaleDateString('fa-IR',{weekday:'narrow'})}</span></div>`}return`<div class="bars ${cls}">${h}</div>`};
 function status(L){if(!L.length)return['بدون گزارش',''];const last=L.reduce((a,l)=>l.day>a?l.day:a,''),d=Math.round((new Date(dayKey(Date.now()))-new Date(last))/864e5);return d<=0?['امروز ثبت کرده','ok']:d==1?['۱ روز بی‌گزارش','w']:[fa(d)+' روز بی‌گزارش','d']}
-const logHtml=l=>{const d=new Date(l.day+'T12:00:00'),cs=S.comments.filter(c=>c.logId===l.id);return`<div class="it"><div class="dt"><b>${d.toLocaleDateString('fa-IR',{day:'numeric'})}</b><span>${d.toLocaleDateString('fa-IR',{month:'short'})}</span></div><div><b>${esc(l.name||'')}</b> ${l.by==='adv'?'<span class="chip">ثبت مشاور</span>':''}<span class="muted">${fa(l.hours)} ساعت · ${fa(l.tests)} تست · تمرکز ${fa(l.quality)}/۱۰${l.notes?' — '+esc(l.notes):''}</span>${cs.map(c=>`<div class="cm">${ic('msg',14)}<span>${esc(c.text)}</span></div>`).join('')}${me.role==='adv'?`<button class="gh sm" style="margin-top:8px" data-c="${esc(l.id)}" data-s="${esc(l.code)}" onclick="cmtSheet(this.dataset.s,this.dataset.c)">کامنت روی این گزارش</button>`:''}</div><span class="chip t1">${fa(l.hours)}h</span></div>`};
+const logHtml=l=>{
+  const d=new Date(l.day+'T12:00:00'),cs=S.comments.filter(c=>c.logId===l.id);
+  const acc=l.tests>0&&l.correct!=null?Math.round(l.correct/l.tests*100)+'%':'';
+  const timeInfo=(l.wake||l.start||l.sleep)?`<div class="muted" style="font-size:.72rem">بیداری: ${esc(l.wake||'—')} · شروع: ${esc(l.start||'—')} · خواب: ${esc(l.sleep||'—')}</div>`:'';
+  const sesHtml=(l.sessions&&l.sessions.length)?l.sessions.map(s=>`<div class="ses-tag"><b>${esc(s.subj)}</b> · ${esc(s.chap)} (${esc(s.topic)})${s.subtopic?' — '+esc(s.subtopic):''} | ${esc(s.stype)} | ${fa(s.hours)}h · ${fa(s.tests)} تست (${s.tests>0?Math.round(Math.min(s.ok,s.tests)/s.tests*100)+'%':'—'})${s.ex?' · '+fa(s.ex)+' تمرین':''}</div>`).join(''):'';
+  return`<div class="it"><div class="dt"><b>${d.toLocaleDateString('fa-IR',{day:'numeric'})}</b><span>${d.toLocaleDateString('fa-IR',{month:'short'})}</span></div><div><b>${esc(l.name||'')}</b> ${l.by==='adv'?'<span class="chip">ثبت مشاور</span>':''}<span class="muted">${fa(l.hours)} ساعت · ${fa(l.tests)} تست${acc?' ('+acc+' درست)':''}${l.ex?' · '+fa(l.ex)+' تمرین':''} · تمرکز ${fa(l.quality)}/۱۰${l.notes?' — '+esc(l.notes):''}</span>${timeInfo}${sesHtml?`<div style="margin-top:4px">${sesHtml}</div>`:''}${cs.map(c=>`<div class="cm">${ic('msg',14)}<span>${esc(c.text)}</span></div>`).join('')}${me.role==='adv'?`<button class="gh sm" style="margin-top:8px" data-c="${esc(l.id)}" data-s="${esc(l.code)}" onclick="cmtSheet(this.dataset.s,this.dataset.c)">کامنت روی این گزارش</button>`:''}</div><span class="chip t1">${fa(l.hours)}h</span></div>`;
+};
 
 // ---------- رندر ----------
 function go(p){pane=p;document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('hidden',e.id!=='p-'+p));renderNav();if(p==='card')drawCard();scrollTo(0,0)}
@@ -246,10 +455,11 @@ function render(){
 }
 function rStu(){
   const st=S.students[me.code],L=mine(),goal=st.goal||8,t=hrs(L,dayKey(Date.now())),c=2*Math.PI*52;
-  const tot=L.reduce((a,l)=>a+Number(l.hours||0),0),tests=L.reduce((a,l)=>a+Number(l.tests||0),0),s=streak(L);
+  const tot=L.reduce((a,l)=>a+Number(l.hours||0),0),tests=L.reduce((a,l)=>a+Number(l.tests||0),0),corr=L.reduce((a,l)=>a+Number(l.correct||0),0),s=streak(L);
+  const acc=tests>0?Math.round(corr/tests*100)+'%':'—';
   $('p-home').innerHTML=`<div class="card hero"><div><div class="o8">سلام، خوش اومدی</div><h2>${esc(st.name)}</h2><div class="chip" style="margin-top:8px">${esc(st.grade)} · ${esc(st.code)}</div><p class="o8" style="margin-top:12px">${t>=goal?'هدف امروز کامل شد، عالی!':t>0?'ادامه بده، به هدفت نزدیکی':'امروز هنوز گزارشی ثبت نکردی'}</p></div>
   <svg class="ring" viewBox="0 0 120 120"><defs><linearGradient id="rg"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" stroke="url(#rg)" stroke-dasharray="${c*Math.min(1,t/goal)} ${c}"/><text class="rv" x="60" y="62" text-anchor="middle">${fa(t)}</text><text class="rl" x="60" y="80" text-anchor="middle">از ${fa(goal)} ساعت امروز</text></svg></div>
-  ${cmCard()}<div class="kp">${kpi('flame','t2','استمرار',fa(s)+' روز')}${kpi('book','t1','مجموع مطالعه',fa(tot)+' ساعت')}${kpi('target','t3','مجموع تست',fa(tests))}</div>
+  ${cmCard()}<div class="kp">${kpi('flame','t2','استمرار',fa(s)+' روز')}${kpi('book','t1','مجموع مطالعه',fa(tot)+' ساعت')}${kpi('target','t3','مجموع تست',fa(tests))}${kpi('check','t4','درصد درستی',acc)}</div>
   <div class="card"><h3>ساعت مطالعه در ۷ روز اخیر</h3>${bars(L,goal)}</div>`;
   $('p-hist').innerHTML=L.length?L.slice().reverse().map(logHtml).join(''):`<div class="card">${empty('هنوز گزارشی ثبت نشده؛ از تب «ثبت» شروع کن.')}</div>`;
 }
@@ -261,10 +471,18 @@ function rAdv(){
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">فید زنده</h3>${un.length?'<button class="gh sm" onclick="readAll()">همه خوانده شد</button>':''}</div>${un.length?un.slice().reverse().map(n=>`<div class="it live">${av(S.students[n.code]||{code:n.code,name:n.name})}<div><b>${esc(n.name)}</b> <span class="muted" style="display:inline">(${esc(n.code)})</span><span class="muted">${esc(n.msg)} · ${fts(n.ts)}</span></div><button class="gh sm" data-c="${esc(n.id)}" onclick="markRead(this.dataset.c)">دیدم</button></div>`).join(''):empty('اعلان تازه‌ای نیست؛ گزارش‌های جدید خودکار اینجا می‌آیند.')}</div>
   <div class="card"><div class="hd"><span class="ic t4" data-i="users"></span><h3 style="margin:0">دعوت دانش‌آموز</h3></div><p class="muted">لینکی که تنظیمات اتصال ابری در آن است؛ دانش‌آموز فقط بازش می‌کند.</p><button class="gh" style="margin-top:10px;width:100%;padding:12px" onclick="invite()">کپی لینک دعوت</button></div>`;
   document.querySelectorAll('#p-live [data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,22));
-  $('p-kids').innerHTML=ks.length?ks.map(s=>{const L=lg(s),[tx,c]=status(L),q=L.length?L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length:0;return`<div class="card"><div class="row" style="flex-wrap:nowrap">${av(s)}<div style="flex:1"><h2>${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)}</span></div><span class="chip ${c}">${tx}</span></div>${bars(L,s.goal||8,'mini')}<div class="muted" style="margin-top:8px">${fa(L.length)} گزارش · میانگین تمرکز ${L.length?fa(q):'—'}</div><div class="row" style="margin-top:12px"><button class="gh sm" data-c="${esc(s.code)}" onclick="cmtSheet(this.dataset.c)">پیام به دانش‌آموز</button><button class="gh sm" data-c="${esc(s.code)}" onclick="logSheet(this.dataset.c)">ثبت گزارش برای او</button></div></div>`}).join(''):`<div class="card">${empty('هنوز دانش‌آموزی ثبت‌نام نکرده.')}</div>`;
+  $('p-kids').innerHTML=ks.length?ks.map(s=>{const L=lg(s),[tx,c]=status(L),q=L.length?L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length:0,tt=L.reduce((a,l)=>a+Number(l.tests||0),0),tc=L.reduce((a,l)=>a+Number(l.correct||0),0);return`<div class="card"><div class="row" style="flex-wrap:nowrap">${av(s)}<div style="flex:1"><h2>${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)}</span></div><span class="chip ${c}">${tx}</span></div>${bars(L,s.goal||8,'mini')}<div class="muted" style="margin-top:8px">${fa(L.length)} گزارش · ${fa(tt)} تست${tt>0?' ('+Math.round(tc/tt*100)+'% درست)':''} · میانگین تمرکز ${L.length?fa(q):'—'}</div><div class="row" style="margin-top:12px"><button class="gh sm" data-c="${esc(s.code)}" onclick="cmtSheet(this.dataset.c)">پیام به دانش‌آموز</button><button class="gh sm" data-c="${esc(s.code)}" onclick="logSheet(this.dataset.c)">ثبت گزارش برای او</button></div></div>`}).join(''):`<div class="card">${empty('هنوز دانش‌آموزی ثبت‌نام نکرده.')}</div>`;
   rRep();
 }
-function rRep(){const q=($('q').value||'').trim().toLowerCase();const L=S.logs.filter(l=>!q||((l.name||'')+(l.code||'')).toLowerCase().includes(q)).slice().reverse().slice(0,60);$('repList').innerHTML=L.map(logHtml).join('')||'<p class="muted">گزارشی پیدا نشد.</p>'}
+function rRep(){
+  const q=($('q').value||'').trim().toLowerCase();
+  const L=S.logs.filter(l=>{
+    if(!q)return true;
+    const sesText=(l.sessions||[]).map(s=>s.subj+' '+s.chap+' '+s.topic).join(' ');
+    return((l.name||'')+(l.code||'')+sesText).toLowerCase().includes(q);
+  }).slice().reverse().slice(0,60);
+  $('repList').innerHTML=L.map(logHtml).join('')||'<p class="muted">گزارشی پیدا نشد.</p>';
+}
 
 // ---------- اکشن‌ها ----------
 function start(r,code){me={role:r,code};localStorage.setItem(KEY+'_s',JSON.stringify(me));pane=null;primed=false;render();sync()}
@@ -283,10 +501,26 @@ function saveCfg(){S.cfg={b:$('cb').value.trim(),k:$('ck').value.trim()};localSt
 function invite(){if(!cfg().b)return toast('ابتدا همگام‌سازی ابری را تنظیم کنید.');const u=location.origin+location.pathname+'#cfg='+btoa(JSON.stringify(cfg()));if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('لینک کپی شد.'),()=>prompt('کپی کنید:',u));else prompt('کپی کنید:',u)}
 function addLog(){
   const st=S.students[me.code];if(!st)return;
-  const e={id:uid('l_'),code:st.code,name:st.name,day:$('ld').value||dayKey(Date.now()),hours:cl($('lh').value,0,24),tests:cl($('lt').value,0,3000),quality:cl($('lq').value,1,10),notes:$('ln').value.trim().slice(0,500),ts:Date.now()};
-  if(!e.hours&&!e.tests&&!e.notes)return toast('حداقل یک مورد را پر کنید.');
-  S.logs.push(e);S.notifs.push({id:uid('n_'),code:st.code,name:st.name,msg:`گزارش ${fdate(e.day)} (${fa(e.hours)} ساعت) ثبت شد.`,ts:e.ts,read:false});
-  save();['lh','lt','ln'].forEach(i=>$(i).value='');$('lq').value=8;$('lqv').textContent=fa(8);toast('ثبت شد و برای مشاور ارسال می‌شود ✓');render();go('home');
+  const sessions=readSessions().filter(s=>s.hours>0||s.tests>0||s.ex>0||s.subtopic);
+  const totalHours=sessions.reduce((a,s)=>a+s.hours,0);
+  const totalTests=sessions.reduce((a,s)=>a+s.tests,0);
+  const totalCorrect=sessions.reduce((a,s)=>a+Math.min(s.ok,s.tests),0);
+  const totalEx=sessions.reduce((a,s)=>a+s.ex,0);
+  const notes=$('ln').value.trim().slice(0,600);
+  if(!sessions.length&&!notes)return toast('حداقل یک پارت درسی یا یادداشت را پر کنید.');
+  const e={
+    id:uid('l_'),code:st.code,name:st.name,
+    day:$('ld').value||dayKey(Date.now()),
+    wake:$('lwake').value,start:$('lstart').value,sleep:$('lsleep').value,
+    hours:cl(totalHours,0,24),tests:cl(totalTests,0,3000),correct:cl(totalCorrect,0,3000),ex:cl(totalEx,0,1000),
+    quality:cl($('lq').value,1,10),notes,sessions,ts:Date.now()
+  };
+  S.logs.push(e);
+  S.notifs.push({id:uid('n_'),code:st.code,name:st.name,msg:`گزارش ${fdate(e.day)} (${fa(e.hours)} ساعت · ${fa(e.tests)} تست) ثبت شد.`,ts:e.ts,read:false});
+  save();
+  $('ln').value='';$('lq').value=8;$('lqv').textContent=fa(8);
+  $('sesWrap').innerHTML='';sesCounter=0;addSessionRow();
+  toast('گزارش جامع ثبت و برای مشاور ارسال شد ✓');render();go('home');
 }
 function cmCard(){const c=S.comments.filter(x=>x.code===me.code).slice(-4).reverse();if(!c.length)return'';const un=c.some(x=>!x.read);return`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="hd" style="margin:0"><span class="ic t2">${ic('msg')}</span><h3 style="margin:0">پیام‌های مشاور</h3></div>${un?'<button class="gh sm" onclick="markCmt()">دیدم</button>':''}</div>${c.map(x=>`<div class="it ${x.read?'':'live'}"><div><b>${esc(x.text)}</b><span class="muted">${fts(x.ts)}</span></div></div>`).join('')}</div>`}
 function markCmt(){S.comments.forEach(c=>{if(c.code===me.code)c.read=true});save();render()}
@@ -294,8 +528,8 @@ function sheet(h){$('sh').innerHTML=`<div class="sb" onclick="event.stopPropagat
 const closeSheet=()=>$('sh').classList.add('hidden');
 function cmtSheet(code,lid=''){const s=S.students[code];if(!s)return;sheet(`<div class="hd"><span class="ic t1">${ic('msg')}</span><h3 style="margin:0">پیام به ${esc(s.name)}</h3></div><textarea id="ct" placeholder="کامنت یا توصیه‌ی شما…"></textarea><button class="pri" data-c="${esc(code)}" data-l="${esc(lid)}" onclick="sendCmt(this.dataset.c,this.dataset.l)">ارسال</button>`)}
 function sendCmt(code,lid){const t=$('ct').value.trim().slice(0,600);if(!t)return toast('متن را بنویسید.');S.comments.push({id:uid('c_'),code,logId:lid,text:t,ts:Date.now(),read:false});save();closeSheet();toast('ارسال شد؛ در پنل دانش‌آموز نمایان می‌شود ✓');render()}
-function logSheet(code){const s=S.students[code];if(!s)return;sheet(`<h3>ثبت گزارش برای ${esc(s.name)}</h3><div class="g2" style="gap:0 14px"><div><label>تاریخ</label><input id="xd" type="date" value="${dayKey(Date.now())}"></div><div><label>ساعت مطالعه</label><input id="xh" type="number" step=".5" min="0" max="24"></div><div><label>تعداد تست</label><input id="xt" type="number" min="0"></div><div><label>تمرکز (۱ تا ۱۰)</label><input id="xq" type="number" min="1" max="10" value="7"></div></div><label>یادداشت</label><textarea id="xn"></textarea><button class="pri" data-c="${esc(code)}" onclick="advLog(this.dataset.c)">ثبت گزارش</button>`)}
-function advLog(code){const st=S.students[code],e={id:uid('l_'),code,name:st.name,day:$('xd').value||dayKey(Date.now()),hours:cl($('xh').value,0,24),tests:cl($('xt').value,0,3000),quality:cl($('xq').value,1,10),notes:$('xn').value.trim().slice(0,500),ts:Date.now(),by:'adv'};if(!e.hours&&!e.tests&&!e.notes)return toast('حداقل یک مورد را پر کنید.');S.logs.push(e);save();closeSheet();toast('گزارش برای دانش‌آموز ثبت شد ✓');render()}
+function logSheet(code){const s=S.students[code];if(!s)return;sheet(`<h3>ثبت گزارش برای ${esc(s.name)}</h3><div class="g2" style="gap:0 14px"><div><label>تاریخ</label><input id="xd" type="date" value="${dayKey(Date.now())}"></div><div><label>ساعت مطالعه</label><input id="xh" type="number" step=".5" min="0" max="24"></div><div><label>تعداد تست</label><input id="xt" type="number" min="0"></div><div><label>تست درست</label><input id="xc" type="number" min="0"></div><div><label>تمرکز (۱ تا ۱۰)</label><input id="xq" type="number" min="1" max="10" value="7"></div></div><label>یادداشت</label><textarea id="xn"></textarea><button class="pri" data-c="${esc(code)}" onclick="advLog(this.dataset.c)">ثبت گزارش</button>`)}
+function advLog(code){const st=S.students[code],e={id:uid('l_'),code,name:st.name,day:$('xd').value||dayKey(Date.now()),hours:cl($('xh').value,0,24),tests:cl($('xt').value,0,3000),correct:cl($('xc').value,0,3000),quality:cl($('xq').value,1,10),notes:$('xn').value.trim().slice(0,500),ts:Date.now(),by:'adv',sessions:[]};if(!e.hours&&!e.tests&&!e.notes)return toast('حداقل یک مورد را پر کنید.');S.logs.push(e);save();closeSheet();toast('گزارش برای دانش‌آموز ثبت شد ✓');render()}
 function markRead(id){const n=S.notifs.find(x=>x.id===id);if(n)n.read=true;save();render()}
 function readAll(){S.notifs.forEach(n=>n.read=true);save();render()}
 
@@ -329,12 +563,15 @@ function drawCard(){document.fonts.ready.then(()=>{
   x.beginPath();x.arc(540,640,150,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,h/goal));x.stroke();
   T(fa(h),540,655,90,800,'#1d2144','center');T('ساعت مطالعه',540,705,26,400,'#6b7194','center');
   T(l?fdate(l.day):'بدون گزارش',540,860,30,600,'#6b7194','center');
-  [[fa(l?l.tests:0),'تست','#5b5ef4'],[fa(l?l.quality:0)+'/۱۰','تمرکز','#f06a1f'],[fa(streak(L)),'روز استمرار','#0b9c70']].forEach(([v,k,col],i)=>{
-    const X=72+i*312;x.fillStyle='#f4f5fb';x.beginPath();x.roundRect(X,900,296,140,30);x.fill();T(v,X+148,968,50,800,col,'center');T(k,X+148,1014,24,400,'#6b7194','center')});
+  const acc=l&&l.tests>0&&l.correct!=null?Math.round(l.correct/l.tests*100)+'%':'—';
+  [[fa(l?l.tests:0),'تست ('+acc+')','#5b5ef4'],[fa(l?l.quality:0)+'/۱۰','تمرکز','#f06a1f'],[fa(streak(L)),'روز استمرار','#0b9c70']].forEach(([v,k,col],i)=>{
+    const X=72+i*312;x.fillStyle='#f4f5fb';x.beginPath();x.roundRect(X,900,296,140,30);x.fill();T(v,X+148,968,46,800,col,'center');T(k,X+148,1014,22,400,'#6b7194','center')});
   x.fillStyle='#f4f5fb';x.beginPath();x.roundRect(72,1070,936,190,30);x.fill();
-  x.font='400 28px Vazirmatn,sans-serif';let ln='',o=[];
-  for(const w of (l&&l.notes||'تعهدات فردا ثبت نشده').split(/\s+/)){const n=ln?ln+' '+w:w;if(x.measureText(n).width>860&&ln){o.push(ln);ln=w}else ln=n}o.push(ln);
-  o.slice(0,3).forEach((q,i)=>T(q,972,1125+i*46,28,400,'#1d2144'));
+  const sesText=l&&l.sessions&&l.sessions.length?l.sessions.map(s=>`${s.subj}: ${s.chap}`).join(' | '):'';
+  const summary=(sesText?sesText+' — ':'')+(l&&l.notes||'تعهدات فردا ثبت نشده');
+  x.font='400 26px Vazirmatn,sans-serif';let ln='',o=[];
+  for(const w of summary.split(/\s+/)){const n=ln?ln+' '+w:w;if(x.measureText(n).width>860&&ln){o.push(ln);ln=w}else ln=n}o.push(ln);
+  o.slice(0,3).forEach((q,i)=>T(q,972,1125+i*46,26,400,'#1d2144'));
   T('پلتفرم پایش MOMENTUM',540,1292,22,400,'#9aa0bd','center');
 })}
 function dl(){const a=document.createElement('a');a.download=`momentum-${me.code}.png`;a.href=$('cv').toDataURL('image/png');a.click()}
@@ -343,6 +580,7 @@ function dl(){const a=document.createElement('a');a.download=`momentum-${me.code
 (function(){
   if(location.hash.startsWith('#cfg=')){try{S.cfg=JSON.parse(atob(location.hash.slice(5)));localStorage.setItem(KEY,JSON.stringify(S))}catch{}history.replaceState(null,'',location.pathname)}
   document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,22));$('cb').value=S.cfg.b||'';$('ck').value=S.cfg.k||'';$('ld').value=dayKey(Date.now());setTh(document.documentElement.dataset.th);
+  addSessionRow();
   const tick=()=>{const d=Math.max(0,Math.ceil((new Date(KONKOOR)-Date.now())/864e5));$('cd').textContent=`${new Date().toLocaleTimeString('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'})} · ${fa(d)} روز تا کنکور`};
   tick();setInterval(tick,30000);badge('off');render();sync();
 })();
