@@ -559,6 +559,25 @@ function buildDemoSeed(){
   return{student,logs,exams,events,notifs};
 }
 
+
+function loadDemoStudent(){
+  const seed=buildDemoSeed();
+  const code=seed.student.code;
+  S.deletedCodes=(S.deletedCodes||[]).filter(x=>x!==code);
+  S.students[code]=seed.student;
+  const exLogIds=new Set(S.logs.map(x=>x.id));
+  seed.logs.forEach(l=>{if(!exLogIds.has(l.id))S.logs.push(l);else{const i=S.logs.findIndex(x=>x.id===l.id);S.logs[i]=l;}});
+  const exExIds=new Set(S.exams.map(x=>x.id));
+  seed.exams.forEach(e=>{if(!exExIds.has(e.id))S.exams.push(e);else{const i=S.exams.findIndex(x=>x.id===e.id);S.exams[i]=e;}});
+  const exEvIds=new Set(S.events.map(x=>x.id));
+  seed.events.forEach(ev=>{if(!exEvIds.has(ev.id))S.events.push(ev);});
+  const exNIds=new Set(S.notifs.map(x=>x.id));
+  seed.notifs.forEach(n=>{if(!exNIds.has(n.id))S.notifs.push(n);});
+  save();
+  render();
+  toast('دانش‌آموز نمونه (DEMO-101) با ۷ روز گزارش و ۲ آزمون بارگذاری شد ✓');
+}
+
 function setTh(t){document.documentElement.dataset.th=t;localStorage.setItem(KEY+'_t',t);$('th').innerHTML=ic(t==='dark'?'sun':'moon',18);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0b0e1c':'#f4f5fb'}
 const toggleTh=()=>setTh(document.documentElement.dataset.th==='dark'?'light':'dark');
 const channel=('BroadcastChannel' in window)?new BroadcastChannel(CHANNEL_NAME):null;
@@ -1247,7 +1266,7 @@ function rAdv(){
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">فید زنده</h3>${un.length?'<button class="gh sm" onclick="readAll()">همه خوانده شد</button>':''}</div>${un.length?un.slice().reverse().map(n=>`<div class="it live">${av(S.students[n.code]||{code:n.code,name:n.name})}<div><b>${esc(n.name)}</b> <span class="muted" style="display:inline">(${esc(n.code)})</span><span class="muted">${esc(n.msg)} · ${fts(n.ts)}</span></div><button class="gh sm" data-c="${esc(n.id)}" onclick="markRead(this.dataset.c)">دیدم</button></div>`).join(''):empty('اعلان تازه‌ای نیست.')}</div>`;
 
   $('p-kids').innerHTML=`
-    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">لیست دانش‌آموزان (${fa(ks.length)})</h3><span class="muted">روی کارت هر دانش‌آموز بزنید تا کارتابل کاملش باز شود.</span></div><button class="pri sm" style="width:auto;margin:0" onclick="addStudentSheet()">+ افزودن دانش‌آموز</button></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">لیست دانش‌آموزان (${fa(ks.length)})</h3><span class="muted">روی کارت هر دانش‌آموز بزنید تا کارتابل کاملش باز شود.</span></div><div class="row"><button class="gh sm" onclick="loadDemoStudent()">بارگذاری دانش‌آموز نمونه</button><button class="pri sm" style="width:auto;margin:0" onclick="addStudentSheet()">+ افزودن دانش‌آموز</button></div></div></div>
     ${ks.length?ks.map(s=>{
       const L=lg(s),[tx,c]=status(L),q=L.length?L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length:0;
       const co=L.reduce((a,l)=>a+Number(l.correct||0),0),wr=L.reduce((a,l)=>a+Number(l.wrong||0),0),bl=L.reduce((a,l)=>a+Number(l.blank||0),0),pct=calcPct(co,wr,bl);
