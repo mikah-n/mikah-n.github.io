@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f5fb">
 <meta name="color-scheme" content="light dark">
-<script>document.documentElement.dataset.th=localStorage.getItem("momentum_v4_t")||"light"</script>
-<title>MOMENTUM | شتاب یادگیری</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.th=localStorage.getItem("momentum_v5_t")||"light"</script>
+<title>MOMENTUM</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f5fb;--bg1:#e2e1ff;--bg2:#ffe8da;--s:#fff;--f:#f6f7fd;--ink:#1d2144;--m:#6b7194;--b:#e6e8f4;--nav:rgba(255,255,255,.92);--c1:#5b5ef4;--c2:#f06a1f;--c3:#0b9c70;--c4:#1f86e8;--c5:#e0294c;--c6:#b87400;--sh:0 10px 30px rgba(60,66,140,.08);--g:linear-gradient(135deg,#5b5ef4,#8b5cf6);--sw:#7c3aed}
-[data-th=dark]{color-scheme:dark;--bg:#0b0e1c;--bg1:#1d1f52;--bg2:#2b1a24;--s:#141932;--f:#1b2140;--ink:#eef0ff;--m:#9aa2c7;--b:#262d4d;--nav:rgba(20,25,50,.92);--c1:#9a9cff;--c2:#ff9a63;--c3:#3fd9a8;--c4:#6cb6ff;--c5:#ff7a93;--c6:#ffc247;--sh:0 10px 30px rgba(0,0,0,.4);--sw:#a78bfa}
+:root{color-scheme:light;--bg:#f4f5fb;--bg1:#e2e1ff;--bg2:#ffe8da;--s:#fff;--f:#f6f7fd;--ink:#1d2144;--m:#6b7194;--b:#e6e8f4;--nav:rgba(255,255,255,.94);--c1:#5b5ef4;--c2:#f06a1f;--c3:#0b9c70;--c4:#1f86e8;--c5:#e0294c;--c6:#b87400;--sh:0 10px 30px rgba(60,66,140,.08);--g:linear-gradient(135deg,#5b5ef4,#8b5cf6);--sw:#7c3aed}
+[data-th=dark]{color-scheme:dark;--bg:#0b0e1c;--bg1:#1d1f52;--bg2:#2b1a24;--s:#141932;--f:#1b2140;--ink:#eef0ff;--m:#9aa2c7;--b:#262d4d;--nav:rgba(20,25,50,.94);--c1:#9a9cff;--c2:#ff9a63;--c3:#3fd9a8;--c4:#6cb6ff;--c5:#ff7a93;--c6:#ffc247;--sh:0 10px 30px rgba(0,0,0,.4);--sw:#a78bfa}
 *{box-sizing:border-box;margin:0}
-body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(520px 320px at 95% 0,var(--bg1),transparent 70%),radial-gradient(440px 320px at 0 18%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);min-height:100vh;line-height:1.7;padding-bottom:104px}
-.app{max-width:780px;margin:auto;padding:16px}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(520px 320px at 95% 0,var(--bg1),transparent 70%),radial-gradient(440px 320px at 0 18%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);min-height:100vh;line-height:1.7;padding-bottom:108px}
+.app{max-width:860px;margin:auto;padding:16px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin-bottom:16px;background:var(--nav);backdrop-filter:blur(14px);border:1px solid var(--b);border-radius:22px;box-shadow:var(--sh)}
 .logo{display:flex;gap:10px;align-items:center}
-.lm{width:52px;height:48px;color:var(--ink);flex:none}
+.lm{width:48px;height:44px;color:var(--ink);flex:none}
 .logo b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:1.05rem;letter-spacing:4px;font-weight:600;line-height:1.3}
 .logo small,.muted{color:var(--m);font-size:.78rem}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -25,64 +25,81 @@ body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(520px
 .chip.ok{background:rgba(18,184,134,.15);color:var(--c3)}.chip.w{background:rgba(245,159,0,.17);color:var(--c6)}.chip.d{background:rgba(240,62,95,.14);color:var(--c5)}
 .ok .dot{background:#12b886;animation:p 2s infinite}.err .dot{background:#f03e5f}
 @keyframes p{0%{box-shadow:0 0 0 0 rgba(18,184,134,.5)}70%{box-shadow:0 0 0 7px transparent}}
-.card{background:var(--s);border:1px solid var(--b);border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+.card{background:var(--s);border:1px solid var(--b);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
 .subcard{background:var(--f);border:1px solid var(--b);border-radius:18px;padding:14px;margin-bottom:10px}
-h1,h2{font-weight:800}h2{font-size:1.12rem}h3{font-size:.98rem;margin-bottom:10px;font-weight:700}
-.hd{display:flex;gap:10px;align-items:center;margin-bottom:6px}
-.ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none}
+h1,h2{font-weight:800}h2{font-size:1.1rem}h3{font-size:.96rem;margin-bottom:10px;font-weight:700}
+.hd{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
 .t1{background:rgba(91,94,244,.15);color:var(--c1)}.t2{background:rgba(240,106,31,.15);color:var(--c2)}.t3{background:rgba(18,184,134,.15);color:var(--c3)}.t4{background:rgba(31,134,232,.15);color:var(--c4)}.t5{background:rgba(240,62,95,.14);color:var(--c5)}
-label{display:block;font-size:.78rem;color:var(--m);margin:8px 0 4px;font-weight:500}
-input,select,textarea{width:100%;padding:10px 12px;border-radius:13px;border:1.5px solid var(--b);background:var(--f);color:var(--ink);font:inherit;font-size:.9rem;outline:0;transition:.15s}
-input:focus,select:focus,textarea:focus{border-color:#5b5ef4;background:var(--s);box-shadow:0 0 0 4px rgba(91,94,244,.16)}
+label{display:block;font-size:.76rem;color:var(--m);margin:8px 0 4px;font-weight:500}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:12px;border:1.5px solid var(--b);background:var(--f);color:var(--ink);font:inherit;font-size:.88rem;outline:0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:#5b5ef4;background:var(--s);box-shadow:0 0 0 3px rgba(91,94,244,.16)}
 textarea{min-height:76px;resize:vertical}
-button{cursor:pointer;border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:.88rem;transition:.18s}
+button{cursor:pointer;border:0;border-radius:13px;padding:10px 15px;font:inherit;font-weight:700;font-size:.86rem;transition:.18s}
 button:active{transform:scale(.97)}
-.pri{background:var(--g);color:#fff;width:100%;margin-top:14px;box-shadow:0 10px 22px rgba(91,94,244,.32)}
+.pri{background:var(--g);color:#fff;width:100%;margin-top:12px;box-shadow:0 8px 20px rgba(91,94,244,.28)}
 .gh{background:var(--f);color:var(--c1);border:1px solid var(--b)}
-.del{background:rgba(240,62,95,.12);color:var(--c5);padding:6px 10px;font-size:.74rem}
-.sm{padding:6px 12px;font-size:.76rem}
+.del{background:rgba(240,62,95,.12);color:var(--c5);padding:5px 10px;font-size:.74rem}
+.sm{padding:6px 11px;font-size:.75rem}
 .hidden{display:none!important}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 12px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.heroart{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--g);color:#fff;border-radius:30px;padding:24px;overflow:hidden;box-shadow:0 18px 40px rgba(91,94,244,.3)}
-.heroart h1{font-size:1.35rem;line-height:1.55}.heroart p{opacity:.85;font-size:.84rem;margin-top:6px}
-.big{width:44%;max-width:230px;height:auto;aspect-ratio:120/110}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px 10px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:14px}
-.kp>div{background:var(--s);border:1px solid var(--b);border-radius:22px;padding:14px;box-shadow:var(--sh)}
-.kp .ic{margin-bottom:8px}.kp b{display:block;font-size:1.28rem;font-weight:800}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--g);color:#fff;border:0;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(91,94,244,.35)}
-.hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);top:-90px;left:-60px}
-.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,138,76,.35);bottom:-50px;right:30%}
-.hero>*{position:relative;z-index:1}.hero .chip{background:rgba(255,255,255,.2);color:#fff}.o8{opacity:.8;font-size:.82rem}
-.ring{width:146px;height:146px;flex:none}
+.kp>div{background:var(--s);border:1px solid var(--b);border-radius:20px;padding:13px;box-shadow:var(--sh)}
+.kp .ic{margin-bottom:6px}.kp b{display:block;font-size:1.22rem;font-weight:800}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--g);color:#fff;border:0;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(91,94,244,.3)}
+.hero:before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);top:-80px;left:-50px}
+.hero>*{position:relative;z-index:1}.hero .chip{background:rgba(255,255,255,.2);color:#fff}.o8{opacity:.85;font-size:.82rem}
+.ring{width:136px;height:136px;flex:none}
 .rt,.rf{fill:none;stroke-width:10;stroke-linecap:round}.rt{stroke:rgba(255,255,255,.22)}
 .rf{transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dasharray .8s}
-.rv{font-size:30px;font-weight:800;fill:#fff}.rl{font-size:8.5px;fill:rgba(255,255,255,.8)}
-.bars{display:flex;gap:8px;align-items:flex-end;height:120px}
+.rv{font-size:28px;font-weight:800;fill:#fff}.rl{font-size:8.5px;fill:rgba(255,255,255,.85)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:120px}
 .bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
-.bar i{width:100%;border-radius:9px;background:var(--b);display:block;min-height:5px}
-.bar i.on{background:linear-gradient(#9fa1fb,#5b5ef4)}.bar i.hit{background:linear-gradient(#4fe0b2,#12b886)}.bar span{font-size:.66rem;color:var(--m)}
-.mini{height:46px;margin-top:12px}.mini .bar span{display:none}
-.it{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:20px;background:var(--f);border:1px solid var(--b);margin-bottom:9px}
+.bar i{width:100%;border-radius:8px;background:var(--b);display:block;min-height:4px}
+.bar i.on{background:linear-gradient(#9fa1fb,#5b5ef4)}.bar i.hit{background:linear-gradient(#4fe0b2,#12b886)}.bar span{font-size:.64rem;color:var(--m)}
+.mini{height:44px;margin-top:10px}.mini .bar span{display:none}
+.it{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--f);border:1px solid var(--b);margin-bottom:9px}
 .it>div:nth-child(2),.it>div:first-child:not(.dt):not(.av){flex:1;min-width:0}.it .muted{display:block;overflow-wrap:anywhere}
 .live{border-right:4px solid #ff8a4c;background:rgba(255,138,76,.09)}
-.dt{width:50px;height:54px;border-radius:16px;background:var(--s);border:1px solid var(--b);display:grid;place-content:center;text-align:center;line-height:1.2;flex:none}
-.dt b{font-size:1.15rem;color:var(--c1)}.dt span{font-size:.62rem;color:var(--m)}
-.av{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.dt{width:54px;height:54px;border-radius:15px;background:var(--s);border:1px solid var(--b);display:grid;place-content:center;text-align:center;line-height:1.2;flex:none}
+.dt b{font-size:1.1rem;color:var(--c1)}.dt span{font-size:.62rem;color:var(--m)}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-content:center;color:#fff;font-weight:800;flex:none}
 .cm{display:flex;gap:6px;margin-top:6px;padding:8px 10px;border-radius:12px;background:rgba(91,94,244,.13);font-size:.78rem}.cm svg{flex:none;margin-top:3px;color:var(--c1)}
-.ses-tag{display:inline-flex;align-items:center;gap:6px;background:var(--s);border:1px solid var(--b);border-radius:10px;padding:4px 8px;font-size:.74rem;margin:4px 4px 0 0}
-.emp{text-align:center;padding:18px 0}.emp svg{width:120px}
+.ses-tag{display:block;background:var(--s);border:1px solid var(--b);border-radius:11px;padding:6px 10px;font-size:.76rem;margin-top:5px}
+.emp{text-align:center;padding:18px 0}.emp svg{width:110px}
 .codebox{width:100%;min-height:110px;font-family:monospace;font-size:.78rem;background:var(--f);color:var(--c1);border:1.5px solid var(--b);border-radius:14px;padding:10px;direction:ltr}
-.summary-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(91,94,244,.08);border:1px dashed var(--c1);font-size:.82rem}
-nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:6px;background:var(--nav);backdrop-filter:blur(16px);border:1px solid var(--b);border-radius:24px;z-index:9;box-shadow:0 16px 40px rgba(0,0,0,.18)}
-nav button{background:none;color:var(--m);padding:7px 16px;border-radius:18px;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.4}
-nav .on{background:var(--g);color:#fff;box-shadow:0 8px 18px rgba(91,94,244,.35)}
+.txtbox{width:100%;min-height:220px;font-family:Vazirmatn,sans-serif;font-size:.82rem;background:var(--f);color:var(--ink);border:1.5px solid var(--b);border-radius:14px;padding:12px;line-height:1.8}
+.summary-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(91,94,244,.08);border:1px dashed var(--c1);font-size:.8rem}
+.jdate{display:grid;grid-template-columns:1fr 1.2fr 1.1fr;gap:6px}
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{padding:8px 7px;border-bottom:1px solid var(--b);text-align:right;white-space:nowrap}
+th{color:var(--m);font-weight:700;background:var(--f)}
+.prog{height:8px;border-radius:99px;background:var(--b);overflow:hidden;margin-top:5px}
+.prog>i{display:block;height:100%;background:var(--g);border-radius:99px}
+.insight{padding:10px 13px;border-radius:14px;margin-bottom:8px;font-size:.82rem;border-right:4px solid var(--c1);background:var(--f)}
+.insight.good{border-color:var(--c3);background:rgba(18,184,134,.08)}
+.insight.warn{border-color:var(--c2);background:rgba(240,106,31,.08)}
+.insight.bad{border-color:var(--c5);background:rgba(240,62,95,.08)}
+.chart-svg{width:100%;height:190px;display:block;overflow:visible}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;background:var(--nav);backdrop-filter:blur(16px);border:1px solid var(--b);border-radius:22px;z-index:9;box-shadow:0 16px 40px rgba(0,0,0,.18);max-width:96vw;overflow-x:auto}
+nav button{background:none;color:var(--m);padding:6px 12px;border-radius:16px;font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3;white-space:nowrap}
+nav .on{background:var(--g);color:#fff;box-shadow:0 6px 16px rgba(91,94,244,.32)}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:16px;z-index:99;font-size:.86rem;box-shadow:0 14px 40px rgba(0,0,0,.3);max-width:92vw}
 #sh{position:fixed;inset:0;background:rgba(10,12,30,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sb{background:var(--s);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
-details summary{cursor:pointer;color:var(--c1);font-size:.84rem;margin-top:14px;font-weight:600}
-canvas{width:100%;max-width:420px;border-radius:22px;border:1px solid var(--b);display:block;margin:12px auto}
+.sb{background:var(--s);width:100%;max-width:580px;border-radius:26px 26px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+details summary{cursor:pointer;color:var(--c1);font-size:.84rem;margin-top:12px;font-weight:600}
+canvas{width:100%;max-width:460px;border-radius:20px;border:1px solid var(--b);display:block;margin:12px auto}
 input[type=range]{padding:0;accent-color:#5b5ef4}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header.top,nav,#sh,#toast,.no-print{display:none!important}
+  .app{max-width:100%!important;padding:0!important}
+  .card,.subcard,.kp>div{box-shadow:none!important;border:1px solid #d1d5db!important;break-inside:avoid;background:#fff!important;color:#111!important}
+  .muted,th{color:#4b5563!important}
+}
 </style>
 </head>
 <body>
@@ -91,104 +108,231 @@ input[type=range]{padding:0;accent-color:#5b5ef4}
 <header class="top">
   <div class="logo"><svg class="lm"><use href="#mk"/></svg><div><b>MOMENTUM</b><small id="cd">…</small></div></div>
   <div class="row">
-    <span class="chip" id="sb"><i class="dot"></i><span>محلی</span></span>
-    <button class="gh sm" onclick="backupSheet()" aria-label="کد انتقال / بکاپ">بکاپ</button>
+    <span class="chip" id="sb" onclick="sync(true)" style="cursor:pointer" title="برای تلاش مجدد کلیک کنید"><i class="dot"></i><span>محلی</span></span>
+    <button class="gh sm" onclick="backupSheet()">بکاپ</button>
     <button class="gh sm" id="th" onclick="toggleTh()" aria-label="تم"></button>
     <button class="gh sm hidden" id="out" onclick="logout()">خروج</button>
   </div>
 </header>
 
+<!-- صفحه ورود (بدون توضیحات اضافه) -->
 <section id="auth" class="g2">
-  <div class="heroart"><div><h1>مسیر کنکور رو با شتاب برو</h1><p style="letter-spacing:4px;font-size:.68rem;opacity:.9">STUDY. TRACK. IMPROVE.</p><p>گزارش شبانه جامع، فهرست کشویی کتب درسی، آمار تست و درصد و رصد زنده مشاور.</p></div>
-  <svg class="lm big" style="--sw:#ffd27a;color:#fff"><use href="#mk"/></svg></div>
   <div class="card">
-    <div class="hd"><span class="ic t1" data-i="book"></span><h2>ورود دانش‌آموز</h2></div><p class="muted">فقط کد اختصاصی‌ات رو وارد کن.</p>
-    <input id="lc" placeholder="EXP-101" dir="ltr" style="margin-top:10px">
-    <button class="pri" onclick="stuLogin()">ورود به پنل من</button>
-    <details><summary>حساب جدید بسازم</summary>
+    <div class="hd"><span class="ic t1" data-i="book"></span><h2>ورود دانش‌آموز</h2></div>
+    <label for="lc">کد اختصاصی</label>
+    <input id="lc" placeholder="EXP-101" dir="ltr">
+    <button class="pri" onclick="stuLogin()">ورود به پنل دانش‌آموز</button>
+    <details><summary>ثبت حساب جدید</summary>
       <label for="rn">نام و نام خانوادگی</label><input id="rn">
       <label for="rg">پایه</label><select id="rg"><option>دهم تجربی</option><option>یازدهم تجربی</option><option>دوازدهم تجربی</option><option>پشت‌کنکوری تجربی</option></select>
-      <label for="rc">کد دلخواه (اختیاری)</label><input id="rc" dir="ltr" placeholder="EXP-204">
+      <label for="rc">کد اختصاصی دلخواه (اختیاری)</label><input id="rc" dir="ltr" placeholder="EXP-204">
       <button class="pri" onclick="stuReg()">ساخت حساب</button>
     </details>
   </div>
   <div class="card">
-    <div class="hd"><span class="ic t2" data-i="shield"></span><h2>ورود مشاور</h2></div><p class="muted">رصد زنده گزارش‌ها و دانش‌آموزان.</p>
-    <input id="ap" type="password" placeholder="رمز عبور" style="margin-top:10px">
+    <div class="hd"><span class="ic t2" data-i="shield"></span><h2>ورود مشاور</h2></div>
+    <label for="ap">رمز عبور</label>
+    <input id="ap" type="password" placeholder="رمز عبور">
     <button class="pri" onclick="advLogin()">ورود به پنل مشاور</button>
-    <details><summary>تنظیمات همگام‌سازی ابری</summary>
+    <details><summary>تنظیمات همگام‌سازی ابری (اختیاری)</summary>
       <label for="cb">Bin ID</label><input id="cb" dir="ltr"><label for="ck">Access / Master Key</label><input id="ck" dir="ltr">
-      <button class="gh" style="width:100%;margin-top:12px" onclick="saveCfg()">ذخیره و اتصال</button>
+      <button class="gh" style="width:100%;margin-top:12px" onclick="saveCfg()">ذخیره و تست اتصال</button>
     </details>
   </div>
 </section>
 
+<!-- پنل دانش‌آموز -->
 <section id="stu" class="hidden">
   <div class="pane" id="p-home"></div>
+
   <div class="pane card hidden" id="p-log">
     <h3>ثبت گزارش جامع روزانه</h3>
     <div class="subcard">
-      <h3 style="font-size:.86rem;margin-bottom:6px">زمان‌بندی روزانه (خواب و شروع مطالعه)</h3>
-      <div class="g3">
-        <div><label for="ld">تاریخ</label><input id="ld" type="date"></div>
+      <h3 style="font-size:.84rem;margin-bottom:6px">تاریخ شمسی و زمان‌بندی روزانه</h3>
+      <div class="g2">
+        <div>
+          <label>تاریخ گزارش (شمسی)</label>
+          <div class="jdate" id="ld-picker"></div>
+        </div>
+        <div><label for="lq">کیفیت تمرکز: <b id="lqv">۸</b> از ۱۰</label><input id="lq" type="range" min="1" max="10" value="8" oninput="$('lqv').textContent=fa(this.value)"></div>
+      </div>
+      <div class="g3" style="margin-top:6px">
         <div><label for="lwake">ساعت بیداری</label><input id="lwake" type="time" value="06:30"></div>
         <div><label for="lstart">شروع مطالعه</label><input id="lstart" type="time" value="07:30"></div>
         <div><label for="lsleep">ساعت خواب شب</label><input id="lsleep" type="time" value="23:30"></div>
-        <div><label for="lq">کیفیت تمرکز: <b id="lqv">۸</b> از ۱۰</label><input id="lq" type="range" min="1" max="10" value="8" oninput="$('lqv').textContent=fa(this.value)"></div>
       </div>
     </div>
 
     <div class="subcard">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
-        <h3 style="font-size:.86rem;margin:0">پارت‌های درسی (انتخاب کشویی کتاب، فصل و گفتار/درس)</h3>
-        <button class="gh sm" type="button" onclick="addSessionRow()">+ افزودن درس/پارت جدید</button>
+        <h3 style="font-size:.84rem;margin:0">پارت‌های درسی</h3>
+        <button class="gh sm" type="button" onclick="addSessionRow()">+ افزودن پارت درسی</button>
       </div>
       <div id="sesWrap"></div>
-      <div id="sesSummary" class="summary-strip">مجموع امروز: <b>۰ ساعت</b> · <b>۰ تست</b> · <b>۰ تمرین</b> · میانگین درستی: <b>—</b></div>
+      <div id="sesSummary" class="summary-strip">مجموع امروز: <b>۰ ساعت</b> · <b>۰ تست</b> · درست: <b>۰</b> | غلط: <b>۰</b> | نزده: <b>۰</b> · درصد: <b>—</b></div>
     </div>
 
-    <label for="ln">جمع‌بندی امروز، نقاط ضعف و تعهدات فردا</label>
-    <textarea id="ln" placeholder="مثلاً مرور سریع گفتار ۲ زیست، رفع اشکال تست‌های غلط فیزیک، تعهد برای شروع ساعت ۷ فردا…"></textarea>
-    <button class="pri" onclick="addLog()">ثبت گزارش جامع و ارسال به مشاور</button>
+    <label for="ln">جمع‌بندی امروز، اشکالات و تعهدات فردا</label>
+    <textarea id="ln" placeholder="مباحث نیازمند مرور، نکات کلیدی، برنامه فردا…"></textarea>
+    <button class="pri" onclick="addLog()">ثبت گزارش و ارسال به مشاور</button>
   </div>
+
+  <div class="pane hidden" id="p-exams"></div>
+  <div class="pane hidden" id="p-cov"></div>
   <div class="pane hidden" id="p-hist"></div>
-  <div class="pane card hidden" id="p-card"><h3>کارت گزارش</h3><canvas id="cv" width="1080" height="1350"></canvas><button class="pri" onclick="dl()">دانلود PNG</button></div>
+
+  <div class="pane card hidden" id="p-card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h3 style="margin:0">خروجی کارت PNG و متن گزارش</h3>
+      <select id="cardLogSel" style="width:auto;min-width:170px" onchange="drawCard();renderTextExport()"></select>
+    </div>
+    <canvas id="cv" width="1080" height="1620"></canvas>
+    <div class="row" style="margin-top:10px">
+      <button class="pri" style="flex:1;margin-top:0" onclick="dl()">دانلود کارت PNG</button>
+      <button class="gh" style="flex:1" onclick="copyTextExport()">کپی خروجی متنی</button>
+    </div>
+    <label style="margin-top:14px">خروجی متنی تفکیک‌شده (آماده ارسال در پیام‌رسان)</label>
+    <textarea id="txtExport" class="txtbox" readonly></textarea>
+  </div>
 </section>
 
+<!-- پنل مشاور -->
 <section id="adv" class="hidden">
   <div class="pane" id="p-live"></div>
   <div class="pane hidden" id="p-kids"></div>
-  <div class="pane hidden" id="p-rep"><input id="q" placeholder="جستجوی نام، کد یا درس…" oninput="rRep()" style="margin-bottom:12px"><div id="repList"></div></div>
+  <div class="pane hidden" id="p-anl"></div>
+  <div class="pane hidden" id="p-aexams"></div>
+  <div class="pane hidden" id="p-rep"><input id="q" placeholder="جستجوی نام، کد، درس یا منبع…" oninput="rRep()" style="margin-bottom:12px"><div id="repList"></div></div>
 </section>
 </div>
 <nav id="nav" class="hidden"></nav>
 <div id="sh" class="hidden" onclick="closeSheet()"></div>
 <div id="toast" class="hidden"></div>
 
+<datalist id="srcList">
+  <option value="خیلی سبز"><option value="گاج IQ"><option value="گاج میکرو"><option value="نشر الگو">
+  <option value="ماز"><option value="قلم‌چی"><option value="مبتکران"><option value="کتاب درسی">
+  <option value="جزوه استاد"><option value="آزمون‌های جامع">
+</datalist>
+
 <script>
-const $=id=>document.getElementById(id),KEY='momentum_v4',ADV='8181',KONKOOR='2027-06-25T08:00:00+03:30';
+const $=id=>document.getElementById(id),KEY='momentum_v5',ADV='8181';
 const CHANNEL_NAME='momentum_live_channel';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fa=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:1});
-const dayKey=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Tehran'});
-const fdate=k=>new Date(k+'T12:00:00').toLocaleDateString('fa-IR',{month:'long',day:'numeric'});
-const fts=t=>new Date(t).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',dateStyle:'short',timeStyle:'short'});
-const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fa=n=>Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:1});
 const cl=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0));
-const TABS={stu:[['home','home','خانه'],['log','edit','ثبت'],['hist','clock','تاریخچه'],['card','image','کارت']],adv:[['live','pulse','زنده'],['kids','users','دانش‌آموزان'],['rep','list','گزارش‌ها']]};
-const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.3.6 3.5 2.4 3.5 5"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',flame:'<path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4-1-6 1-9.5z"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>',check:'<path d="M20 6L9 17l-5-5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',msg:'<path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/>'};
-const ic=(n,z=20)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
-const empty=t=>`<div class="emp"><svg viewBox="0 0 120 90"><ellipse cx="60" cy="80" rx="40" ry="6" fill="#e6e8f4"/><rect x="30" y="20" width="60" height="50" rx="12" fill="#ececff"/><path d="M42 38h36M42 48h24" stroke="#5b5ef4" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="22" r="10" fill="#ff8a4c"/><path d="M87.5 22l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><p class="muted">${t}</p></div>`;
-const av=s=>{const h=[...s.code].reduce((a,c)=>a+c.charCodeAt(0),0)*7%360;return`<span class="av" style="background:linear-gradient(135deg,hsl(${h} 80% 62%),hsl(${(h+45)%360} 75% 52%))">${esc([...s.name][0]||'؟')}</span>`};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+// ---------- موتور تقویم شمسی (جلالی) دقیق ----------
+const JMONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function g2j(gy,gm,gd){
+  let g_d_m=[0,31,59,90,120,151,181,212,243,273,304,334];
+  let gy2=(gm>2)?(gy+1):gy;
+  let days=355666+(365*gy)+~~((gy2+3)/4)-~~((gy2+99)/100)+~~((gy2+399)/400)+gd+g_d_m[gm-1];
+  let jy=-1595+(33*~~(days/12053));days%=12053;jy+=4*~~(days/1461);days%=1461;
+  if(days>365){jy+=~~((days-1)/365);days=(days-1)%365;}
+  let jm=(days<186)?1+~~(days/31):7+~~((days-186)/30);
+  let jd=1+((days<186)?(days%31):((days-186)%30));
+  return[jy,jm,jd];
+}
+function j2g(jy,jm,jd){
+  jy+=1595;let days=-355668+(365*jy)+(~~(jy/33)*8)+~~(((jy%33)+3)/4)+jd+((jm<7)?(jm-1)*31:((jm-7)*30)+186);
+  let gy=400*~~(days/146097);days%=146097;
+  if(days>36524){gy+=100*~~(--days/36524);days%=36524;if(days>=365)days++;}
+  gy+=4*~~(days/1461);days%=1461;if(days>365){gy+=~~((days-1)/365);days=(days-1)%365;}
+  let gd=days+1;let sal_a=[0,31,((gy%4===0&&gy%100!==0)||(gy%400===0))?29:28,31,30,31,30,31,31,30,31,30,31];
+  let gm;for(gm=0;gm<13&&gd>sal_a[gm];gm++)gd-=sal_a[gm];
+  return[gy,gm,gd];
+}
+const pad2=n=>String(n).padStart(2,'0');
+function tehranParts(ts=Date.now()){
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts)).split('-').map(Number);
+  return p;
+}
+function tsToJKey(ts=Date.now()){const[gy,gm,gd]=tehranParts(ts);const[jy,jm,jd]=g2j(gy,gm,gd);return`${jy}-${pad2(jm)}-${pad2(jd)}`}
+function jKeyToTs(jk){
+  if(!jk)return Date.now();
+  const[jy,jm,jd]=jk.split('-').map(Number);
+  const[gy,gm,gd]=j2g(jy,jm,jd);
+  return new Date(`${gy}-${pad2(gm)}-${pad2(gd)}T12:00:00+03:30`).getTime();
+}
+function jKeyToLabel(jk){
+  if(!jk)return'—';
+  const[jy,jm,jd]=jk.split('-').map(Number);
+  return`${fa(jd)} ${JMONTHS[(jm||1)-1]||''} ${fa(jy)}`;
+}
+function jKeyShort(jk){
+  if(!jk)return['—','—'];
+  const[,jm,jd]=jk.split('-').map(Number);
+  return[fa(jd),JMONTHS[(jm||1)-1]||''];
+}
+function jKeyDiffDays(jk1,jk2){return Math.round((jKeyToTs(jk1)-jKeyToTs(jk2))/864e5)}
+function addDaysJKey(jk,delta){return tsToJKey(jKeyToTs(jk)+delta*864e5)}
+function fts(t){
+  const jk=tsToJKey(t);
+  const tm=new Date(t).toLocaleTimeString('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'});
+  return`${jKeyToLabel(jk)} · ${tm}`;
+}
+function renderJPicker(containerId,defaultJKey,onChangeFn=''){
+  const[jy,jm,jd]=(defaultJKey||tsToJKey()).split('-').map(Number);
+  const el=$(containerId);if(!el)return;
+  const years=[1404,1405,1406,1407];
+  const ch=onChangeFn?`onchange="${onChangeFn}"`:'';
+  el.innerHTML=`
+    <select class="jp-d" ${ch}>${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${jd===i+1?'selected':''}>${fa(i+1)}</option>`).join('')}</select>
+    <select class="jp-m" ${ch}>${JMONTHS.map((m,i)=>`<option value="${i+1}" ${jm===i+1?'selected':''}>${m}</option>`).join('')}</select>
+    <select class="jp-y" ${ch}>${years.map(y=>`<option value="${y}" ${jy===y?'selected':''}>${fa(y)}</option>`).join('')}</select>`;
+}
+function getJPicker(containerId){
+  const el=$(containerId);if(!el)return tsToJKey();
+  const y=Number(el.querySelector('.jp-y')?.value||1405),m=Number(el.querySelector('.jp-m')?.value||1),d=Number(el.querySelector('.jp-d')?.value||1);
+  return`${y}-${pad2(m)}-${pad2(d)}`;
+}
+
+// ---------- محاسبه درصد کنکوری ----------
+function calcPct(c,w,b){
+  const tot=(Number(c)||0)+(Number(w)||0)+(Number(b)||0);
+  if(!tot)return null;
+  return Math.round(((3*(Number(c)||0)-(Number(w)||0))/(3*tot))*1000)/10;
+}
+
+const TABS={
+  stu:[['home','home','خانه'],['log','edit','ثبت گزارش'],['exams','award','آزمون‌ها'],['cov','layers','پیشرفت دروس'],['hist','clock','تاریخچه'],['card','image','خروجی']],
+  adv:[['live','pulse','زنده'],['kids','users','دانش‌آموزان'],['anl','chart','تحلیل و PDF'],['aexams','award','آزمون‌ها'],['rep','list','گزارش‌ها']]
+};
+const I={
+  home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+  pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.3.6 3.5 2.4 3.5 5"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  flame:'<path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4-1-6 1-9.5z"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+  msg:'<path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/>',
+  layers:'<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/>'
+};
+const ic=(n,z=19)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg>`;
+const empty=t=>`<div class="emp"><svg viewBox="0 0 120 90"><ellipse cx="60" cy="80" rx="40" ry="6" fill="#e6e8f4"/><rect x="30" y="20" width="60" height="50" rx="12" fill="#ececff"/><path d="M42 38h36M42 48h24" stroke="#5b5ef4" stroke-width="4" stroke-linecap="round"/></svg><p class="muted">${t}</p></div>`;
+const av=s=>{const h=[...(s.code||'A')].reduce((a,c)=>a+c.charCodeAt(0),0)*7%360;return`<span class="av" style="background:linear-gradient(135deg,hsl(${h} 80% 62%),hsl(${(h+45)%360} 75% 52%))">${esc([...(s.name||'؟')][0])}</span>`};
 const kpi=(i,c,k,v)=>`<div><span class="ic ${c}">${ic(i)}</span><span class="muted">${k}</span><b>${v}</b></div>`;
 const LG={a:'M20 32L62 10V44Z',b:'M62 10L104 32L62 44Z',l:'M10 46L38 62V70L22 62V94L10 102Z',r:'M84 62L108 48V100L84 86Z',s:'M6 98C40 76 82 46 110 30C86 54 46 84 6 98Z',k:'M106 54h8l2 14h-12z'};
 $('mk').innerHTML=`<path d="${LG.a}" fill="currentColor"/><path d="${LG.b}" fill="currentColor" opacity=".78"/><path d="${LG.l}" fill="currentColor"/><path d="${LG.r}" fill="currentColor" opacity=".85"/><path d="${LG.s}" style="fill:var(--sw,url(#sw))"/><path d="M110 30V50" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="110" cy="29" r="3.2" fill="currentColor"/><path d="${LG.k}" fill="currentColor"/>`;
 function mark(x,X,Y,z,col,sw){x.save();x.translate(X,Y);x.scale(z,z);x.fillStyle=col;[['a',1],['b',.78],['l',1],['r',.85],['k',1]].forEach(([k,o])=>{x.globalAlpha=o;x.fill(new Path2D(LG[k]))});x.globalAlpha=1;x.fillStyle=sw;x.fill(new Path2D(LG.s));x.restore()}
 
-// ---------- بانک فهرست کتب درسی تجربی (پایه دهم، یازدهم و دوازدهم) ----------
+// ---------- بانک فهرست کتب درسی تجربی (دهم، یازدهم، دوازدهم) ----------
 const STUDY_TYPES=['مطالعه اولیه و خط‌کشی','مطالعه عمقی و مفهومی','مرور و جمع‌بندی','تست آموزشی','تست زمان‌دار','تست ترکیبی و سنجشی','تحلیل آزمون','حل تمرین تشریحی','خلاصه‌نویسی / فلش‌کارت'];
 const TEST_TYPES=['تست آموزشی','تست زمان‌دار','تست سنجشی/آزمون','تست ترکیبی','تست‌های نشان‌دار / غلط','تمرین کتاب درسی'];
-
 const CURRICULUM={
   "زیست‌شناسی دهم":{
     "فصل ۱: دنیای زنده":["گفتار ۱: زیست‌شناسی چیست؟","گفتار ۲: گستره حیات","گفتار ۳: یاخته و بافت در بدن انسان"],
@@ -204,25 +348,25 @@ const CURRICULUM={
     "فصل ۲: حواس":["گفتار ۱: گیرنده‌های حسی","گفتار ۲: حواس ویژه","گفتار ۳: گیرنده‌های حسی جانوران"],
     "فصل ۳: دستگاه حرکتی":["گفتار ۱: استخوان‌ها و اسکلت","گفتار ۲: ماهیچه و حرکت"],
     "فصل ۴: تنظیم شیمیایی":["گفتار ۱: ارتباط شیمیایی","گفتار ۲: غده‌های درون‌ریز"],
-    "فصل ۵: ایمنی":["گفتار ۱: نخستین خط دفاعی: ورود ممنوع","گفتار ۲: دومین خط دفاعی: واکنش‌های عمومی ولی سریع","گفتار ۳: سومین خط دفاعی: دفاع اختصاصی"],
-    "فصل ۶: تقسیم یاخته":["گفتار ۱: فام‌تن (کروموزوم)","گفتار ۲: رشتمان (میتوز)","گفتار ۳: کاستمان (میوز) و تولیدمثل جنسی"],
+    "فصل ۵: ایمنی":["گفتار ۱: نخستین خط دفاعی","گفتار ۲: دومین خط دفاعی","گفتار ۳: سومین خط دفاعی"],
+    "فصل ۶: تقسیم یاخته":["گفتار ۱: فام‌تن (کروموزوم)","گفتار ۲: رشتمان (میتوز)","گفتار ۳: کاستمان (میوز)"],
     "فصل ۷: تولیدمثل":["گفتار ۱: دستگاه تولیدمثل در مرد","گفتار ۲: دستگاه تولیدمثل در زن","گفتار ۳: رشد و نمو جنین","گفتار ۴: تولیدمثل در جانوران"],
     "فصل ۸: تولیدمثل نهاندانگان":["گفتار ۱: تولیدمثل غیرجنسی","گفتار ۲: تولیدمثل جنسی","گفتار ۳: از یاخته تخم تا گیاه"],
-    "فصل ۹: پاسخ گیاهان به محرک‌ها":["گفتار ۱: تنظیم‌کننده‌های رشد در گیاهان","گفتار ۲: پاسخ به محیط"]
+    "فصل ۹: پاسخ گیاهان به محرک‌ها":["گفتار ۱: تنظیم‌کننده‌های رشد","گفتار ۲: پاسخ به محیط"]
   },
   "زیست‌شناسی دوازدهم":{
     "فصل ۱: مولکول‌های اطلاعاتی":["گفتار ۱: نوکلئیک اسیدها","گفتار ۲: همانندسازی دنا","گفتار ۳: پروتئین‌ها"],
     "فصل ۲: جریان اطلاعات در یاخته":["گفتار ۱: رونویسی","گفتار ۲: به سوی پروتئین","گفتار ۳: تنظیم بیان ژن"],
     "فصل ۳: انتقال اطلاعات در نسل‌ها":["گفتار ۱: مفاهیم پایه","گفتار ۲: انواع صفات"],
-    "فصل ۴: تغییر در اطلاعات وراثتی":["گفتار ۱: تغییر در ماده وراثتی جانداران","گفتار ۲: تغییر در جمعیت‌ها","گفتار ۳: تغییر در گونه‌ها"],
+    "فصل ۴: تغییر در اطلاعات وراثتی":["گفتار ۱: تغییر در ماده وراثتی","گفتار ۲: تغییر در جمعیت‌ها","گفتار ۳: تغییر در گونه‌ها"],
     "فصل ۵: از ماده به انرژی":["گفتار ۱: تأمین انرژی","گفتار ۲: اکسایش بیشتر","گفتار ۳: زیستن مستقل از اکسیژن"],
-    "فصل ۶: از انرژی به ماده":["گفتار ۱: فتوسنتز: تبدیل انرژی نور به انرژی شیمیایی","گفتار ۲: واکنش‌های فتوسنتزی","گفتار ۳: فتوسنتز در شرایط دشوار"],
-    "فصل ۷: فناوری‌های نوین زیستی":["گفتار ۱: زیست‌فناوری و مهندسی ژنتیک","گفتار ۲: فناوری مهندسی پروتئین و بافت","گفتار ۳: کاربردهای زیست‌فناوری"],
+    "فصل ۶: از انرژی به ماده":["گفتار ۱: فتوسنتز","گفتار ۲: واکنش‌های فتوسنتزی","گفتار ۳: فتوسنتز در شرایط دشوار"],
+    "فصل ۷: فناوری‌های نوین زیستی":["گفتار ۱: زیست‌فناوری و مهندسی ژنتیک","گفتار ۲: مهندسی پروتئین و بافت","گفتار ۳: کاربردهای زیست‌فناوری"],
     "فصل ۸: رفتارهای جانوران":["گفتار ۱: اساس رفتار","گفتار ۲: انتخاب طبیعی و رفتار","گفتار ۳: ارتباط و زندگی گروهی"]
   },
   "شیمی دهم":{
     "فصل ۱: کیهان زادگاه عنصرها":["عنصرها و خاستگاه آن‌ها","جرم اتمی میانگین و ایزوتوپ‌ها","طیف نشری خطی و مدل بور","آرایش الکترونی اتم‌ها"],
-    "فصل ۲: ردپای گازها در زندگی":["هواکره و ساختار آن","قوانین گازها و استوکیومتری واکنش‌ها","واکنش‌های سوختن و گرما"],
+    "فصل ۲: ردپای گازها در زندگی":["هواکره و ساختار آن","قوانین گازها و استوکیومتری","واکنش‌های سوختن و گرما"],
     "فصل ۳: آب، آهنگ زندگی":["محلول‌ها و انحلال‌پذیری","غلظت مولی و درصدی","نیروهای بین مولکولی و خواص آب"]
   },
   "شیمی یازدهم":{
@@ -233,76 +377,75 @@ const CURRICULUM={
   "شیمی دوازدهم":{
     "فصل ۱: مولکول‌ها در خدمت تندرستی":["اسیدها و بازها","pH و ثابت یونش","پاک‌کننده‌های صابونی و غیرصابونی"],
     "فصل ۲: آسایش و رفاه در سایه شیمی":["اکسایش و کاهش","سلول‌های گالوانی","برقکافت و آبکاری"],
-    "فصل ۳: شیمی جلوه‌ای از هنر، زیبایی و ماندگاری":["جامدهای یونی، مولکولی و کووالانسی","رنگ و رنگدانه‌ها"],
-    "فصل ۴: شیمی، راهی به سوی آینده‌ای روشن‌تر":["مبدل‌های کاتالیستی","فناوری‌های سبز و تعادل شیمیایی"]
+    "فصل ۳: شیمی جلوه‌ای از هنر":["جامدهای یونی، مولکولی و کووالانسی","رنگ و رنگدانه‌ها"],
+    "فصل ۴: شیمی، راهی به سوی آینده":["مبدل‌های کاتالیستی","فناوری‌های سبز و تعادل شیمیایی"]
   },
   "فیزیک دهم":{
-    "فصل ۱: فیزیک و اندازه‌گیری":["مدل‌سازی در فیزیک","کمیت‌های فیزیکی و یکاها","دقت و خطای اندازه‌گیری","چگالی"],
-    "فصل ۲: ویژگی‌های فیزیکی مواد":["حالت‌های ماده و نیروهای بین مولکولی","فشار در شاره‌ها","شناوری و اصل ارشمیدس","اصل برنولی"],
-    "فصل ۳: کار، انرژی و توان":["کار انجام‌شده توسط نیروی ثابت","انرژی جنبشی و پتانسیل","پایستگی انرژی مکانیکی","توان و بازده"],
-    "فصل ۴: دما و گرما":["دما و دماسنجی","انبساط گرمایی","گرما و ظرفیت گرمایی","تغییر حالت‌های ماده","روش‌های انتقال گرما"]
+    "فصل ۱: فیزیک و اندازه‌گیری":["مدل‌سازی و یکاها","دقت و خطای اندازه‌گیری","چگالی"],
+    "فصل ۲: ویژگی‌های فیزیکی مواد":["حالت‌های ماده","فشار در شاره‌ها","شناوری و ارشمیدس","اصل برنولی"],
+    "فصل ۳: کار، انرژی و توان":["کار نیروی ثابت","انرژی جنبشی و پتانسیل","پایستگی انرژی مکانیکی","توان و بازده"],
+    "فصل ۴: دما و گرما":["دما و دماسنجی","انبساط گرمایی","گرما و تغییر حالت","روش‌های انتقال گرما"]
   },
   "فیزیک یازدهم":{
     "فصل ۱: الکتریسیته ساکن":["بار الکتریکی و قانون کولن","میدان الکتریکی","پتانسیل الکتریکی","خازن"],
-    "فصل ۲: جریان الکتریکی و مدارهای جریان مستقیم":["جریان و مقاومت الکتریکی","قانون اهم و توان","مدارهای سری و موازی","نیروی محرکه و مقاومت درونی"],
-    "فصل ۳: مغناطیس و القای الکترومغناطیسی":["میدان مغناطیسی و نیروی مغناطیسی","میدان مغناطیسی سیم و سیم‌لوله","شار مغناطیسی و قانون فاراده","خودالقا و جریان متناوب"]
+    "فصل ۲: جریان الکتریکی و مدارها":["جریان و مقاومت","قانون اهم و توان","مدارهای سری و موازی","نیروی محرکه"],
+    "فصل ۳: مغناطیس و القا":["میدان و نیروی مغناطیسی","سیم و سیم‌لوله","شار و قانون فاراده","خودالقا و جریان متناوب"]
   },
   "فیزیک دوازدهم":{
-    "فصل ۱: حرکت بر خط راست":["شناخت حرکت","حرکت با سرعت ثابت","حرکت با شتاب ثابت","سقوط آزاد"],
-    "فصل ۲: دینامیک و حرکت دایره‌ای":["قوانین نیوتن","نیروهای خاص (اصطکاک، کشسانی، گرانش)","حرکت دایره‌ای یکنواخت"],
+    "فصل ۱: حرکت بر خط راست":["شناخت حرکت","سرعت ثابت","شتاب ثابت","سقوط آزاد"],
+    "فصل ۲: دینامیک و حرکت دایره‌ای":["قوانین نیوتن","نیروهای خاص","حرکت دایره‌ای یکنواخت"],
     "فصل ۳: نوسان و موج":["نوسان هماهنگ ساده","موج و مشخصات آن","موج‌های الکترومغناطیسی و صوت","بازتاب، شکست و تداخل"],
-    "فصل ۴: آشنایی با فیزیک اتمی و هسته‌ای":["اثر فوتوالکتریک و طیف اتمی","لیزر","ساختار هسته و واپاشی پرتوزا"]
+    "فصل ۴: فیزیک اتمی و هسته‌ای":["اثر فوتوالکتریک و طیف اتمی","لیزر","ساختار هسته و واپاشی"]
   },
   "ریاضی دهم":{
-    "فصل ۱: مجموعه، الگو و دنباله":["مجموعه‌های متناهی و نامتناهی","متمم مجموعه","الگو و دنباله حسابی و هندسی"],
-    "فصل ۲: مثلثات":["نسبت‌های مثلثاتی","دایره مثلثاتی","روابط بین نسبت‌های مثلثاتی"],
-    "فصل ۳: توان‌های گویا و عبارت‌های جبری":["ریشه و توان گویا","اتحادها و تجزیه"],
-    "فصل ۴: معادله‌ها و نامعادله‌ها":["معادله درجه دوم","تعیین علامت و نامعادله"],
+    "فصل ۱: مجموعه، الگو و دنباله":["مجموعه‌ها","الگو و دنباله حسابی و هندسی"],
+    "فصل ۲: مثلثات":["نسبت‌های مثلثاتی","دایره مثلثاتی"],
+    "فصل ۳: توان‌های گویا و جبر":["ریشه و توان گویا","اتحادها و تجزیه"],
+    "فصل ۴: معادله و نامعادله":["معادله درجه دوم","تعیین علامت و نامعادله"],
     "فصل ۵: تابع":["مفهوم تابع","دامنه و برد","انواع توابع"],
-    "فصل ۶: شمارش بدون شمردن":["اصل جمع و ضرب","جایگشت و ترکیب"],
+    "فصل ۶: شمارش":["اصل جمع و ضرب","جایگشت و ترکیب"],
     "فصل ۷: آمار و احتمال":["آمار توصیفی","مفاهیم احتمال"]
   },
   "ریاضی یازدهم":{
-    "فصل ۱: هندسه تحلیلی و جبر":["معادله خط","فاصله نقطه از خط","معادله‌های گویا و رادیکالی"],
+    "فصل ۱: هندسه تحلیلی و جبر":["معادله خط","معادله‌های گویا و رادیکالی"],
     "فصل ۲: هندسه":["ترسیم‌های هندسی","قضیه تالس و تشابه"],
     "فصل ۳: تابع":["توابع نمایی و لگاریتمی","معادلات نمایی و لگاریتمی"],
-    "فصل ۴: مثلثات":["واحدهای اندازه‌گیری زاویه","توابع مثلثاتی","فرمول‌های جمع و تفریق"],
-    "فصل ۵: حد و پیوستگی":["مفهوم حد","حدهای یک‌طرفه","پیوستگی"],
+    "فصل ۴: مثلثات":["توابع مثلثاتی","فرمول‌های جمع و تفریق"],
+    "فصل ۵: حد و پیوستگی":["مفهوم حد","پیوستگی"],
     "فصل ۶: آمار و احتمال":["احتمال شرطی","پیشامدهای مستقل"]
   },
   "ریاضی دوازدهم":{
-    "فصل ۱: تابع":["توابع چندجمله‌ای و گویا","ترکیب توابع و تابع معکوس"],
+    "فصل ۱: تابع":["توابع چندجمله‌ای و گویا","ترکیب و تابع معکوس"],
     "فصل ۲: مثلثات":["تناوب و تانژانت","معادلات مثلثاتی"],
-    "فصل ۳: حد بی‌نهایت و حد در بی‌نهایت":["حد بی‌نهایت","حد در بی‌نهایت و مجانب‌ها"],
-    "فصل ۴: مشتق":["مفهوم مشتق و مشتق‌پذیری","قواعد مشتق‌گیری","کاربرد مشتق (اکسترمم‌ها و بهینه‌سازی)"],
-    "فصل ۵: هندسه":["مقاطع مخروطی (دایره، سهمی، بیضی)"],
-    "فصل ۶: احتمال":["قانون احتمال کل و بیز","آزمایش برنولی"]
+    "فصل ۳: حد بی‌نهایت":["حد بی‌نهایت","حد در بی‌نهایت و مجانب‌ها"],
+    "فصل ۴: مشتق":["مفهوم و قواعد مشتق","کاربرد مشتق"],
+    "فصل ۵: هندسه":["مقاطع مخروطی"],
+    "فصل ۶: احتمال":["احتمال کل و بیز","آزمایش برنولی"]
   },
   "زمین‌شناسی یازدهم":{
-    "فصل ۱: آفرینش و تکامل زمین":["پیدایش منظومه شمسی و زمین","تاریخچه زمین و فسیل‌ها"],
-    "فصل ۲: منابع معدنی و ذخایر انرژی":["کانی‌ها و سنگ‌ها","سوخت‌های فسیلی و انرژی‌های نو"],
+    "فصل ۱: آفرینش و تکامل زمین":["پیدایش زمین","تاریخچه زمین و فسیل‌ها"],
+    "فصل ۲: منابع معدنی و انرژی":["کانی‌ها و سنگ‌ها","سوخت‌های فسیلی"],
     "فصل ۳: منابع آب و خاک":["آب‌های زیرزمینی","خاک و فرسایش"],
     "فصل ۴: مخاطرات زمین‌شناختی":["زمین‌لرزه","آتشفشان و زمین‌لغزش"]
   },
   "عمومی / زبان / ادبیات / دینی / عربی":{
     "ادبیات فارسی":["قرابت معنایی","آرایه‌های ادبی","دستور زبان","لغت و املا"],
     "عربی":["ترجمه و تعریب","قواعد","درک مطلب"],
-    "زبان انگلیسی":["گرامر","واژگان","کلوز تست و ریدینگ"],
-    "دین و زندگی":["مطالعه متن و آیات","مرور پیام‌ها"],
-    "سلامت و بهداشت / هویت":["مطالعه خط به خط کتاب","مرور نکات امتحانی"]
+    "زبان انگلیسی":["گرامر","واژگان","کلوز و ریدینگ"],
+    "دین و زندگی":["متن و آیات","پیام‌ها"],
+    "سلامت و هویت":["مطالعه کتاب","نکات امتحانی"]
   }
 };
 
-const CLOUD={b:'6b27974b1b791d55a1004e3c',k:'$2a$10$X0YAFOZtsj3aLryffK5RO.oVxbpfV36MVwsx8R9YG6k7hz2wISbu.'};
 function setTh(t){document.documentElement.dataset.th=t;localStorage.setItem(KEY+'_t',t);$('th').innerHTML=ic(t==='dark'?'sun':'moon',18);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0b0e1c':'#f4f5fb'}
 const toggleTh=()=>setTh(document.documentElement.dataset.th==='dark'?'light':'dark');
 const channel=('BroadcastChannel' in window)?new BroadcastChannel(CHANNEL_NAME):null;
 
 function loadLocal(){
   try{
-    const raw=JSON.parse(localStorage.getItem(KEY)||'{}');
-    return{cfg:{},students:{},logs:[],notifs:[],comments:[],...raw};
-  }catch{return{cfg:{},students:{},logs:[],notifs:[],comments:[]}}
+    const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('momentum_v4')||'{}');
+    return{cfg:{},students:{},logs:[],notifs:[],comments:[],exams:[],...raw};
+  }catch{return{cfg:{},students:{},logs:[],notifs:[],comments:[],exams:[]}}
 }
 let S=loadLocal();
 if(!S.students||!Object.keys(S.students).length){
@@ -310,55 +453,61 @@ if(!S.students||!Object.keys(S.students).length){
 }
 let me=(()=>{try{return JSON.parse(localStorage.getItem(KEY+'_s')||'{}')}catch{return{}}})();
 let pane,dirty=false,primed=false;
+let anlState={code:'',range:'7',from:addDaysJKey(tsToJKey(),-7),to:tsToJKey()};
 
-// ---------- همگام‌سازی: محلی + ابری ----------
+// ---------- همگام‌سازی بدون خطای مزاحم ----------
 function broadcastLocal(){if(channel)channel.postMessage({type:'momentum_sync',ts:Date.now()})}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));dirty=true;broadcastLocal();sync()};
-function badge(s,c){const e=$('sb');e.className='chip '+(s==='ok'?'ok':s==='err'?'err':'');e.lastChild.textContent={ok:'زنده',err:'خطای اتصال',off:'محلی',wait:'در حال اتصال…'}[s]+(c?' ('+c+')':'')}
-const sig=o=>[(o.logs||[]).length,(o.notifs||[]).length,(o.comments||[]).length,Object.keys(o.students||{}).length,(o.notifs||[]).filter(n=>n.read).length,(o.comments||[]).filter(c=>c.read).length].join();
+function badge(s,c){
+  const e=$('sb');
+  e.className='chip '+(s==='ok'?'ok':s==='err'?'w':'');
+  e.lastChild.textContent={ok:'متصل (زنده)',err:'آفلاین (ذخیره محلی)',off:'محلی',wait:'در حال بررسی…'}[s]+(c?' · '+c:'');
+}
+const sig=o=>[(o.logs||[]).length,(o.notifs||[]).length,(o.comments||[]).length,(o.exams||[]).length,Object.keys(o.students||{}).length,(o.notifs||[]).filter(n=>n.read).length].join();
 function mergeIn(r){
-  const by=(a,b,f)=>{const m=new Map();[...a,...b].forEach(x=>m.set(x.id,m.has(x.id)?f(m.get(x.id),x):x));return[...m.values()]};
+  const by=(a,b,f)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(x&&x.id)m.set(x.id,m.has(x.id)?f(m.get(x.id),x):x)});return[...m.values()]};
   S.logs=by(S.logs,r.logs||[],a=>a).sort((a,b)=>a.ts-b.ts);
+  S.exams=by(S.exams,r.exams||[],a=>a).sort((a,b)=>a.ts-b.ts);
   S.notifs=by(S.notifs,r.notifs||[],(a,b)=>({...a,read:a.read||b.read})).sort((a,b)=>a.ts-b.ts);
   S.comments=by(S.comments,r.comments||[],(a,b)=>({...a,read:a.read||b.read})).sort((a,b)=>a.ts-b.ts);
   S.students={...(r.students||{}),...S.students};
 }
-const cfg=()=>S.cfg&&S.cfg.b&&S.cfg.k?S.cfg:CLOUD;
-let q=Promise.resolve();const sync=()=>(q=q.then(run,run));
-async function run(){
-  const{b,k}=cfg();if(!b||!k){badge('off');return}
-  if(!primed)badge('wait');
+const cfg=()=>S.cfg&&S.cfg.b&&S.cfg.k?S.cfg:null;
+let q=Promise.resolve();
+const sync=(manual=false)=>(q=q.then(()=>run(manual),()=>run(manual)));
+async function run(manual){
+  const c=cfg();
+  if(!c){badge('off');return}
+  if(manual)badge('wait');
   try{
-    const u='https://api.jsonbin.io/v3/b/'+encodeURIComponent(b),h={'X-Master-Key':k};
-    const r=await fetch(u+'/latest',{headers:h,cache:'no-store',signal:AbortSignal.timeout(12000)});
+    const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),7000);
+    const u='https://api.jsonbin.io/v3/b/'+encodeURIComponent(c.b),h={'X-Master-Key':c.k};
+    const r=await fetch(u+'/latest',{headers:h,cache:'no-store',signal:ctrl.signal});
+    clearTimeout(tm);
     if(!r.ok)throw r.status;
     const rec=(await r.json()).record||{};
-    const kl=new Set(S.logs.map(l=>l.id)),kc=new Set(S.comments.map(c=>c.id)),was=sig(S);
+    const was=sig(S);
     mergeIn(rec);
     if(sig(S)!==sig(rec))dirty=true;
     if(dirty){
-      const p=await fetch(u,{method:'PUT',signal:AbortSignal.timeout(12000),headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments})});
+      const ctrl2=new AbortController();const tm2=setTimeout(()=>ctrl2.abort(),7000);
+      const p=await fetch(u,{method:'PUT',signal:ctrl2.signal,headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments,exams:S.exams})});
+      clearTimeout(tm2);
       if(!p.ok)throw p.status;dirty=false;
     }
     localStorage.setItem(KEY,JSON.stringify(S));badge('ok');
-    if(primed){
-      const fl=S.logs.filter(l=>!kl.has(l.id)&&l.by!=='adv'),fc=S.comments.filter(c=>!kc.has(c.id)&&c.code===me.code);
-      if(me.role==='adv'&&fl.length){toast('📥 گزارش جدید از '+fl.map(l=>l.name).join('، '));document.title='(●) MOMENTUM'}
-      if(me.role==='stu'&&fc.length)toast('💬 پیام جدید از مشاور');
-    }
     if(me.role&&(!primed||sig(S)!==was))render();
     primed=true;
   }catch(e){
-    const msg=e===401?'401 (VPN را خاموش یا کلید را چک کنید)':(e&&e.name==='TimeoutError'?'زمان‌بر':e);
-    badge('err',msg);
+    badge('err');
+    if(manual)toast('اتصال ابری برقرار نشد؛ اطلاعات روی دستگاه ذخیره می‌شود.');
   }
 }
-setInterval(()=>{if(me.role&&!document.hidden)sync()},8000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='MOMENTUM | شتاب یادگیری';if(me.role)sync()}});
-window.addEventListener('storage',e=>{if(e.key===KEY){const fresh=loadLocal();mergeIn(fresh);render()}});
-if(channel)channel.onmessage=()=>{const fresh=loadLocal();mergeIn(fresh);render()};
+setInterval(()=>{if(me.role&&!document.hidden&&cfg())sync()},12000);
+window.addEventListener('storage',e=>{if(e.key===KEY){mergeIn(loadLocal());render()}});
+if(channel)channel.onmessage=()=>{mergeIn(loadLocal());render()};
 
-// ---------- پارت‌های درسی کشویی ----------
+// ---------- پارت‌های درسی ----------
 let sesCounter=0;
 function addSessionRow(pref={}){
   const id='ses_'+(++sesCounter);
@@ -367,22 +516,24 @@ function addSessionRow(pref={}){
   div.className='subcard';div.id=id;div.dataset.ses='1';
   div.innerHTML=`
     <div class="row" style="justify-content:space-between;margin-bottom:6px">
-      <b style="font-size:.82rem;color:var(--c1)">پارت درسی #${sesCounter}</b>
-      <button type="button" class="del" onclick="removeSes('${id}')">حذف پارت</button>
+      <b style="font-size:.82rem;color:var(--c1)">پارت درسی #${fa(sesCounter)}</b>
+      <button type="button" class="del" onclick="removeSes('${id}')">حذف</button>
     </div>
     <div class="g2">
       <div><label>درس و پایه</label><select class="s-subj" onchange="fillChapters('${id}')">${subjects.map(s=>`<option value="${esc(s)}" ${pref.subj===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
       <div><label>فصل / مبحث</label><select class="s-chap" onchange="fillTopics('${id}')"></select></div>
       <div><label>گفتار / زیرفصل</label><select class="s-topic"></select></div>
-      <div><label>ریز موضوع / یادداشت مبحث</label><input class="s-subtopic" placeholder="مثلاً ص ۱۴ تا ۱۹، شکل قلب…" value="${esc(pref.subtopic||'')}"></div>
+      <div><label>ریز موضوع / صفحات</label><input class="s-subtopic" placeholder="مثلاً ص ۱۴ تا ۱۹…" value="${esc(pref.subtopic||'')}"></div>
+      <div><label>منبع تست یا تمرین</label><input class="s-src" list="srcList" placeholder="خیلی سبز، IQ، کتاب درسی…" value="${esc(pref.src||'')}"></div>
       <div><label>نوع مطالعه</label><select class="s-stype">${STUDY_TYPES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></div>
-      <div><label>ساعت مطالعه این پارت</label><input class="s-hrs" type="number" step=".25" min="0" max="16" value="${pref.hrs||''}" oninput="calcSesSummary()" placeholder="مثلاً 2"></div>
+      <div><label>ساعت مطالعه پارت</label><input class="s-hrs" type="number" step=".25" min="0" max="16" value="${pref.hrs||''}" oninput="calcSesSummary()" placeholder="مثلاً 2"></div>
       <div><label>نوع تست</label><select class="s-ttype">${TEST_TYPES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></div>
-      <div class="g3" style="grid-column:1/-1">
-        <div><label>تعداد کل تست</label><input class="s-tests" type="number" min="0" value="${pref.tests||''}" oninput="calcSesSummary()" placeholder="۰"></div>
-        <div><label>تست درست</label><input class="s-ok" type="number" min="0" value="${pref.ok||''}" oninput="calcSesSummary()" placeholder="۰"></div>
-        <div><label>تعداد تمرین تشریحی</label><input class="s-ex" type="number" min="0" value="${pref.ex||''}" oninput="calcSesSummary()" placeholder="۰"></div>
-      </div>
+    </div>
+    <div class="g4" style="margin-top:6px">
+      <div><label>تست درست</label><input class="s-ok" type="number" min="0" value="${pref.ok||''}" oninput="calcSesSummary()" placeholder="۰"></div>
+      <div><label>تست غلط</label><input class="s-wr" type="number" min="0" value="${pref.wr||''}" oninput="calcSesSummary()" placeholder="۰"></div>
+      <div><label>تست نزده</label><input class="s-bl" type="number" min="0" value="${pref.bl||''}" oninput="calcSesSummary()" placeholder="۰"></div>
+      <div><label>تمرین تشریحی</label><input class="s-ex" type="number" min="0" value="${pref.ex||''}" oninput="calcSesSummary()" placeholder="۰"></div>
     </div>`;
   $('sesWrap').appendChild(div);
   fillChapters(id,pref.chap,pref.topic);
@@ -392,8 +543,7 @@ function fillChapters(id,selChap,selTopic){
   const el=$(id);if(!el)return;
   const subj=el.querySelector('.s-subj').value;
   const chaps=Object.keys(CURRICULUM[subj]||{});
-  const cEl=el.querySelector('.s-chap');
-  cEl.innerHTML=chaps.map(c=>`<option value="${esc(c)}" ${selChap===c?'selected':''}>${esc(c)}</option>`).join('');
+  el.querySelector('.s-chap').innerHTML=chaps.map(c=>`<option value="${esc(c)}" ${selChap===c?'selected':''}>${esc(c)}</option>`).join('');
   fillTopics(id,selTopic);
 }
 function fillTopics(id,selTopic){
@@ -408,181 +558,508 @@ function removeSes(id){
   el.remove();calcSesSummary();
 }
 function readSessions(){
-  return [...document.querySelectorAll('#sesWrap [data-ses]')].map(el=>({
-    subj:el.querySelector('.s-subj').value,
-    chap:el.querySelector('.s-chap').value,
-    topic:el.querySelector('.s-topic').value,
-    subtopic:el.querySelector('.s-subtopic').value.trim().slice(0,120),
-    stype:el.querySelector('.s-stype').value,
-    ttype:el.querySelector('.s-ttype').value,
-    hours:cl(el.querySelector('.s-hrs').value,0,16),
-    tests:cl(el.querySelector('.s-tests').value,0,1000),
-    ok:cl(el.querySelector('.s-ok').value,0,1000),
-    ex:cl(el.querySelector('.s-ex').value,0,500)
-  }));
+  return [...document.querySelectorAll('#sesWrap [data-ses]')].map(el=>{
+    const ok=cl(el.querySelector('.s-ok').value,0,1000);
+    const wr=cl(el.querySelector('.s-wr').value,0,1000);
+    const bl=cl(el.querySelector('.s-bl').value,0,1000);
+    const tests=ok+wr+bl;
+    return{
+      subj:el.querySelector('.s-subj').value,
+      chap:el.querySelector('.s-chap').value,
+      topic:el.querySelector('.s-topic').value,
+      subtopic:el.querySelector('.s-subtopic').value.trim().slice(0,120),
+      src:el.querySelector('.s-src').value.trim().slice(0,60),
+      stype:el.querySelector('.s-stype').value,
+      ttype:el.querySelector('.s-ttype').value,
+      hours:cl(el.querySelector('.s-hrs').value,0,16),
+      ok,wr,bl,tests,
+      pct:calcPct(ok,wr,bl),
+      ex:cl(el.querySelector('.s-ex').value,0,500)
+    };
+  });
 }
 function calcSesSummary(){
   const list=readSessions();
-  const h=list.reduce((a,s)=>a+s.hours,0),t=list.reduce((a,s)=>a+s.tests,0),ok=list.reduce((a,s)=>a+Math.min(s.ok,s.tests),0),ex=list.reduce((a,s)=>a+s.ex,0);
-  const acc=t>0?Math.round(ok/t*100)+'%':'—';
-  $('sesSummary').innerHTML=`مجموع امروز: <b>${fa(h)} ساعت</b> · <b>${fa(t)} تست</b> · <b>${fa(ex)} تمرین</b> · درصد درستی: <b>${acc}</b>`;
+  const h=list.reduce((a,s)=>a+s.hours,0),ok=list.reduce((a,s)=>a+s.ok,0),wr=list.reduce((a,s)=>a+s.wr,0),bl=list.reduce((a,s)=>a+s.bl,0),ex=list.reduce((a,s)=>a+s.ex,0);
+  const tot=ok+wr+bl,pct=calcPct(ok,wr,bl);
+  $('sesSummary').innerHTML=`مجموع: <b>${fa(h)} ساعت</b> · <b>${fa(tot)} تست</b> (درست: <b>${fa(ok)}</b> | غلط: <b>${fa(wr)}</b> | نزده: <b>${fa(bl)}</b>) · درصد: <b>${pct!==null?fa(pct)+'%':'—'}</b> · تمرین: <b>${fa(ex)}</b>`;
 }
 
 // ---------- ابزارها ----------
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),3200)}
 const mine=()=>S.logs.filter(l=>l.code===me.code);
-const hrs=(L,k)=>L.filter(l=>l.day===k).reduce((a,l)=>a+Number(l.hours||0),0);
-const streak=L=>{let s=0,i=hrs(L,dayKey(Date.now()))>0?0:1;while(L.some(l=>l.day===dayKey(Date.now()-i*864e5))){s++;i++}return s};
-const bars=(L,goal=8,cls='')=>{let h='';for(let i=6;i>=0;i--){const k=dayKey(Date.now()-i*864e5),v=hrs(L,k);h+=`<div class="bar" title="${fdate(k)}: ${fa(v)}"><i class="${v>=goal?'hit':v>0?'on':''}" style="height:${Math.max(4,Math.min(100,v/goal*100))}%"></i><span>${new Date(k+'T12:00:00').toLocaleDateString('fa-IR',{weekday:'narrow'})}</span></div>`}return`<div class="bars ${cls}">${h}</div>`};
-function status(L){if(!L.length)return['بدون گزارش',''];const last=L.reduce((a,l)=>l.day>a?l.day:a,''),d=Math.round((new Date(dayKey(Date.now()))-new Date(last))/864e5);return d<=0?['امروز ثبت کرده','ok']:d==1?['۱ روز بی‌گزارش','w']:[fa(d)+' روز بی‌گزارش','d']}
+const hrs=(L,jk)=>L.filter(l=>l.jday===jk).reduce((a,l)=>a+Number(l.hours||0),0);
+const streak=L=>{let s=0,today=tsToJKey(),i=hrs(L,today)>0?0:1;while(L.some(l=>l.jday===addDaysJKey(today,-i))){s++;i++}return s};
+const bars=(L,goal=8,cls='')=>{
+  let h='',today=tsToJKey();
+  for(let i=6;i>=0;i--){
+    const jk=addDaysJKey(today,-i),v=hrs(L,jk),[d,m]=jKeyShort(jk);
+    h+=`<div class="bar" title="${jKeyToLabel(jk)}: ${fa(v)} ساعت"><i class="${v>=goal?'hit':v>0?'on':''}" style="height:${Math.max(4,Math.min(100,v/goal*100))}%"></i><span>${d} ${m.slice(0,3)}</span></div>`;
+  }
+  return`<div class="bars ${cls}">${h}</div>`;
+};
+function status(L){
+  if(!L.length)return['بدون گزارش',''];
+  const last=L.reduce((a,l)=>l.jday>a?l.jday:a,''),d=jKeyDiffDays(tsToJKey(),last);
+  return d<=0?['امروز ثبت کرده','ok']:d===1?['۱ روز بی‌گزارش','w']:[fa(d)+' روز بی‌گزارش','d'];
+}
 const logHtml=l=>{
-  const d=new Date(l.day+'T12:00:00'),cs=S.comments.filter(c=>c.logId===l.id);
-  const acc=l.tests>0&&l.correct!=null?Math.round(l.correct/l.tests*100)+'%':'';
+  const[d,m]=jKeyShort(l.jday);
+  const cs=S.comments.filter(c=>c.logId===l.id);
+  const pct=calcPct(l.correct,l.wrong,l.blank);
   const timeInfo=(l.wake||l.start||l.sleep)?`<div class="muted" style="font-size:.72rem">بیداری: ${esc(l.wake||'—')} · شروع: ${esc(l.start||'—')} · خواب: ${esc(l.sleep||'—')}</div>`:'';
-  const sesHtml=(l.sessions&&l.sessions.length)?l.sessions.map(s=>`<div class="ses-tag"><b>${esc(s.subj)}</b> · ${esc(s.chap)} (${esc(s.topic)})${s.subtopic?' — '+esc(s.subtopic):''} | ${esc(s.stype)} | ${fa(s.hours)}h · ${fa(s.tests)} تست (${s.tests>0?Math.round(Math.min(s.ok,s.tests)/s.tests*100)+'%':'—'})${s.ex?' · '+fa(s.ex)+' تمرین':''}</div>`).join(''):'';
-  return`<div class="it"><div class="dt"><b>${d.toLocaleDateString('fa-IR',{day:'numeric'})}</b><span>${d.toLocaleDateString('fa-IR',{month:'short'})}</span></div><div><b>${esc(l.name||'')}</b> ${l.by==='adv'?'<span class="chip">ثبت مشاور</span>':''}<span class="muted">${fa(l.hours)} ساعت · ${fa(l.tests)} تست${acc?' ('+acc+' درست)':''}${l.ex?' · '+fa(l.ex)+' تمرین':''} · تمرکز ${fa(l.quality)}/۱۰${l.notes?' — '+esc(l.notes):''}</span>${timeInfo}${sesHtml?`<div style="margin-top:4px">${sesHtml}</div>`:''}${cs.map(c=>`<div class="cm">${ic('msg',14)}<span>${esc(c.text)}</span></div>`).join('')}${me.role==='adv'?`<button class="gh sm" style="margin-top:8px" data-c="${esc(l.id)}" data-s="${esc(l.code)}" onclick="cmtSheet(this.dataset.s,this.dataset.c)">کامنت روی این گزارش</button>`:''}</div><span class="chip t1">${fa(l.hours)}h</span></div>`;
+  const sesHtml=(l.sessions&&l.sessions.length)?l.sessions.map(s=>`<div class="ses-tag"><b>${esc(s.subj)}</b> · ${esc(s.chap)} (${esc(s.topic)})${s.subtopic?' — '+esc(s.subtopic):''}${s.src?' | منبع: <b>'+esc(s.src)+'</b>':''}<br><span class="muted" style="display:inline">${esc(s.stype)} · ${fa(s.hours)} ساعت · تست: ${fa(s.tests)} (✓${fa(s.ok)} ✗${fa(s.wr)} ○${fa(s.bl)} | ${s.pct!==null?fa(s.pct)+'%':'—'})${s.ex?' · تمرین: '+fa(s.ex):''}</span></div>`).join(''):'';
+  return`<div class="it"><div class="dt"><b>${d}</b><span>${m}</span></div><div><b>${esc(l.name||'')}</b> ${l.by==='adv'?'<span class="chip">ثبت مشاور</span>':''}<span class="muted">${fa(l.hours)} ساعت · ${fa(l.tests)} تست${pct!==null?' (درصد: '+fa(pct)+'%)':''}${l.ex?' · '+fa(l.ex)+' تمرین':''} · تمرکز ${fa(l.quality)}/۱۰${l.notes?' — '+esc(l.notes):''}</span>${timeInfo}${sesHtml}${cs.map(c=>`<div class="cm">${ic('msg',14)}<span>${esc(c.text)}</span></div>`).join('')}${me.role==='adv'?`<button class="gh sm" style="margin-top:8px" data-c="${esc(l.id)}" data-s="${esc(l.code)}" onclick="cmtSheet(this.dataset.s,this.dataset.c)">کامنت روی گزارش</button>`:''}</div><span class="chip t1">${fa(l.hours)}h</span></div>`;
 };
 
 // ---------- رندر ----------
-function go(p){pane=p;document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('hidden',e.id!=='p-'+p));renderNav();if(p==='card')drawCard();scrollTo(0,0)}
-function renderNav(){const t=TABS[me.role]||[];$('nav').classList.toggle('hidden',!t.length);$('nav').innerHTML=t.map(([k,i,n])=>`<button class="${k===pane?'on':''}" onclick="go('${k}')">${ic(i,22)}${n}</button>`).join('')}
+function go(p){
+  pane=p;
+  document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('hidden',e.id!=='p-'+p));
+  renderNav();
+  if(p==='card'){populateCardSel();drawCard();renderTextExport();}
+  if(p==='anl')rAnl();
+  scrollTo(0,0);
+}
+function renderNav(){
+  const t=TABS[me.role]||[];
+  $('nav').classList.toggle('hidden',!t.length);
+  $('nav').innerHTML=t.map(([k,i,n])=>`<button class="${k===pane?'on':''}" onclick="go('${k}')">${ic(i,20)}${n}</button>`).join('');
+}
 function render(){
   const r=me.role;
   if(r==='stu'&&!S.students[me.code]){logout();return}
   $('auth').classList.toggle('hidden',!!r);$('stu').classList.toggle('hidden',r!=='stu');$('adv').classList.toggle('hidden',r!=='adv');$('out').classList.toggle('hidden',!r);
   if(r&&!pane)go(r==='stu'?'home':'live');
-  if(r==='stu')rStu();if(r==='adv')rAdv();renderNav();
+  if(r==='stu'){rStu();rStuExams();rCov(me.code,'p-cov');}
+  if(r==='adv'){rAdv();rAdvExams();if(pane==='anl')rAnl();}
+  renderNav();
 }
 function rStu(){
-  const st=S.students[me.code],L=mine(),goal=st.goal||8,t=hrs(L,dayKey(Date.now())),c=2*Math.PI*52;
-  const tot=L.reduce((a,l)=>a+Number(l.hours||0),0),tests=L.reduce((a,l)=>a+Number(l.tests||0),0),corr=L.reduce((a,l)=>a+Number(l.correct||0),0),s=streak(L);
-  const acc=tests>0?Math.round(corr/tests*100)+'%':'—';
-  $('p-home').innerHTML=`<div class="card hero"><div><div class="o8">سلام، خوش اومدی</div><h2>${esc(st.name)}</h2><div class="chip" style="margin-top:8px">${esc(st.grade)} · ${esc(st.code)}</div><p class="o8" style="margin-top:12px">${t>=goal?'هدف امروز کامل شد، عالی!':t>0?'ادامه بده، به هدفت نزدیکی':'امروز هنوز گزارشی ثبت نکردی'}</p></div>
+  const st=S.students[me.code],L=mine(),goal=st.goal||8,t=hrs(L,tsToJKey()),c=2*Math.PI*52;
+  const tot=L.reduce((a,l)=>a+Number(l.hours||0),0),tests=L.reduce((a,l)=>a+Number(l.tests||0),0);
+  const co=L.reduce((a,l)=>a+Number(l.correct||0),0),wr=L.reduce((a,l)=>a+Number(l.wrong||0),0),bl=L.reduce((a,l)=>a+Number(l.blank||0),0);
+  const pct=calcPct(co,wr,bl),s=streak(L);
+  $('p-home').innerHTML=`<div class="card hero"><div><div class="o8">${esc(st.grade)} · ${esc(st.code)}</div><h2>${esc(st.name)}</h2><div class="chip" style="margin-top:8px">${jKeyToLabel(tsToJKey())}</div></div>
   <svg class="ring" viewBox="0 0 120 120"><defs><linearGradient id="rg"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" stroke="url(#rg)" stroke-dasharray="${c*Math.min(1,t/goal)} ${c}"/><text class="rv" x="60" y="62" text-anchor="middle">${fa(t)}</text><text class="rl" x="60" y="80" text-anchor="middle">از ${fa(goal)} ساعت امروز</text></svg></div>
-  ${cmCard()}<div class="kp">${kpi('flame','t2','استمرار',fa(s)+' روز')}${kpi('book','t1','مجموع مطالعه',fa(tot)+' ساعت')}${kpi('target','t3','مجموع تست',fa(tests))}${kpi('check','t4','درصد درستی',acc)}</div>
+  ${cmCard()}<div class="kp">${kpi('flame','t2','استمرار',fa(s)+' روز')}${kpi('book','t1','مجموع مطالعه',fa(tot)+' ساعت')}${kpi('target','t3','مجموع تست',fa(tests))}${kpi('check','t4','میانگین درصد',pct!==null?fa(pct)+'%':'—')}</div>
   <div class="card"><h3>ساعت مطالعه در ۷ روز اخیر</h3>${bars(L,goal)}</div>`;
-  $('p-hist').innerHTML=L.length?L.slice().reverse().map(logHtml).join(''):`<div class="card">${empty('هنوز گزارشی ثبت نشده؛ از تب «ثبت» شروع کن.')}</div>`;
+  $('p-hist').innerHTML=L.length?L.slice().reverse().map(logHtml).join(''):`<div class="card">${empty('هنوز گزارشی ثبت نشده است.')}</div>`;
 }
+
+// ---------- بخش پوشش و پیشرفت دروس (کدوم بخش‌ها و چقدر خونده) ----------
+function rCov(code,targetId){
+  const L=S.logs.filter(l=>l.code===code);
+  const map={};
+  L.forEach(l=>(l.sessions||[]).forEach(s=>{
+    if(!map[s.subj])map[s.subj]={hours:0,tests:0,ok:0,wr:0,bl:0,ex:0,topics:{}};
+    const m=map[s.subj];
+    m.hours+=Number(s.hours||0);m.tests+=Number(s.tests||0);m.ok+=Number(s.ok||0);m.wr+=Number(s.wr||0);m.bl+=Number(s.bl||0);m.ex+=Number(s.ex||0);
+    const tk=`${s.chap} ← ${s.topic}`;
+    if(!m.topics[tk])m.topics[tk]={hours:0,tests:0,ok:0,wr:0,bl:0};
+    m.topics[tk].hours+=Number(s.hours||0);m.topics[tk].tests+=Number(s.tests||0);m.topics[tk].ok+=Number(s.ok||0);m.topics[tk].wr+=Number(s.wr||0);m.topics[tk].bl+=Number(s.bl||0);
+  }));
+  const subjs=Object.keys(map);
+  if(!subjs.length){$(targetId).innerHTML=`<div class="card">${empty('هنوز هیچ پارت درسی ثبت نشده است.')}</div>`;return;}
+  $(targetId).innerHTML=subjs.map(sj=>{
+    const m=map[sj],pct=calcPct(m.ok,m.wr,m.bl);
+    const totalTopics=Object.values(CURRICULUM[sj]||{}).reduce((a,b)=>a+b.length,0)||1;
+    const doneTopics=Object.keys(m.topics).length;
+    const covPct=Math.min(100,Math.round(doneTopics/totalTopics*100));
+    return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(sj)}</h3><span class="chip ok">${fa(doneTopics)} از ${fa(totalTopics)} مبحث (${fa(covPct)}%)</span></div>
+    <div class="prog"><i style="width:${covPct}%"></i></div>
+    <div class="muted" style="margin:8px 0">مجموع مطالعه: <b>${fa(m.hours)} ساعت</b> · تست: <b>${fa(m.tests)}</b> · درصد: <b>${pct!==null?fa(pct)+'%':'—'}</b> · تمرین: <b>${fa(m.ex)}</b></div>
+    ${Object.entries(m.topics).map(([tk,v])=>{const tp=calcPct(v.ok,v.wr,v.bl);return`<div class="ses-tag"><b>${esc(tk)}</b> — ${fa(v.hours)} ساعت · ${fa(v.tests)} تست (${tp!==null?fa(tp)+'%':'—'})</div>`}).join('')}</div>`;
+  }).join('');
+}
+
+// ---------- بخش مستقل کوییز و آزمون ----------
+function rStuExams(){
+  const exs=S.exams.filter(e=>e.code===me.code).sort((a,b)=>a.jday.localeCompare(b.jday));
+  const avgT=exs.length?Math.round(exs.reduce((a,e)=>a+Number(e.taraz||0),0)/exs.length):0;
+  const avgP=exs.length?Math.round(exs.reduce((a,e)=>a+Number(e.avgPct||0),0)/exs.length*10)/10:0;
+  const bestT=exs.length?Math.max(...exs.map(e=>Number(e.taraz||0))):0;
+  $('p-exams').innerHTML=`
+    <div class="kp">${kpi('award','t1','تعداد آزمون',fa(exs.length))}${kpi('chart','t3','میانگین تراز',avgT?fa(avgT):'—')}${kpi('flame','t2','بیشترین تراز',bestT?fa(bestT):'—')}${kpi('target','t4','میانگین درصد',exs.length?fa(avgP)+'%':'—')}</div>
+    <div class="card">
+      <h3>ثبت نتیجه کوییز یا آزمون</h3>
+      <div class="g2">
+        <div><label>عنوان آزمون / کوییز</label><input id="exTitle" placeholder="مثلاً قلم‌چی ۵ دی یا کوییز زیست"></div>
+        <div><label>تاریخ شمسی آزمون</label><div class="jdate" id="ex-date"></div></div>
+        <div><label>تراز کل (اختیاری)</label><input id="exTaraz" type="number" min="0" max="12000" placeholder="مثلاً 6450"></div>
+        <div><label>نوع</label><select id="exType"><option>آزمون جامع</option><option>آزمون مبحثی</option><option>کوییز کلاسی/مشاور</option></select></div>
+      </div>
+      <div class="g4" style="margin-top:8px">
+        <div><label>درصد زیست</label><input id="exBio" type="number" min="-33" max="100" placeholder="%"></div>
+        <div><label>درصد شیمی</label><input id="exChem" type="number" min="-33" max="100" placeholder="%"></div>
+        <div><label>درصد فیزیک</label><input id="exPhys" type="number" min="-33" max="100" placeholder="%"></div>
+        <div><label>درصد ریاضی</label><input id="exMath" type="number" min="-33" max="100" placeholder="%"></div>
+      </div>
+      <label>تحلیل و یادداشت آزمون</label><textarea id="exNote" placeholder="علت غلط‌ها، مدیریت زمان…"></textarea>
+      <button class="pri" onclick="addExam()">ثبت نتیجه آزمون</button>
+    </div>
+    ${exs.length?`<div class="card"><h3>روند پیشرفت تراز و درصد آزمون‌ها</h3>${renderLineChart(exs.map(e=>({label:jKeyShort(e.jday).join(' '),val:Number(e.taraz||e.avgPct||0)})),exs.some(e=>e.taraz)?'تراز':'درصد')}</div>`:''}
+    <div class="card"><h3>تاریخچه کوییزها و آزمون‌ها</h3>${exs.length?exs.slice().reverse().map(examHtml).join(''):empty('هنوز آزمونی ثبت نشده است.')}</div>`;
+  renderJPicker('ex-date',tsToJKey());
+}
+function examHtml(e){
+  const[d,m]=jKeyShort(e.jday);
+  const subs=[['زیست',e.bio],['شیمی',e.chem],['فیزیک',e.phys],['ریاضی',e.math]].filter(([,v])=>v!==''&&v!=null).map(([k,v])=>`${k}: <b>${fa(v)}%</b>`).join(' · ');
+  return`<div class="it"><div class="dt"><b>${d}</b><span>${m}</span></div><div><b>${esc(e.title)}</b> <span class="chip">${esc(e.type)}</span>${e.studentName&&me.role==='adv'?` <span class="chip t4">${esc(e.studentName)}</span>`:''}<span class="muted">تراز: <b>${e.taraz?fa(e.taraz):'—'}</b> · میانگین درصد: <b>${fa(e.avgPct)}%</b></span>${subs?`<div class="ses-tag">${subs}</div>`:''}${e.note?`<div class="muted" style="margin-top:4px">${esc(e.note)}</div>`:''}</div></div>`;
+}
+function addExam(){
+  const st=S.students[me.code];if(!st)return;
+  const title=$('exTitle').value.trim();if(!title)return toast('عنوان آزمون را وارد کنید.');
+  const vals=['exBio','exChem','exPhys','exMath'].map(i=>$(i).value===''?null:cl($(i).value,-33,100));
+  const valid=vals.filter(v=>v!==null);
+  const avgPct=valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length*10)/10:0;
+  const e={id:uid('e_'),code:st.code,studentName:st.name,title,type:$('exType').value,jday:getJPicker('ex-date'),taraz:cl($('exTaraz').value,0,12000),bio:vals[0],chem:vals[1],phys:vals[2],math:vals[3],avgPct,note:$('exNote').value.trim().slice(0,400),ts:Date.now()};
+  S.exams.push(e);
+  S.notifs.push({id:uid('n_'),code:st.code,name:st.name,msg:`نتیجه ${e.type} «${e.title}» (میانگین ${fa(e.avgPct)}%) ثبت شد.`,ts:e.ts,read:false});
+  save();toast('نتیجه آزمون ثبت شد ✓');rStuExams();
+}
+
+// ---------- نمودار خطی SVG ----------
+function renderLineChart(pts,unit=''){
+  if(!pts.length)return'<p class="muted">داده‌ای برای رسم نمودار نیست.</p>';
+  const W=620,H=165,P=28,vals=pts.map(p=>p.val),mx=Math.max(...vals,1),mn=Math.min(...vals,0),span=(mx-mn)||1;
+  const coords=pts.map((p,i)=>{
+    const x=pts.length===1?W/2:P+i*(W-2*P)/(pts.length-1);
+    const y=H-P-((p.val-mn)/span)*(H-2*P);
+    return{x,y,...p};
+  });
+  const d=coords.map((c,i)=>(i?'L':'M')+c.x.toFixed(1)+','+c.y.toFixed(1)).join(' ');
+  const area=d+` L${coords[coords.length-1].x.toFixed(1)},${H-P} L${coords[0].x.toFixed(1)},${H-P} Z`;
+  return`<svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5ef4" stop-opacity=".35"/><stop offset="1" stop-color="#5b5ef4" stop-opacity="0"/></linearGradient></defs>
+    <path d="${area}" fill="url(#cg)"/>
+    <path d="${d}" fill="none" stroke="#5b5ef4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${coords.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#fff" stroke="#5b5ef4" stroke-width="2.5"/><text x="${c.x}" y="${c.y-9}" text-anchor="middle" font-size="10" fill="currentColor" font-weight="700">${fa(c.val)}</text><text x="${c.x}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="var(--m)">${esc(c.label)}</text>`).join('')}
+  </svg>`;
+}
+
+// ---------- پنل مشاور ----------
 function rAdv(){
-  const un=S.notifs.filter(n=>!n.read),ks=Object.values(S.students),k=dayKey(Date.now());
+  const un=S.notifs.filter(n=>!n.read),ks=Object.values(S.students),today=tsToJKey();
   const lg=s=>S.logs.filter(l=>l.code===s.code);
-  const td=ks.filter(s=>hrs(lg(s),k)>0).length,risk=ks.filter(s=>status(lg(s))[1]==='d').length;
+  const td=ks.filter(s=>hrs(lg(s),today)>0).length,risk=ks.filter(s=>status(lg(s))[1]==='d').length;
   $('p-live').innerHTML=`<div class="kp">${kpi('users','t1','دانش‌آموزان',fa(ks.length))}${kpi('check','t3','امروز ثبت کرده',fa(td))}${kpi('alert','t5','نیازمند پیگیری',fa(risk))}${kpi('bell','t4','اعلان تازه',fa(un.length))}</div>
-  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">فید زنده</h3>${un.length?'<button class="gh sm" onclick="readAll()">همه خوانده شد</button>':''}</div>${un.length?un.slice().reverse().map(n=>`<div class="it live">${av(S.students[n.code]||{code:n.code,name:n.name})}<div><b>${esc(n.name)}</b> <span class="muted" style="display:inline">(${esc(n.code)})</span><span class="muted">${esc(n.msg)} · ${fts(n.ts)}</span></div><button class="gh sm" data-c="${esc(n.id)}" onclick="markRead(this.dataset.c)">دیدم</button></div>`).join(''):empty('اعلان تازه‌ای نیست؛ گزارش‌های جدید خودکار اینجا می‌آیند.')}</div>
-  <div class="card"><div class="hd"><span class="ic t4" data-i="users"></span><h3 style="margin:0">دعوت دانش‌آموز</h3></div><p class="muted">لینکی که تنظیمات اتصال ابری در آن است؛ دانش‌آموز فقط بازش می‌کند.</p><button class="gh" style="margin-top:10px;width:100%;padding:12px" onclick="invite()">کپی لینک دعوت</button></div>`;
-  document.querySelectorAll('#p-live [data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,22));
-  $('p-kids').innerHTML=ks.length?ks.map(s=>{const L=lg(s),[tx,c]=status(L),q=L.length?L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length:0,tt=L.reduce((a,l)=>a+Number(l.tests||0),0),tc=L.reduce((a,l)=>a+Number(l.correct||0),0);return`<div class="card"><div class="row" style="flex-wrap:nowrap">${av(s)}<div style="flex:1"><h2>${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)}</span></div><span class="chip ${c}">${tx}</span></div>${bars(L,s.goal||8,'mini')}<div class="muted" style="margin-top:8px">${fa(L.length)} گزارش · ${fa(tt)} تست${tt>0?' ('+Math.round(tc/tt*100)+'% درست)':''} · میانگین تمرکز ${L.length?fa(q):'—'}</div><div class="row" style="margin-top:12px"><button class="gh sm" data-c="${esc(s.code)}" onclick="cmtSheet(this.dataset.c)">پیام به دانش‌آموز</button><button class="gh sm" data-c="${esc(s.code)}" onclick="logSheet(this.dataset.c)">ثبت گزارش برای او</button></div></div>`}).join(''):`<div class="card">${empty('هنوز دانش‌آموزی ثبت‌نام نکرده.')}</div>`;
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">فید زنده</h3>${un.length?'<button class="gh sm" onclick="readAll()">همه خوانده شد</button>':''}</div>${un.length?un.slice().reverse().map(n=>`<div class="it live">${av(S.students[n.code]||{code:n.code,name:n.name})}<div><b>${esc(n.name)}</b> <span class="muted" style="display:inline">(${esc(n.code)})</span><span class="muted">${esc(n.msg)} · ${fts(n.ts)}</span></div><button class="gh sm" data-c="${esc(n.id)}" onclick="markRead(this.dataset.c)">دیدم</button></div>`).join(''):empty('اعلان تازه‌ای نیست.')}</div>`;
+
+  $('p-kids').innerHTML=ks.length?ks.map(s=>{
+    const L=lg(s),[tx,c]=status(L),q=L.length?L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length:0;
+    const co=L.reduce((a,l)=>a+Number(l.correct||0),0),wr=L.reduce((a,l)=>a+Number(l.wrong||0),0),bl=L.reduce((a,l)=>a+Number(l.blank||0),0),pct=calcPct(co,wr,bl);
+    return`<div class="card"><div class="row" style="flex-wrap:nowrap">${av(s)}<div style="flex:1"><h2>${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)}</span></div><span class="chip ${c}">${tx}</span></div>${bars(L,s.goal||8,'mini')}<div class="muted" style="margin-top:8px">${fa(L.length)} گزارش · درصد کل: ${pct!==null?fa(pct)+'%':'—'} · میانگین تمرکز ${L.length?fa(q):'—'}</div><div class="row" style="margin-top:10px"><button class="gh sm" onclick="openStudentAnalytics('${esc(s.code)}')">تحلیل و گزارش PDF</button><button class="gh sm" onclick="openStudentCov('${esc(s.code)}')">دروس خوانده‌شده</button><button class="gh sm" onclick="cmtSheet('${esc(s.code)}')">پیام</button></div></div>`;
+  }).join(''):`<div class="card">${empty('هنوز دانش‌آموزی ثبت‌نام نکرده است.')}</div>`;
   rRep();
+}
+function openStudentAnalytics(code){anlState.code=code;go('anl');}
+function openStudentCov(code){
+  const s=S.students[code];if(!s)return;
+  sheet(`<h3 style="margin-bottom:10px">پیشرفت دروس: ${esc(s.name)}</h3><div id="covModalBody"></div>`);
+  rCov(code,'covModalBody');
+}
+function rAdvExams(){
+  const exs=S.exams.slice().reverse();
+  $('p-aexams').innerHTML=`<div class="card"><h3>نتایج کوییزها و آزمون‌های دانش‌آموزان</h3>${exs.length?exs.map(examHtml).join(''):empty('هنوز آزمونی ثبت نشده است.')}</div>`;
 }
 function rRep(){
   const q=($('q').value||'').trim().toLowerCase();
   const L=S.logs.filter(l=>{
     if(!q)return true;
-    const sesText=(l.sessions||[]).map(s=>s.subj+' '+s.chap+' '+s.topic).join(' ');
-    return((l.name||'')+(l.code||'')+sesText).toLowerCase().includes(q);
+    const sesText=(l.sessions||[]).map(s=>`${s.subj} ${s.chap} ${s.topic} ${s.src||''}`).join(' ');
+    return`${l.name||''} ${l.code||''} ${sesText}`.toLowerCase().includes(q);
   }).slice().reverse().slice(0,60);
   $('repList').innerHTML=L.map(logHtml).join('')||'<p class="muted">گزارشی پیدا نشد.</p>';
 }
 
+// ---------- سیستم تحلیل، آنالیز، نمودار و خروجی PDF مشاور ----------
+function rAnl(){
+  const ks=Object.values(S.students);
+  if(!ks.length){$('p-anl').innerHTML=`<div class="card">${empty('دانش‌آموزی وجود ندارد.')}</div>`;return;}
+  if(!anlState.code||!S.students[anlState.code])anlState.code=ks[0].code;
+  const st=S.students[anlState.code],today=tsToJKey();
+  const ranges=[['1','روزانه (امروز)'],['3','۳ روزه'],['7','۷ روزه'],['14','۲ هفته'],['30','۱ ماهه'],['60','۲ ماهه'],['90','۳ ماهه'],['180','۶ ماهه'],['custom','بازه دستی شمسی']];
+  let from=anlState.from,to=anlState.to;
+  if(anlState.range!=='custom'){const d=Number(anlState.range);to=today;from=addDaysJKey(today,-(d-1));}
+
+  const L=S.logs.filter(l=>l.code===st.code&&l.jday>=from&&l.jday<=to).sort((a,b)=>a.jday.localeCompare(b.jday));
+  const totH=L.reduce((a,l)=>a+Number(l.hours||0),0);
+  const totT=L.reduce((a,l)=>a+Number(l.tests||0),0);
+  const totC=L.reduce((a,l)=>a+Number(l.correct||0),0),totW=L.reduce((a,l)=>a+Number(l.wrong||0),0),totB=L.reduce((a,l)=>a+Number(l.blank||0),0);
+  const netPct=calcPct(totC,totW,totB);
+  const avgH=L.length?Math.round(totH/L.length*10)/10:0;
+  const avgQ=L.length?Math.round(L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length*10)/10:0;
+
+  // تفکیک درس به درس
+  const bySubj={};
+  L.forEach(l=>(l.sessions||[]).forEach(s=>{
+    if(!bySubj[s.subj])bySubj[s.subj]={h:0,ok:0,wr:0,bl:0,ex:0};
+    const b=bySubj[s.subj];b.h+=s.hours;b.ok+=s.ok;b.wr+=s.wr;b.bl+=s.bl;b.ex+=s.ex;
+  }));
+  const subjRows=Object.entries(bySubj).map(([k,v])=>({subj:k,...v,tot:v.ok+v.wr+v.bl,pct:calcPct(v.ok,v.wr,v.bl)})).sort((a,b)=>b.h-a.h);
+
+  // تحلیل خودکار نقاط قوت، ضعف و روند پیشرفت/پسرفت
+  const insights=[];
+  if(L.length>=2){
+    const mid=Math.floor(L.length/2);
+    const h1=L.slice(0,mid).reduce((a,l)=>a+l.hours,0)/mid;
+    const h2=L.slice(mid).reduce((a,l)=>a+l.hours,0)/(L.length-mid);
+    const diff=Math.round((h2-h1)*10)/10;
+    if(diff>=0.5)insights.push(['good',`روند پیشرفت ساعت مطالعه: میانگین نیمه دوم بازه (+${fa(diff)} ساعت) نسبت به نیمه اول افزایش داشته است.`]);
+    else if(diff<=-0.5)insights.push(['bad',`هشدار پسرفت ساعت مطالعه: میانگین نیمه دوم بازه (${fa(diff)} ساعت) کاهش یافته است.`]);
+    else insights.push(['',`ثبات ساعت مطالعه: میانگین مطالعه در طول بازه پایدار (${fa(avgH)} ساعت در روز) بوده است.`]);
+  }
+  const tested=subjRows.filter(r=>r.pct!==null);
+  if(tested.length){
+    const best=tested.reduce((a,b)=>b.pct>a.pct?b:a);
+    const worst=tested.reduce((a,b)=>b.pct<a.pct?b:a);
+    insights.push(['good',`نقطه قوت تستی: درس «${best.subj}» با میانگین درصد ${fa(best.pct)}% (${fa(best.tot)} تست).`]);
+    if(worst.subj!==best.subj)insights.push(['warn',`نقطه نیازمند تقویت: درس «${worst.subj}» با میانگین درصد ${fa(worst.pct)}% و ${fa(worst.wr)} تست غلط.`]);
+  }
+  if(totT>0&&(totW/totT)>0.25)insights.push(['bad',`نرخ غلط بالا: ${fa(Math.round(totW/totT*100))}% از تست‌های این بازه غلط بوده‌اند (نیاز به کاهش بی‌دقتی یا مطالعه عمقی‌تر).`]);
+  if(!insights.length)insights.push(['','برای تولید تحلیل مقایسه‌ای، حداقل ۲ گزارش در این بازه ثبت شود.']);
+
+  const dayPts=L.map(l=>({label:jKeyShort(l.jday).join(' '),val:l.hours}));
+  const pctPts=L.filter(l=>calcPct(l.correct,l.wrong,l.blank)!==null).map(l=>({label:jKeyShort(l.jday).join(' '),val:calcPct(l.correct,l.wrong,l.blank)}));
+
+  $('p-anl').innerHTML=`
+    <div class="card no-print">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h3 style="margin:0">تنظیمات گزارش و تحلیل</h3>
+        <button class="pri" style="width:auto;margin:0;padding:8px 14px" onclick="window.print()">خروجی PDF / چاپ گزارش</button>
+      </div>
+      <div class="g2">
+        <div><label>انتخاب دانش‌آموز</label><select id="anlStu" onchange="anlState.code=this.value;rAnl()">${ks.map(k=>`<option value="${esc(k.code)}" ${k.code===st.code?'selected':''}>${esc(k.name)} (${esc(k.code)})</option>`).join('')}</select></div>
+        <div><label>بازه زمانی</label><select id="anlRng" onchange="anlState.range=this.value;rAnl()">${ranges.map(([v,t])=>`<option value="${v}" ${anlState.range===v?'selected':''}>${t}</option>`).join('')}</select></div>
+      </div>
+      ${anlState.range==='custom'?`<div class="g2" style="margin-top:8px"><div><label>از تاریخ شمسی</label><div class="jdate" id="anl-from"></div></div><div><label>تا تاریخ شمسی</label><div class="jdate" id="anl-to"></div></div></div><button class="gh sm" style="margin-top:8px" onclick="applyCustomAnl()">اعمال بازه دستی</button>`:''}
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><h2>گزارش تحلیلی ${esc(st.name)}</h2><span class="muted">${esc(st.grade)} · کد ${esc(st.code)}</span></div>
+        <span class="chip t1">${jKeyToLabel(from)} تا ${jKeyToLabel(to)}</span>
+      </div>
+      <div class="kp" style="margin-top:12px">
+        ${kpi('book','t1','مجموع مطالعه',fa(totH)+' ساعت')}
+        ${kpi('clock','t4','میانگین روزانه',fa(avgH)+' ساعت')}
+        ${kpi('target','t3','مجموع تست',fa(totT))}
+        ${kpi('check','t2','درصد خالص',netPct!==null?fa(netPct)+'%':'—')}
+      </div>
+      <div class="muted">درست: <b>${fa(totC)}</b> · غلط: <b>${fa(totW)}</b> · نزده: <b>${fa(totB)}</b> · میانگین تمرکز: <b>${fa(avgQ)}/۱۰</b> · تعداد روزهای گزارش‌شده: <b>${fa(L.length)}</b></div>
+    </div>
+
+    <div class="card">
+      <h3>تفسیر و عارضه‌یابی خودکار</h3>
+      ${insights.map(([cls,txt])=>`<div class="insight ${cls}">${txt}</div>`).join('')}
+    </div>
+
+    <div class="g2">
+      <div class="card"><h3>منحنی روند ساعت مطالعه</h3>${renderLineChart(dayPts,'ساعت')}</div>
+      <div class="card"><h3>منحنی روند درصد تست</h3>${renderLineChart(pctPts,'%')}</div>
+    </div>
+
+    <div class="card">
+      <h3>جدول آماری تفکیک دروس</h3>
+      ${subjRows.length?`<div class="tbl-wrap"><table><thead><tr><th>درس</th><th>ساعت</th><th>کل تست</th><th>درست</th><th>غلط</th><th>نزده</th><th>درصد</th><th>تمرین</th></tr></thead><tbody>
+      ${subjRows.map(r=>`<tr><td><b>${esc(r.subj)}</b></td><td>${fa(r.h)}</td><td>${fa(r.tot)}</td><td>${fa(r.ok)}</td><td>${fa(r.wr)}</td><td>${fa(r.bl)}</td><td><b>${r.pct!==null?fa(r.pct)+'%':'—'}</b></td><td>${fa(r.ex)}</td></tr>`).join('')}
+      </tbody></table></div>`:'<p class="muted">پارت درسی در این بازه ثبت نشده است.</p>'}
+    </div>`;
+
+  if(anlState.range==='custom'){
+    renderJPicker('anl-from',anlState.from);
+    renderJPicker('anl-to',anlState.to);
+  }
+}
+function applyCustomAnl(){anlState.from=getJPicker('anl-from');anlState.to=getJPicker('anl-to');rAnl();}
+
 // ---------- اکشن‌ها ----------
 function start(r,code){me={role:r,code};localStorage.setItem(KEY+'_s',JSON.stringify(me));pane=null;primed=false;render();sync()}
 function logout(){me={};pane=null;localStorage.removeItem(KEY+'_s');render()}
-async function stuLogin(){await sync();const c=$('lc').value.trim().toUpperCase();if(!S.students[c])return toast('این کد پیدا نشد؛ اول حساب بسازید.');start('stu',c)}
+async function stuLogin(){if(cfg())await sync();const c=$('lc').value.trim().toUpperCase();if(!S.students[c])return toast('این کد پیدا نشد؛ ابتدا حساب بسازید.');start('stu',c)}
 async function stuReg(){
   const name=$('rn').value.trim();if(!name)return toast('نام را وارد کنید.');
-  await sync();let code=($('rc').value.trim()||'EXP-'+Math.floor(100+Math.random()*900)).toUpperCase().replace(/[^A-Z0-9_-]/g,'')||'EXP-'+Math.floor(1000+Math.random()*9000);
-  if(S.students[code])return toast('این کد قبلاً گرفته شده؛ کد دیگری انتخاب کنید.');
+  if(cfg())await sync();
+  let code=($('rc').value.trim()||'EXP-'+Math.floor(100+Math.random()*900)).toUpperCase().replace(/[^A-Z0-9_-]/g,'')||'EXP-'+Math.floor(1000+Math.random()*9000);
+  if(S.students[code])return toast('این کد قبلاً ثبت شده است.');
   S.students[code]={code,name,grade:$('rg').value,goal:8,createdAt:Date.now()};
   S.notifs.push({id:uid('n_'),code,name,msg:'عضو جدید پلتفرم شد.',ts:Date.now(),read:false});
   save();toast('حساب ساخته شد. کد شما: '+code);start('stu',code);
 }
-async function advLogin(){if($('ap').value.trim()!==ADV)return toast('رمز اشتباه است.');start('adv')}
-function saveCfg(){S.cfg={b:$('cb').value.trim(),k:$('ck').value.trim()};localStorage.setItem(KEY,JSON.stringify(S));sync().then(()=>toast('تنظیمات ذخیره شد.'))}
-function invite(){if(!cfg().b)return toast('ابتدا همگام‌سازی ابری را تنظیم کنید.');const u=location.origin+location.pathname+'#cfg='+btoa(JSON.stringify(cfg()));if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('لینک کپی شد.'),()=>prompt('کپی کنید:',u));else prompt('کپی کنید:',u)}
+function advLogin(){if($('ap').value.trim()!==ADV)return toast('رمز اشتباه است.');start('adv')}
+function saveCfg(){S.cfg={b:$('cb').value.trim(),k:$('ck').value.trim()};localStorage.setItem(KEY,JSON.stringify(S));sync(true).then(()=>toast('تنظیمات ذخیره شد.'))}
 function addLog(){
   const st=S.students[me.code];if(!st)return;
-  const sessions=readSessions().filter(s=>s.hours>0||s.tests>0||s.ex>0||s.subtopic);
+  const sessions=readSessions().filter(s=>s.hours>0||s.tests>0||s.ex>0||s.subtopic||s.src);
   const totalHours=sessions.reduce((a,s)=>a+s.hours,0);
-  const totalTests=sessions.reduce((a,s)=>a+s.tests,0);
-  const totalCorrect=sessions.reduce((a,s)=>a+Math.min(s.ok,s.tests),0);
+  const totalOk=sessions.reduce((a,s)=>a+s.ok,0);
+  const totalWr=sessions.reduce((a,s)=>a+s.wr,0);
+  const totalBl=sessions.reduce((a,s)=>a+s.bl,0);
+  const totalTests=totalOk+totalWr+totalBl;
   const totalEx=sessions.reduce((a,s)=>a+s.ex,0);
   const notes=$('ln').value.trim().slice(0,600);
   if(!sessions.length&&!notes)return toast('حداقل یک پارت درسی یا یادداشت را پر کنید.');
+  const jday=getJPicker('ld-picker');
   const e={
-    id:uid('l_'),code:st.code,name:st.name,
-    day:$('ld').value||dayKey(Date.now()),
+    id:uid('l_'),code:st.code,name:st.name,jday,
     wake:$('lwake').value,start:$('lstart').value,sleep:$('lsleep').value,
-    hours:cl(totalHours,0,24),tests:cl(totalTests,0,3000),correct:cl(totalCorrect,0,3000),ex:cl(totalEx,0,1000),
+    hours:cl(totalHours,0,24),tests:totalTests,correct:totalOk,wrong:totalWr,blank:totalBl,ex:totalEx,
     quality:cl($('lq').value,1,10),notes,sessions,ts:Date.now()
   };
   S.logs.push(e);
-  S.notifs.push({id:uid('n_'),code:st.code,name:st.name,msg:`گزارش ${fdate(e.day)} (${fa(e.hours)} ساعت · ${fa(e.tests)} تست) ثبت شد.`,ts:e.ts,read:false});
+  S.notifs.push({id:uid('n_'),code:st.code,name:st.name,msg:`گزارش ${jKeyToLabel(e.jday)} (${fa(e.hours)} ساعت · ${fa(e.tests)} تست) ثبت شد.`,ts:e.ts,read:false});
   save();
   $('ln').value='';$('lq').value=8;$('lqv').textContent=fa(8);
   $('sesWrap').innerHTML='';sesCounter=0;addSessionRow();
-  toast('گزارش جامع ثبت و برای مشاور ارسال شد ✓');render();go('home');
+  toast('گزارش ثبت شد ✓');render();go('home');
 }
 function cmCard(){const c=S.comments.filter(x=>x.code===me.code).slice(-4).reverse();if(!c.length)return'';const un=c.some(x=>!x.read);return`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="hd" style="margin:0"><span class="ic t2">${ic('msg')}</span><h3 style="margin:0">پیام‌های مشاور</h3></div>${un?'<button class="gh sm" onclick="markCmt()">دیدم</button>':''}</div>${c.map(x=>`<div class="it ${x.read?'':'live'}"><div><b>${esc(x.text)}</b><span class="muted">${fts(x.ts)}</span></div></div>`).join('')}</div>`}
 function markCmt(){S.comments.forEach(c=>{if(c.code===me.code)c.read=true});save();render()}
 function sheet(h){$('sh').innerHTML=`<div class="sb" onclick="event.stopPropagation()">${h}</div>`;$('sh').classList.remove('hidden')}
 const closeSheet=()=>$('sh').classList.add('hidden');
-function cmtSheet(code,lid=''){const s=S.students[code];if(!s)return;sheet(`<div class="hd"><span class="ic t1">${ic('msg')}</span><h3 style="margin:0">پیام به ${esc(s.name)}</h3></div><textarea id="ct" placeholder="کامنت یا توصیه‌ی شما…"></textarea><button class="pri" data-c="${esc(code)}" data-l="${esc(lid)}" onclick="sendCmt(this.dataset.c,this.dataset.l)">ارسال</button>`)}
-function sendCmt(code,lid){const t=$('ct').value.trim().slice(0,600);if(!t)return toast('متن را بنویسید.');S.comments.push({id:uid('c_'),code,logId:lid,text:t,ts:Date.now(),read:false});save();closeSheet();toast('ارسال شد؛ در پنل دانش‌آموز نمایان می‌شود ✓');render()}
-function logSheet(code){const s=S.students[code];if(!s)return;sheet(`<h3>ثبت گزارش برای ${esc(s.name)}</h3><div class="g2" style="gap:0 14px"><div><label>تاریخ</label><input id="xd" type="date" value="${dayKey(Date.now())}"></div><div><label>ساعت مطالعه</label><input id="xh" type="number" step=".5" min="0" max="24"></div><div><label>تعداد تست</label><input id="xt" type="number" min="0"></div><div><label>تست درست</label><input id="xc" type="number" min="0"></div><div><label>تمرکز (۱ تا ۱۰)</label><input id="xq" type="number" min="1" max="10" value="7"></div></div><label>یادداشت</label><textarea id="xn"></textarea><button class="pri" data-c="${esc(code)}" onclick="advLog(this.dataset.c)">ثبت گزارش</button>`)}
-function advLog(code){const st=S.students[code],e={id:uid('l_'),code,name:st.name,day:$('xd').value||dayKey(Date.now()),hours:cl($('xh').value,0,24),tests:cl($('xt').value,0,3000),correct:cl($('xc').value,0,3000),quality:cl($('xq').value,1,10),notes:$('xn').value.trim().slice(0,500),ts:Date.now(),by:'adv',sessions:[]};if(!e.hours&&!e.tests&&!e.notes)return toast('حداقل یک مورد را پر کنید.');S.logs.push(e);save();closeSheet();toast('گزارش برای دانش‌آموز ثبت شد ✓');render()}
+function cmtSheet(code,lid=''){const s=S.students[code];if(!s)return;sheet(`<div class="hd"><span class="ic t1">${ic('msg')}</span><h3 style="margin:0">پیام به ${esc(s.name)}</h3></div><textarea id="ct" placeholder="کامنت یا توصیه…"></textarea><button class="pri" data-c="${esc(code)}" data-l="${esc(lid)}" onclick="sendCmt(this.dataset.c,this.dataset.l)">ارسال</button>`)}
+function sendCmt(code,lid){const t=$('ct').value.trim().slice(0,600);if(!t)return toast('متن را بنویسید.');S.comments.push({id:uid('c_'),code,logId:lid,text:t,ts:Date.now(),read:false});save();closeSheet();toast('ارسال شد ✓');render()}
 function markRead(id){const n=S.notifs.find(x=>x.id===id);if(n)n.read=true;save();render()}
 function readAll(){S.notifs.forEach(n=>n.read=true);save();render()}
 
-// ---------- کد انتقال سریع / بکاپ بومی ----------
+// ---------- بکاپ ----------
 function backupSheet(){
-  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments}))));
-  sheet(`<div class="hd"><span class="ic t4">${ic('shield')}</span><h3 style="margin:0">کد انتقال و بکاپ بومی</h3></div><p class="muted">برای انتقال دستی بین گوشی‌ها یا گرفتن نسخه پشتیبان از کل داده‌ها:</p><label>کد فعلی</label><textarea id="exBox" class="codebox" readonly>${encoded}</textarea><button class="gh sm" style="margin-top:8px" onclick="copyBackup()">کپی کد بکاپ</button><label>وارد کردن کد دریافتی</label><textarea id="imBox" class="codebox" placeholder="کد را اینجا جایگذاری کنید…"></textarea><button class="pri" onclick="importBackup()">ادغام در پلتفرم</button>`);
+  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments,exams:S.exams}))));
+  sheet(`<div class="hd"><span class="ic t4">${ic('shield')}</span><h3 style="margin:0">کد انتقال و بکاپ</h3></div><label>کد فعلی</label><textarea id="exBox" class="codebox" readonly>${encoded}</textarea><button class="gh sm" style="margin-top:8px" onclick="copyBackup()">کپی کد</button><label>وارد کردن کد دریافتی</label><textarea id="imBox" class="codebox" placeholder="کد را جایگذاری کنید…"></textarea><button class="pri" onclick="importBackup()">ادغام در پلتفرم</button>`);
 }
-function copyBackup(){const b=$('exBox');b.select();if(navigator.clipboard)navigator.clipboard.writeText(b.value).then(()=>toast('کد کپی شد ✓'),()=>{document.execCommand('copy');toast('کد کپی شد ✓')});else{document.execCommand('copy');toast('کد کپی شد ✓')}}
-function importBackup(){
-  try{
-    const raw=$('imBox').value.trim();if(!raw)return toast('کدی وارد نشده است.');
-    const inc=JSON.parse(decodeURIComponent(escape(atob(raw))));
-    mergeIn(inc);save();closeSheet();render();toast('اطلاعات با موفقیت ادغام شد ✓');
-  }catch{toast('کد واردشده معتبر نیست.')}
-}
+function copyBackup(){const b=$('exBox');b.select();if(navigator.clipboard)navigator.clipboard.writeText(b.value).then(()=>toast('کپی شد ✓'),()=>{document.execCommand('copy');toast('کپی شد ✓')});else{document.execCommand('copy');toast('کپی شد ✓')}}
+function importBackup(){try{const raw=$('imBox').value.trim();if(!raw)return toast('کدی وارد نشده.');mergeIn(JSON.parse(decodeURIComponent(escape(atob(raw)))));save();closeSheet();render();toast('ادغام شد ✓');}catch{toast('کد معتبر نیست.')}}
 
-// ---------- کارت PNG ----------
+// ---------- خروجی کارت PNG پارتیشن‌بندی‌شده + خروجی متنی ----------
+function populateCardSel(){
+  const L=mine().slice().reverse();
+  $('cardLogSel').innerHTML=L.length?L.map(l=>`<option value="${esc(l.id)}">${jKeyToLabel(l.jday)} (${fa(l.hours)}h)</option>`).join(''):'<option value="">گزارشی نیست</option>';
+}
+function getSelectedLog(){
+  const id=$('cardLogSel').value;
+  return mine().find(l=>l.id===id)||mine().slice(-1)[0]||null;
+}
+function renderTextExport(){
+  const st=S.students[me.code],l=getSelectedLog();
+  if(!st||!l){$('txtExport').value='هنوز گزارشی برای خروجی متنی ثبت نشده است.';return;}
+  const pct=calcPct(l.correct,l.wrong,l.blank);
+  let out=`📌 گزارش کار روزانه MOMENTUM\n`;
+  out+=`━━━━━━━━━━━━━━━━━━━━\n`;
+  out+=`👤 دانش‌آموز: ${st.name} (${st.grade} | کد: ${st.code})\n`;
+  out+=`📅 تاریخ: ${jKeyToLabel(l.jday)}\n`;
+  out+=`⏰ بیداری: ${l.wake||'—'} | شروع مطالعه: ${l.start||'—'} | خواب: ${l.sleep||'—'}\n`;
+  out+=`━━━━━━━━━━━━━━━━━━━━\n`;
+  out+=`📊 خلاصه عملکرد:\n`;
+  out+=`• مجموع مطالعه: ${fa(l.hours)} ساعت\n`;
+  out+=`• مجموع تست: ${fa(l.tests)} (درست: ${fa(l.correct)} | غلط: ${fa(l.wrong)} | نزده: ${fa(l.blank)})\n`;
+  out+=`• درصد خالص: ${pct!==null?fa(pct)+'%':'—'} | تمرین تشریحی: ${fa(l.ex||0)}\n`;
+  out+=`• کیفیت تمرکز: ${fa(l.quality)} از ۱۰\n`;
+  if(l.sessions&&l.sessions.length){
+    out+=`━━━━━━━━━━━━━━━━━━━━\n📚 جزئیات پارت‌های درسی:\n`;
+    l.sessions.forEach((s,i)=>{
+      out+=`\n${fa(i+1)}) ${s.subj} — ${s.chap} (${s.topic})\n`;
+      if(s.subtopic)out+=`   ▫️ ریز مبحث: ${s.subtopic}\n`;
+      if(s.src)out+=`   ▫️ منبع: ${s.src}\n`;
+      out+=`   ▫️ نوع مطالعه: ${s.stype} | مدت: ${fa(s.hours)} ساعت\n`;
+      if(s.tests>0||s.ex>0)out+=`   ▫️ تست (${s.ttype}): ${fa(s.tests)} [✓${fa(s.ok)} ✗${fa(s.wr)} ○${fa(s.bl)} | ${s.pct!==null?fa(s.pct)+'%':'—'}]${s.ex?' | تمرین: '+fa(s.ex):''}\n`;
+    });
+  }
+  if(l.notes){out+=`━━━━━━━━━━━━━━━━━━━━\n📝 یادداشت و تعهدات:\n${l.notes}\n`;}
+  $('txtExport').value=out;
+}
+function copyTextExport(){
+  const t=$('txtExport').value;
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('متن گزارش کپی شد ✓'),()=>{$('txtExport').select();document.execCommand('copy');toast('متن گزارش کپی شد ✓')});
+  else{$('txtExport').select();document.execCommand('copy');toast('متن گزارش کپی شد ✓')}
+}
 function drawCard(){document.fonts.ready.then(()=>{
-  const st=S.students[me.code];if(!st)return;
-  const L=mine(),l=L.slice().sort((a,b)=>a.ts-b.ts).pop(),x=$('cv').getContext('2d'),goal=st.goal||8;
-  x.direction='rtl';x.fillStyle='#f4f5fb';x.fillRect(0,0,1080,1350);
-  x.beginPath();x.roundRect(40,40,1000,1270,52);x.fillStyle='#fff';x.fill();x.save();x.clip();
-  let g=x.createLinearGradient(40,40,1040,420);g.addColorStop(0,'#5b5ef4');g.addColorStop(1,'#8b5cf6');x.fillStyle=g;x.fillRect(40,40,1000,390);
-  x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(150,90,170,0,7);x.fill();x.fillStyle='rgba(255,138,76,.45)';x.beginPath();x.arc(860,430,90,0,7);x.fill();x.restore();
+  const st=S.students[me.code],l=getSelectedLog();if(!st)return;
+  const x=$('cv').getContext('2d');
+  x.direction='rtl';x.fillStyle='#eef1f9';x.fillRect(0,0,1080,1620);
+  x.beginPath();x.roundRect(36,36,1008,1548,44);x.fillStyle='#ffffff';x.fill();x.save();x.clip();
+  // هدر
+  let g=x.createLinearGradient(36,36,1044,320);g.addColorStop(0,'#4f46e5');g.addColorStop(1,'#7c3aed');
+  x.fillStyle=g;x.fillRect(36,36,1008,290);x.restore();
   const T=(s,X,Y,sz,w,col,al='right')=>{x.textAlign=al;x.fillStyle=col;x.font=`${w} ${sz}px Vazirmatn,sans-serif`;x.fillText(s,X,Y)};
-  mark(x,880,62,.85,'#fff','#ffd27a');x.letterSpacing='6px';T('MOMENTUM',860,142,40,700,'#fff');x.letterSpacing='0px';
-  T(st.name,980,235,58,800,'#fff');T(`${st.grade} · ${st.code}`,980,300,30,400,'rgba(255,255,255,.8)');
-  const h=l?l.hours:0;x.lineWidth=32;x.lineCap='round';x.strokeStyle='#ececff';x.beginPath();x.arc(540,640,150,0,7);x.stroke();
-  g=x.createLinearGradient(390,490,690,790);g.addColorStop(0,'#5b5ef4');g.addColorStop(1,'#ff8a4c');x.strokeStyle=g;
-  x.beginPath();x.arc(540,640,150,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,h/goal));x.stroke();
-  T(fa(h),540,655,90,800,'#1d2144','center');T('ساعت مطالعه',540,705,26,400,'#6b7194','center');
-  T(l?fdate(l.day):'بدون گزارش',540,860,30,600,'#6b7194','center');
-  const acc=l&&l.tests>0&&l.correct!=null?Math.round(l.correct/l.tests*100)+'%':'—';
-  [[fa(l?l.tests:0),'تست ('+acc+')','#5b5ef4'],[fa(l?l.quality:0)+'/۱۰','تمرکز','#f06a1f'],[fa(streak(L)),'روز استمرار','#0b9c70']].forEach(([v,k,col],i)=>{
-    const X=72+i*312;x.fillStyle='#f4f5fb';x.beginPath();x.roundRect(X,900,296,140,30);x.fill();T(v,X+148,968,46,800,col,'center');T(k,X+148,1014,22,400,'#6b7194','center')});
-  x.fillStyle='#f4f5fb';x.beginPath();x.roundRect(72,1070,936,190,30);x.fill();
-  const sesText=l&&l.sessions&&l.sessions.length?l.sessions.map(s=>`${s.subj}: ${s.chap}`).join(' | '):'';
-  const summary=(sesText?sesText+' — ':'')+(l&&l.notes||'تعهدات فردا ثبت نشده');
-  x.font='400 26px Vazirmatn,sans-serif';let ln='',o=[];
-  for(const w of summary.split(/\s+/)){const n=ln?ln+' '+w:w;if(x.measureText(n).width>860&&ln){o.push(ln);ln=w}else ln=n}o.push(ln);
-  o.slice(0,3).forEach((q,i)=>T(q,972,1125+i*46,26,400,'#1d2144'));
-  T('پلتفرم پایش MOMENTUM',540,1292,22,400,'#9aa0bd','center');
+  mark(x,895,62,.75,'#fff','#ffd27a');
+  T('MOMENTUM',875,126,34,700,'#fff');
+  T(st.name,995,205,48,800,'#fff');
+  T(`${st.grade}  ·  کد: ${st.code}`,995,258,26,400,'rgba(255,255,255,.88)');
+  T(l?jKeyToLabel(l.jday):jKeyToLabel(tsToJKey()),995,302,24,600,'#fde68a');
+
+  // پارتیشن ۱: زمان‌بندی
+  x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,354,944,96,24);x.fill();
+  T(`⏰  بیداری: ${l?.wake||'—'}    |    شروع مطالعه: ${l?.start||'—'}    |    خواب شب: ${l?.sleep||'—'}`,540,412,26,600,'#1d2144','center');
+
+  // پارتیشن ۲: آمار کلیدی
+  const pct=l?calcPct(l.correct,l.wrong,l.blank):null;
+  const cards=[
+    [fa(l?l.hours:0)+' ساعت','مجموع مطالعه','#5b5ef4'],
+    [fa(l?l.tests:0),'کل تست','#0b9c70'],
+    [pct!==null?fa(pct)+'%':'—','درصد خالص','#f06a1f'],
+    [fa(l?l.quality:0)+'/۱۰','تمرکز','#1f86e8']
+  ];
+  cards.forEach(([v,k,col],i)=>{
+    const X=68+i*241;
+    x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(X,474,221,132,24);x.fill();
+    x.fillStyle=col;x.fillRect(X+24,474,173,6);
+    T(v,X+110,542,36,800,col,'center');
+    T(k,X+110,584,22,500,'#6b7194','center');
+  });
+
+  // نوار تفکیک درست/غلط/نزده
+  x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,626,944,72,20);x.fill();
+  T(`✓ درست: ${fa(l?.correct||0)}      ✗ غلط: ${fa(l?.wrong||0)}      ○ نزده: ${fa(l?.blank||0)}      ✎ تمرین: ${fa(l?.ex||0)}`,540,672,24,700,'#1d2144','center');
+
+  // پارتیشن ۳: پارت‌های درسی
+  T('پارت‌های درسی ثبت‌شده',995,748,28,800,'#1d2144');
+  const ses=(l&&l.sessions||[]).slice(0,5);
+  let y=772;
+  if(!ses.length){
+    x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,y,944,90,22);x.fill();
+    T('پارت درسی ثبت نشده است',540,y+55,24,400,'#6b7194','center');
+    y+=110;
+  }else{
+    ses.forEach(s=>{
+      x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,y,944,106,22);x.fill();
+      x.fillStyle='#5b5ef4';x.fillRect(998,y+16,6,74);
+      T(`${s.subj}  ·  ${s.chap} (${s.topic})`,980,y+40,24,800,'#1d2144');
+      const line2=`${s.stype}${s.src?' | منبع: '+s.src:''} | ${fa(s.hours)} ساعت | تست: ${fa(s.tests)} (${s.pct!==null?fa(s.pct)+'%':'—'})`;
+      T(line2.slice(0,72),980,y+80,21,400,'#4b5563');
+      y+=118;
+    });
+  }
+
+  // پارتیشن ۴: یادداشت و تعهدات
+  const ny=Math.max(y+12,1375);
+  x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,ny,944,150,24);x.fill();
+  T('یادداشت و تعهدات:',982,ny+42,24,800,'#5b5ef4');
+  const note=(l&&l.notes||'ثبت نشده').slice(0,160);
+  x.font='400 22px Vazirmatn,sans-serif';
+  let ln='',lines=[];
+  for(const w of note.split(/\s+/)){const n=ln?ln+' '+w:w;if(x.measureText(n).width>880&&ln){lines.push(ln);ln=w}else ln=n}lines.push(ln);
+  lines.slice(0,2).forEach((q,i)=>T(q,982,ny+84+i*38,22,400,'#1d2144'));
+  T('MOMENTUM',540,1562,20,700,'#9aa0bd','center');
 })}
-function dl(){const a=document.createElement('a');a.download=`momentum-${me.code}.png`;a.href=$('cv').toDataURL('image/png');a.click()}
+function dl(){const a=document.createElement('a');a.download=`momentum-${me.code}-${tsToJKey()}.png`;a.href=$('cv').toDataURL('image/png');a.click()}
 
 // ---------- راه‌اندازی ----------
 (function(){
   if(location.hash.startsWith('#cfg=')){try{S.cfg=JSON.parse(atob(location.hash.slice(5)));localStorage.setItem(KEY,JSON.stringify(S))}catch{}history.replaceState(null,'',location.pathname)}
-  document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,22));$('cb').value=S.cfg.b||'';$('ck').value=S.cfg.k||'';$('ld').value=dayKey(Date.now());setTh(document.documentElement.dataset.th);
+  document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,20));
+  $('cb').value=S.cfg.b||'';$('ck').value=S.cfg.k||'';
+  setTh(document.documentElement.dataset.th);
+  renderJPicker('ld-picker',tsToJKey());
   addSessionRow();
-  const tick=()=>{const d=Math.max(0,Math.ceil((new Date(KONKOOR)-Date.now())/864e5));$('cd').textContent=`${new Date().toLocaleTimeString('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'})} · ${fa(d)} روز تا کنکور`};
-  tick();setInterval(tick,30000);badge('off');render();sync();
+  const tick=()=>{
+    const tm=new Date().toLocaleTimeString('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'});
+    $('cd').textContent=`${jKeyToLabel(tsToJKey())} · ${tm}`;
+  };
+  tick();setInterval(tick,30000);
+  badge(cfg()?'wait':'off');
+  render();
+  if(cfg())sync();
 })();
 </script>
 </body>
