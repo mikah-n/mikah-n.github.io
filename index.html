@@ -7,10 +7,16 @@
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.dataset.th=localStorage.getItem("momentum_v6_t")||"light"</script>
 <title>MOMENTUM</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MOMENTUM">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{color-scheme:light;--bg:#f4f5fb;--bg1:#e2e1ff;--bg2:#ffe8da;--s:#fff;--f:#f6f7fd;--ink:#1d2144;--m:#6b7194;--b:#e6e8f4;--nav:rgba(255,255,255,.94);--c1:#5b5ef4;--c2:#f06a1f;--c3:#0b9c70;--c4:#1f86e8;--c5:#e0294c;--c6:#b87400;--sh:0 10px 30px rgba(60,66,140,.08);--g:linear-gradient(135deg,#5b5ef4,#8b5cf6);--sw:#7c3aed}
 [data-th=dark]{color-scheme:dark;--bg:#0b0e1c;--bg1:#1d1f52;--bg2:#2b1a24;--s:#141932;--f:#1b2140;--ink:#eef0ff;--m:#9aa2c7;--b:#262d4d;--nav:rgba(20,25,50,.94);--c1:#9a9cff;--c2:#ff9a63;--c3:#3fd9a8;--c4:#6cb6ff;--c5:#ff7a93;--c6:#ffc247;--sh:0 10px 30px rgba(0,0,0,.4);--sw:#a78bfa}
+@font-face{font-family:'Vazirmatn';src:local('Vazirmatn'),local('Vazir'),url('./Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:local('Vazirmatn Bold'),local('Vazir Bold'),url('./Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box;margin:0}
 body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(520px 320px at 95% 0,var(--bg1),transparent 70%),radial-gradient(440px 320px at 0 18%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);min-height:100vh;line-height:1.7;padding-bottom:108px}
 .app{max-width:860px;margin:auto;padding:16px}
@@ -385,6 +391,7 @@ function mark(x,X,Y,z,col,sw){x.save();x.translate(X,Y);x.scale(z,z);x.fillStyle
 // ---------- بانک فهرست کتب درسی تجربی ----------
 const STUDY_TYPES=['مطالعه اولیه و خط‌کشی','مطالعه عمقی و مفهومی','مرور و جمع‌بندی','تست آموزشی','تست زمان‌دار','تست ترکیبی و سنجشی','تحلیل آزمون','حل تمرین تشریحی','خلاصه‌نویسی / فلش‌کارت'];
 const TEST_TYPES=['تست آموزشی','تست زمان‌دار','تست سنجشی/آزمون','تست ترکیبی','تست‌های نشان‌دار / غلط','تمرین کتاب درسی'];
+const WRONG_REASONS=['','مفهومی','بی‌دقتی','کمبود زمان','حفظیات','محاسباتی'];
 const CURRICULUM={
   "زیست‌شناسی دهم":{
     "فصل ۱: دنیای زنده":["گفتار ۱: زیست‌شناسی چیست؟","گفتار ۲: گستره حیات","گفتار ۳: یاخته و بافت در بدن انسان"],
@@ -497,39 +504,39 @@ function buildDemoSeed(){
   const student={code,name,grade:'دوازدهم تجربی',goal:9,createdAt:jKeyToTs(addDaysJKey(today,-8))};
   const plan=[
     {off:-6,wake:'06:45',start:'07:45',sleep:'23:45',q:7,notes:'شروع هفته با تمرکز خوب روی زیست؛ نیاز به مرور فرمول‌های حرکت.',ses:[
-      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۱: مولکول‌های اطلاعاتی',topic:'گفتار ۱: نوکلئیک اسیدها',subtopic:'ص ۲ تا ۹',src:'خیلی سبز',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:2.5,ok:24,wr:6,bl:5,ex:0},
-      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'سرعت ثابت',subtopic:'تمرین‌های کتاب + تست',src:'گاج میکرو',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:16,wr:9,bl:5,ex:4},
-      {subj:'شیمی دهم',chap:'فصل ۱: کیهان زادگاه عنصرها',topic:'جرم اتمی میانگین و ایزوتوپ‌ها',subtopic:'مسائل ایزوتوپ',src:'مبتکران',stype:'مرور و جمع‌بندی',ttype:'تست آموزشی',hours:2,ok:18,wr:4,bl:3,ex:2}
+      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۱: مولکول‌های اطلاعاتی',topic:'گفتار ۱: نوکلئیک اسیدها',subtopic:'ص ۲ تا ۹',src:'خیلی سبز',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:2.5,ok:24,wr:6,bl:5,ex:0,wreason:'حفظیات'},
+      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'سرعت ثابت',subtopic:'تمرین‌های کتاب + تست',src:'گاج میکرو',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:16,wr:9,bl:5,ex:4,wreason:'کمبود زمان'},
+      {subj:'شیمی دهم',chap:'فصل ۱: کیهان زادگاه عنصرها',topic:'جرم اتمی میانگین و ایزوتوپ‌ها',subtopic:'مسائل ایزوتوپ',src:'مبتکران',stype:'مرور و جمع‌بندی',ttype:'تست آموزشی',hours:2,ok:18,wr:4,bl:3,ex:2,wreason:'محاسباتی'}
     ]},
     {off:-5,wake:'06:30',start:'07:30',sleep:'23:30',q:8,notes:'در شیمی سرعت حل مسئله بهتر شد؛ فردا نوبت تست ترکیبی ریاضی.',ses:[
-      {subj:'شیمی دوازدهم',chap:'فصل ۱: مولکول‌ها در خدمت تندرستی',topic:'اسیدها و بازها',subtopic:'مفهوم pH',src:'نشر الگو',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3,ok:28,wr:5,bl:2,ex:0},
-      {subj:'ریاضی دوازدهم',chap:'فصل ۱: تابع',topic:'ترکیب و تابع معکوس',subtopic:'تست‌های نشان‌دار',src:'گاج IQ',stype:'تست ترکیبی و سنجشی',ttype:'تست ترکیبی',hours:2.5,ok:14,wr:10,bl:6,ex:3},
-      {subj:'زیست‌شناسی دهم',chap:'فصل ۴: گردش مواد در بدن',topic:'گفتار ۱: قلب',subtopic:'شکل‌ها و دریچه‌ها',src:'کتاب درسی',stype:'مرور و جمع‌بندی',ttype:'تست آموزشی',hours:2.5,ok:30,wr:3,bl:2,ex:0}
+      {subj:'شیمی دوازدهم',chap:'فصل ۱: مولکول‌ها در خدمت تندرستی',topic:'اسیدها و بازها',subtopic:'مفهوم pH',src:'نشر الگو',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3,ok:28,wr:5,bl:2,ex:0,wreason:'محاسباتی'},
+      {subj:'ریاضی دوازدهم',chap:'فصل ۱: تابع',topic:'ترکیب و تابع معکوس',subtopic:'تست‌های نشان‌دار',src:'گاج IQ',stype:'تست ترکیبی و سنجشی',ttype:'تست ترکیبی',hours:2.5,ok:14,wr:10,bl:6,ex:3,wreason:'مفهومی'},
+      {subj:'زیست‌شناسی دهم',chap:'فصل ۴: گردش مواد در بدن',topic:'گفتار ۱: قلب',subtopic:'شکل‌ها و دریچه‌ها',src:'کتاب درسی',stype:'مرور و جمع‌بندی',ttype:'تست آموزشی',hours:2.5,ok:30,wr:3,bl:2,ex:0,wreason:'بی‌دقتی'}
     ]},
     {off:-4,wake:'07:00',start:'08:15',sleep:'00:15',q:6,notes:'کمی خستگی و خواب دیر؛ نرخ غلط فیزیک بالا رفت.',ses:[
-      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'شتاب ثابت',subtopic:'نمودارهای شتاب-زمان',src:'نشر الگو',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:12,wr:12,bl:6,ex:2},
-      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۱: مولکول‌های اطلاعاتی',topic:'گفتار ۲: همانندسازی دنا',subtopic:'آنزیم‌ها',src:'خیلی سبز',stype:'تست زمان‌دار',ttype:'تست سنجشی/آزمون',hours:2.5,ok:26,wr:6,bl:3,ex:0},
-      {subj:'عمومی / زبان / ادبیات / دینی / عربی',chap:'زبان انگلیسی',topic:'گرامر',subtopic:'درس اول',src:'کتاب درسی',stype:'حل تمرین تشریحی',ttype:'تمرین کتاب درسی',hours:1.5,ok:0,wr:0,bl:0,ex:8}
+      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'شتاب ثابت',subtopic:'نمودارهای شتاب-زمان',src:'نشر الگو',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:12,wr:12,bl:6,ex:2,wreason:'بی‌دقتی'},
+      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۱: مولکول‌های اطلاعاتی',topic:'گفتار ۲: همانندسازی دنا',subtopic:'آنزیم‌ها',src:'خیلی سبز',stype:'تست زمان‌دار',ttype:'تست سنجشی/آزمون',hours:2.5,ok:26,wr:6,bl:3,ex:0,wreason:'حفظیات'},
+      {subj:'عمومی / زبان / ادبیات / دینی / عربی',chap:'زبان انگلیسی',topic:'گرامر',subtopic:'درس اول',src:'کتاب درسی',stype:'حل تمرین تشریحی',ttype:'تمرین کتاب درسی',hours:1.5,ok:0,wr:0,bl:0,ex:8,wreason:''}
     ]},
     {off:-3,wake:'06:15',start:'07:15',sleep:'23:15',q:8,notes:'بازگشت به ریتم خواب منظم؛ تحلیل کامل غلط‌های حرکت بر خط راست.',ses:[
-      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۱: مولکول‌های اطلاعاتی',topic:'گفتار ۳: پروتئین‌ها',subtopic:'ساختارها و آنزیم',src:'خیلی سبز',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3,ok:32,wr:4,bl:4,ex:0},
-      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'سقوط آزاد',subtopic:'رفع اشکال قبلی',src:'گاج میکرو',stype:'تحلیل آزمون',ttype:'تست‌های نشان‌دار / غلط',hours:2.5,ok:21,wr:5,bl:4,ex:5},
-      {subj:'شیمی دوازدهم',chap:'فصل ۱: مولکول‌ها در خدمت تندرستی',topic:'pH و ثابت یونش',subtopic:'مسائل لگاریتمی',src:'ماز',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:22,wr:4,bl:4,ex:0}
+      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۱: مولکول‌های اطلاعاتی',topic:'گفتار ۳: پروتئین‌ها',subtopic:'ساختارها و آنزیم',src:'خیلی سبز',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3,ok:32,wr:4,bl:4,ex:0,wreason:'حفظیات'},
+      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'سقوط آزاد',subtopic:'رفع اشکال قبلی',src:'گاج میکرو',stype:'تحلیل آزمون',ttype:'تست‌های نشان‌دار / غلط',hours:2.5,ok:21,wr:5,bl:4,ex:5,wreason:'محاسباتی'},
+      {subj:'شیمی دوازدهم',chap:'فصل ۱: مولکول‌ها در خدمت تندرستی',topic:'pH و ثابت یونش',subtopic:'مسائل لگاریتمی',src:'ماز',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:22,wr:4,bl:4,ex:0,wreason:'کمبود زمان'}
     ]},
     {off:-2,wake:'06:20',start:'07:10',sleep:'23:20',q:9,notes:'بهترین تمرکز هفته؛ درصد زیست و شیمی جهش خوبی داشت.',ses:[
-      {subj:'ریاضی دوازدهم',chap:'فصل ۴: مشتق',topic:'مفهوم و قواعد مشتق',subtopic:'قواعد پایه',src:'گاج IQ',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3,ok:22,wr:6,bl:2,ex:6},
-      {subj:'شیمی یازدهم',chap:'فصل ۲: در پی غذای سالم',topic:'آنتالپی و گرمای واکنش',subtopic:'قانون هس',src:'مبتکران',stype:'مرور و جمع‌بندی',ttype:'تست ترکیبی',hours:3,ok:29,wr:3,bl:3,ex:0},
-      {subj:'زیست‌شناسی یازدهم',chap:'فصل ۱: تنظیم عصبی',topic:'گفتار ۱: یاخته‌های بافت عصبی',subtopic:'پتانسیل عمل',src:'خیلی سبز',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:3,ok:34,wr:4,bl:2,ex:0}
+      {subj:'ریاضی دوازدهم',chap:'فصل ۴: مشتق',topic:'مفهوم و قواعد مشتق',subtopic:'قواعد پایه',src:'گاج IQ',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3,ok:22,wr:6,bl:2,ex:6,wreason:'مفهومی'},
+      {subj:'شیمی یازدهم',chap:'فصل ۲: در پی غذای سالم',topic:'آنتالپی و گرمای واکنش',subtopic:'قانون هس',src:'مبتکران',stype:'مرور و جمع‌بندی',ttype:'تست ترکیبی',hours:3,ok:29,wr:3,bl:3,ex:0,wreason:'محاسباتی'},
+      {subj:'زیست‌شناسی یازدهم',chap:'فصل ۱: تنظیم عصبی',topic:'گفتار ۱: یاخته‌های بافت عصبی',subtopic:'پتانسیل عمل',src:'خیلی سبز',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:3,ok:34,wr:4,bl:2,ex:0,wreason:'بی‌دقتی'}
     ]},
     {off:-1,wake:'06:30',start:'07:20',sleep:'23:30',q:9,notes:'آزمونک شبیه‌ساز گرفته شد؛ مدیریت زمان ریاضی رو به بهبود است.',ses:[
-      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۲: جریان اطلاعات در یاخته',topic:'گفتار ۱: رونویسی',subtopic:'پروکاریوت و یوکاریوت',src:'ماز',stype:'تست ترکیبی و سنجشی',ttype:'تست سنجشی/آزمون',hours:3.5,ok:36,wr:4,bl:0,ex:0},
-      {subj:'فیزیک یازدهم',chap:'فصل ۱: الکتریسیته ساکن',topic:'بار الکتریکی و قانون کولن',subtopic:'مرور سریع',src:'نشر الگو',stype:'مرور و جمع‌بندی',ttype:'تست زمان‌دار',hours:3,ok:24,wr:5,bl:1,ex:0},
-      {subj:'ریاضی دوازدهم',chap:'فصل ۴: مشتق',topic:'کاربرد مشتق',subtopic:'اکسترمم‌ها',src:'گاج IQ',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:19,wr:7,bl:4,ex:4}
+      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۲: جریان اطلاعات در یاخته',topic:'گفتار ۱: رونویسی',subtopic:'پروکاریوت و یوکاریوت',src:'ماز',stype:'تست ترکیبی و سنجشی',ttype:'تست سنجشی/آزمون',hours:3.5,ok:36,wr:4,bl:0,ex:0,wreason:''},
+      {subj:'فیزیک یازدهم',chap:'فصل ۱: الکتریسیته ساکن',topic:'بار الکتریکی و قانون کولن',subtopic:'مرور سریع',src:'نشر الگو',stype:'مرور و جمع‌بندی',ttype:'تست زمان‌دار',hours:3,ok:24,wr:5,bl:1,ex:0,wreason:'کمبود زمان'},
+      {subj:'ریاضی دوازدهم',chap:'فصل ۴: مشتق',topic:'کاربرد مشتق',subtopic:'اکسترمم‌ها',src:'گاج IQ',stype:'تست زمان‌دار',ttype:'تست زمان‌دار',hours:2.5,ok:19,wr:7,bl:4,ex:4,wreason:'کمبود زمان'}
     ]},
     {off:0,wake:'06:15',start:'07:00',sleep:'23:00',q:9,notes:'جمع‌بندی عالی ۷ روزه و ثبت آزمون مبحثی؛ آماده برنامه هفته جدید.',ses:[
-      {subj:'شیمی دوازدهم',chap:'فصل ۱: مولکول‌ها در خدمت تندرستی',topic:'پاک‌کننده‌های صابونی و غیرصابونی',subtopic:'تست جامع فصل ۱',src:'قلم‌چی',stype:'تست زمان‌دار',ttype:'تست سنجشی/آزمون',hours:3,ok:31,wr:3,bl:1,ex:0},
-      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۲: جریان اطلاعات در یاخته',topic:'گفتار ۲: به سوی پروتئین',subtopic:'ترجمه و رمزگان',src:'خیلی سبز',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3.5,ok:38,wr:2,bl:0,ex:0},
-      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'شتاب ثابت',subtopic:'مرور نشان‌دارها',src:'گاج میکرو',stype:'خلاصه‌نویسی / فلش‌کارت',ttype:'تست‌های نشان‌دار / غلط',hours:3,ok:25,wr:4,bl:1,ex:2}
+      {subj:'شیمی دوازدهم',chap:'فصل ۱: مولکول‌ها در خدمت تندرستی',topic:'پاک‌کننده‌های صابونی و غیرصابونی',subtopic:'تست جامع فصل ۱',src:'قلم‌چی',stype:'تست زمان‌دار',ttype:'تست سنجشی/آزمون',hours:3,ok:31,wr:3,bl:1,ex:0,wreason:''},
+      {subj:'زیست‌شناسی دوازدهم',chap:'فصل ۲: جریان اطلاعات در یاخته',topic:'گفتار ۲: به سوی پروتئین',subtopic:'ترجمه و رمزگان',src:'خیلی سبز',stype:'مطالعه عمقی و مفهومی',ttype:'تست آموزشی',hours:3.5,ok:38,wr:2,bl:0,ex:0,wreason:''},
+      {subj:'فیزیک دوازدهم',chap:'فصل ۱: حرکت بر خط راست',topic:'شتاب ثابت',subtopic:'مرور نشان‌دارها',src:'گاج میکرو',stype:'خلاصه‌نویسی / فلش‌کارت',ttype:'تست‌های نشان‌دار / غلط',hours:3,ok:25,wr:4,bl:1,ex:2,wreason:'بی‌دقتی'}
     ]}
   ];
   const logs=plan.map((p,idx)=>{
@@ -546,8 +553,8 @@ function buildDemoSeed(){
     };
   });
   const exams=[
-    {id:'demo_e_1',code,studentName:name,title:'آزمون مبحثی ماز (مرحله ۱)',type:'آزمون مبحثی',jday:addDaysJKey(today,-5),taraz:6250,bio:62,chem:58,phys:41,math:45,avgPct:51.5,note:'افت درصد فیزیک به دلیل بی‌دقتی در نمودارها.',ts:jKeyToTs(addDaysJKey(today,-5))},
-    {id:'demo_e_2',code,studentName:name,title:'آزمون قلم‌چی جامع مبحثی',type:'آزمون جامع',jday:addDaysJKey(today,0),taraz:6840,bio:78,chem:71,phys:59,math:56,avgPct:66,note:'رشد +۵۹۰ واحد تراز در اثر کاهش غلط‌ها و نظم خواب.',ts:jKeyToTs(addDaysJKey(today,0))}
+    {id:'demo_e_1',code,studentName:name,title:'آزمون مبحثی ماز (مرحله ۱)',type:'آزمون مبحثی',jday:addDaysJKey(today,-5),taraz:6250,bio:62,chem:58,phys:41,math:45,avgPct:51.5,wrongTopics:['نمودار شتاب-زمان فیزیک','ترکیب توابع ریاضی'],note:'افت درصد فیزیک به دلیل بی‌دقتی در نمودارها.',ts:jKeyToTs(addDaysJKey(today,-5))},
+    {id:'demo_e_2',code,studentName:name,title:'آزمون قلم‌چی جامع مبحثی',type:'آزمون جامع',jday:addDaysJKey(today,0),taraz:6840,bio:78,chem:71,phys:59,math:56,avgPct:66,wrongTopics:['کاربرد مشتق'],note:'رشد +۵۹۰ واحد تراز در اثر کاهش غلط‌ها و نظم خواب.',ts:jKeyToTs(addDaysJKey(today,0))}
   ];
   const events=[
     {id:'demo_ev_1',owner:'ADV',jday:addDaysJKey(today,2),title:'جلسه بررسی برنامه هفتگی',time:'18:00',note:'تحلیل گزارش‌های ۷ روز گذشته',ts:Date.now()},
@@ -559,11 +566,14 @@ function buildDemoSeed(){
   return{student,logs,exams,events,notifs};
 }
 
-
 function loadDemoStudent(){
   const seed=buildDemoSeed();
   const code=seed.student.code;
   S.deletedCodes=(S.deletedCodes||[]).filter(x=>x!==code);
+  S.deletedLogIds=(S.deletedLogIds||[]).filter(id=>!id.startsWith('demo_l_'));
+  S.deletedExamIds=(S.deletedExamIds||[]).filter(id=>!id.startsWith('demo_e_'));
+  S.deletedEventIds=(S.deletedEventIds||[]).filter(id=>!id.startsWith('demo_ev_'));
+  S.deletedNotifIds=(S.deletedNotifIds||[]).filter(id=>!id.startsWith('demo_n_'));
   S.students[code]=seed.student;
   const exLogIds=new Set(S.logs.map(x=>x.id));
   seed.logs.forEach(l=>{if(!exLogIds.has(l.id))S.logs.push(l);else{const i=S.logs.findIndex(x=>x.id===l.id);S.logs[i]=l;}});
@@ -585,19 +595,11 @@ const channel=('BroadcastChannel' in window)?new BroadcastChannel(CHANNEL_NAME):
 function loadLocal(){
   try{
     const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('momentum_v5')||localStorage.getItem('momentum_v4')||'{}');
-    return{cfg:{},students:{},logs:[],notifs:[],comments:[],exams:[],events:[],deletedCodes:[],...raw};
-  }catch{return{cfg:{},students:{},logs:[],notifs:[],comments:[],exams:[],events:[],deletedCodes:[]}}
+    return{cfg:{},students:{},logs:[],notifs:[],comments:[],exams:[],events:[],deletedCodes:[],deletedLogIds:[],deletedExamIds:[],deletedEventIds:[],deletedCommentIds:[],deletedNotifIds:[],...raw};
+  }catch{return{cfg:{},students:{},logs:[],notifs:[],comments:[],exams:[],events:[],deletedCodes:[],deletedLogIds:[],deletedExamIds:[],deletedEventIds:[],deletedCommentIds:[],deletedNotifIds:[]}}
 }
 let S=loadLocal();
-if(!S.students||!Object.keys(S.students).length){
-  const seed=buildDemoSeed();
-  S.students[seed.student.code]=seed.student;
-  S.logs.push(...seed.logs);
-  S.exams.push(...seed.exams);
-  S.events.push(...seed.events);
-  S.notifs.push(...seed.notifs);
-  localStorage.setItem(KEY,JSON.stringify(S));
-}
+if(!S.students)S.students={};
 let me=(()=>{try{return JSON.parse(localStorage.getItem(KEY+'_s')||'{}')}catch{return{}}})();
 let pane,dirty=false,primed=false;
 let activeCartableCode='';
@@ -613,16 +615,21 @@ function badge(s,c){
   e.className='chip '+(s==='ok'?'ok':s==='err'?'w':'');
   e.lastChild.textContent={ok:'متصل (زنده)',err:'آفلاین (ذخیره محلی)',off:'متصل (محلی)',wait:'در حال بررسی…'}[s]+(c?' · '+c:'');
 }
-const sig=o=>[(o.logs||[]).length,(o.notifs||[]).length,(o.comments||[]).length,(o.exams||[]).length,(o.events||[]).length,Object.keys(o.students||{}).length,(o.notifs||[]).filter(n=>n.read).length,(o.deletedCodes||[]).length].join();
+const sig=o=>[(o.logs||[]).length,(o.notifs||[]).length,(o.comments||[]).length,(o.exams||[]).length,(o.events||[]).length,Object.keys(o.students||{}).length,(o.notifs||[]).filter(n=>n.read).length,(o.deletedCodes||[]).length,(o.deletedLogIds||[]).length,(o.deletedExamIds||[]).length,(o.deletedEventIds||[]).length,(o.deletedCommentIds||[]).length,(o.deletedNotifIds||[]).length].join();
 function mergeIn(r){
   const del=new Set([...(S.deletedCodes||[]),...(r.deletedCodes||[])]);
-  S.deletedCodes=[...del];
+  const delL=new Set([...(S.deletedLogIds||[]),...(r.deletedLogIds||[])]);
+  const delE=new Set([...(S.deletedExamIds||[]),...(r.deletedExamIds||[])]);
+  const delEv=new Set([...(S.deletedEventIds||[]),...(r.deletedEventIds||[])]);
+  const delC=new Set([...(S.deletedCommentIds||[]),...(r.deletedCommentIds||[])]);
+  const delN=new Set([...(S.deletedNotifIds||[]),...(r.deletedNotifIds||[])]);
+  S.deletedCodes=[...del];S.deletedLogIds=[...delL];S.deletedExamIds=[...delE];S.deletedEventIds=[...delEv];S.deletedCommentIds=[...delC];S.deletedNotifIds=[...delN];
   const by=(a,b,f)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(x&&x.id)m.set(x.id,m.has(x.id)?f(m.get(x.id),x):x)});return[...m.values()]};
-  S.logs=by(S.logs,r.logs||[],a=>a).filter(x=>!del.has(x.code)).sort((a,b)=>a.ts-b.ts);
-  S.exams=by(S.exams,r.exams||[],a=>a).filter(x=>!del.has(x.code)).sort((a,b)=>a.ts-b.ts);
-  S.events=by(S.events,r.events||[],a=>a).filter(x=>x.owner==='ADV'||!del.has(x.owner)).sort((a,b)=>(a.ts||0)-(b.ts||0));
-  S.notifs=by(S.notifs,r.notifs||[],(a,b)=>({...a,read:a.read||b.read})).filter(x=>!del.has(x.code)).sort((a,b)=>a.ts-b.ts);
-  S.comments=by(S.comments,r.comments||[],(a,b)=>({...a,read:a.read||b.read})).filter(x=>!del.has(x.code)).sort((a,b)=>a.ts-b.ts);
+  S.logs=by(S.logs,r.logs||[],a=>a).filter(x=>!del.has(x.code)&&!delL.has(x.id)).sort((a,b)=>a.ts-b.ts);
+  S.exams=by(S.exams,r.exams||[],a=>a).filter(x=>!del.has(x.code)&&!delE.has(x.id)).sort((a,b)=>a.ts-b.ts);
+  S.events=by(S.events,r.events||[],a=>a).filter(x=>(x.owner==='ADV'||!del.has(x.owner))&&!delEv.has(x.id)).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  S.notifs=by(S.notifs,r.notifs||[],(a,b)=>({...a,read:a.read||b.read})).filter(x=>!del.has(x.code)&&!delN.has(x.id)).sort((a,b)=>a.ts-b.ts);
+  S.comments=by(S.comments,r.comments||[],(a,b)=>({...a,read:a.read||b.read})).filter(x=>!del.has(x.code)&&!delC.has(x.id)).sort((a,b)=>a.ts-b.ts);
   const mergedStu={...(r.students||{}),...S.students};
   Object.keys(mergedStu).forEach(k=>{if(del.has(k))delete mergedStu[k]});
   S.students=mergedStu;
@@ -646,7 +653,7 @@ async function run(manual){
     if(sig(S)!==sig(rec))dirty=true;
     if(dirty){
       const ctrl2=new AbortController();const tm2=setTimeout(()=>ctrl2.abort(),7000);
-      const p=await fetch(u,{method:'PUT',signal:ctrl2.signal,headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments,exams:S.exams,events:S.events,deletedCodes:S.deletedCodes})});
+      const p=await fetch(u,{method:'PUT',signal:ctrl2.signal,headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments,exams:S.exams,events:S.events,deletedCodes:S.deletedCodes,deletedLogIds:S.deletedLogIds,deletedExamIds:S.deletedExamIds,deletedEventIds:S.deletedEventIds,deletedCommentIds:S.deletedCommentIds,deletedNotifIds:S.deletedNotifIds})});
       clearTimeout(tm2);
       if(!p.ok)throw p.status;dirty=false;
     }
@@ -663,57 +670,64 @@ window.addEventListener('storage',e=>{if(e.key===KEY){mergeIn(loadLocal());rende
 if(channel)channel.onmessage=()=>{mergeIn(loadLocal());render()};
 
 // ---------- سالن مطالعه (کرنومتر / پومودورو / تایمر آزاد) ----------
-let hall={running:false,mode:'sw',targetSec:25*60,elapsedSec:0,iv:null,subj:'زیست‌شناسی دوازدهم',sessionsDone:[]};
+const HALL_KEY='momentum_hall_v1';
+let hall=(()=>{
+  const def={running:false,mode:'sw',targetSec:25*60,elapsedSec:0,startedAt:0,iv:null,subj:'زیست‌شناسی دوازدهم',sessionsDone:[]};
+  try{
+    const saved=JSON.parse(localStorage.getItem(HALL_KEY)||'null');
+    if(!saved)return def;
+    const h={...def,...saved,iv:null};
+    if(h.running&&h.startedAt){
+      h.elapsedSec=Math.max(0,Math.floor((Date.now()-h.startedAt)/1000));
+      if(h.mode==='cd'&&h.elapsedSec>=h.targetSec){h.elapsedSec=h.targetSec;h.running=false;}
+    }
+    return h;
+  }catch{return def}
+})();
+function saveHall(){
+  try{const {iv,...rest}=hall;localStorage.setItem(HALL_KEY,JSON.stringify(rest));}catch{}
+}
 function fmtHMS(sec){
   sec=Math.max(0,Math.floor(sec));
   const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
   return`${pad2(h)}:${pad2(m)}:${pad2(s)}`;
 }
 function hallSetMode(mode,mins=0){
-  hallPause();
-  hall.mode=mode;
-  hall.elapsedSec=0;
-  hall.targetSec=mins*60;
-  rHall();
+  hallPause();hall.mode=mode;hall.elapsedSec=0;hall.targetSec=mins*60;saveHall();rHall();
+}
+function startHallInterval(){
+  if(hall.iv){clearInterval(hall.iv);hall.iv=null;}
+  const t0=hall.startedAt||(Date.now()-hall.elapsedSec*1000);
+  hall.startedAt=t0;
+  hall.iv=setInterval(()=>{
+    hall.elapsedSec=Math.floor((Date.now()-hall.startedAt)/1000);
+    if(hall.mode==='cd'&&hall.elapsedSec>=hall.targetSec){
+      hall.elapsedSec=hall.targetSec;hallPause();toast('زمان مطالعه تمام شد! خسته نباشید.');
+    }
+    saveHall();updateHallDigits();
+  },500);
 }
 function hallToggle(){
   if(hall.running){hallPause();}
-  else{
-    hall.running=true;
-    const t0=Date.now()-hall.elapsedSec*1000;
-    hall.iv=setInterval(()=>{
-      hall.elapsedSec=Math.floor((Date.now()-t0)/1000);
-      if(hall.mode==='cd'&&hall.elapsedSec>=hall.targetSec){
-        hall.elapsedSec=hall.targetSec;
-        hallPause();
-        toast('زمان مطالعه تمام شد! خسته نباشید.');
-      }
-      updateHallDigits();
-    },500);
-  }
+  else{hall.running=true;hall.startedAt=Date.now()-hall.elapsedSec*1000;startHallInterval();saveHall();}
   rHall();
 }
 function hallPause(){
-  hall.running=false;
+  hall.running=false;hall.startedAt=0;
   if(hall.iv){clearInterval(hall.iv);hall.iv=null;}
+  saveHall();
 }
-function hallReset(){
-  hallPause();
-  hall.elapsedSec=0;
-  rHall();
-}
+function hallReset(){hallPause();hall.elapsedSec=0;saveHall();rHall();}
 function hallSaveToLog(){
   const mins=Math.round(hall.elapsedSec/60);
   if(mins<1)return toast('حداقل ۱ دقیقه مطالعه ثبت شود.');
   const hrs=Math.max(0.25,Math.round((mins/60)*4)/4);
   hall.sessionsDone.unshift({subj:hall.subj,mins,hrs,at:new Date().toLocaleTimeString('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'})});
   addSessionRow({subj:hall.subj,hrs,subtopic:`ثبت از سالن مطالعه (${fa(mins)} دقیقه)`});
-  hallReset();
-  toast(`${fa(hrs)} ساعت برای «${hall.subj}» به فرم گزارش اضافه شد ✓`);
+  hallReset();toast(`${fa(hrs)} ساعت برای «${hall.subj}» به فرم گزارش اضافه شد ✓`);
 }
 function updateHallDigits(){
-  const d=$('hallDigits'),arc=$('hallArc');
-  if(!d)return;
+  const d=$('hallDigits'),arc=$('hallArc');if(!d)return;
   const shown=hall.mode==='cd'?Math.max(0,hall.targetSec-hall.elapsedSec):hall.elapsedSec;
   d.textContent=fmtHMS(shown);
   if(arc){
@@ -728,124 +742,72 @@ function rHall(){
   const ratio=hall.mode==='cd'?(hall.targetSec?hall.elapsedSec/hall.targetSec:0):((hall.elapsedSec%3600)/3600);
   const subjs=Object.keys(CURRICULUM);
   $('p-hall').innerHTML=`
-    <div class="hall-box">
-      <div class="hall-inner">
-        <div class="row" style="justify-content:center;margin-bottom:6px">
-          <span class="chip" style="background:rgba(255,255,255,.14);color:#fff">${hall.running?'در حال مطالعه…':'آماده شروع'}</span>
-        </div>
-        <h2 style="color:#fff;margin-bottom:4px">سالن مطالعه تمرکز</h2>
-        <div style="max-width:290px;margin:10px auto 0">
-          <select style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)" onchange="hall.subj=this.value">
-            ${subjs.map(s=>`<option value="${esc(s)}" style="color:#111" ${hall.subj===s?'selected':''}>${esc(s)}</option>`).join('')}
-          </select>
-        </div>
-        <div class="hall-presets">
-          <button class="${hall.mode==='sw'?'on':''}" onclick="hallSetMode('sw',0)">کرنومتر آزاد</button>
-          <button class="${hall.mode==='cd'&&hall.targetSec===1500?'on':''}" onclick="hallSetMode('cd',25)">پومودورو ۲۵د</button>
-          <button class="${hall.mode==='cd'&&hall.targetSec===3000?'on':''}" onclick="hallSetMode('cd',50)">۵۰ دقیقه</button>
-          <button class="${hall.mode==='cd'&&hall.targetSec===5400?'on':''}" onclick="hallSetMode('cd',90)">۹۰ دقیقه</button>
-        </div>
-        <div class="timer-ring">
-          <svg viewBox="0 0 220 220">
-            <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
-            <circle id="hallArc" cx="110" cy="110" r="96" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,ratio)).toFixed(1)} ${c.toFixed(1)}"/>
-          </svg>
-          <div class="timer-digits">
-            <b id="hallDigits">${fmtHMS(shown)}</b>
-            <span>${esc(hall.subj)}</span>
-          </div>
-        </div>
-        <div class="hall-ctrls">
-          <button class="hall-btn ${hall.running?'pause':'start'}" onclick="hallToggle()">${hall.running?'توقف موقت':'شروع'}</button>
-          <button class="hall-btn reset" onclick="hallReset()">ریست</button>
-          <button class="hall-btn" onclick="hallSaveToLog()">انتقال به گزارش روزانه</button>
-        </div>
+    <div class="hall-box"><div class="hall-inner">
+      <div class="row" style="justify-content:center;margin-bottom:6px"><span class="chip" style="background:rgba(255,255,255,.14);color:#fff">${hall.running?'در حال مطالعه…':'آماده شروع'}</span></div>
+      <h2 style="color:#fff;margin-bottom:4px">سالن مطالعه تمرکز</h2>
+      <div style="max-width:290px;margin:10px auto 0"><select style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)" onchange="hall.subj=this.value;saveHall()">${subjs.map(s=>`<option value="${esc(s)}" style="color:#111" ${hall.subj===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div class="hall-presets">
+        <button class="${hall.mode==='sw'?'on':''}" onclick="hallSetMode('sw',0)">کرنومتر آزاد</button>
+        <button class="${hall.mode==='cd'&&hall.targetSec===1500?'on':''}" onclick="hallSetMode('cd',25)">پومودورو ۲۵د</button>
+        <button class="${hall.mode==='cd'&&hall.targetSec===3000?'on':''}" onclick="hallSetMode('cd',50)">۵۰ دقیقه</button>
+        <button class="${hall.mode==='cd'&&hall.targetSec===5400?'on':''}" onclick="hallSetMode('cd',90)">۹۰ دقیقه</button>
       </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3>نشست‌های ثبت‌شده در این سالن</h3>
-      ${hall.sessionsDone.length?hall.sessionsDone.map(s=>`<div class="it"><div><b>${esc(s.subj)}</b><span class="muted">${fa(s.mins)} دقیقه (${fa(s.hrs)} ساعت) · ساعت ${esc(s.at)}</span></div><span class="chip ok">افزوده‌شده</span></div>`).join(''):'<p class="muted">بعد از پایان هر پارت مطالعه، با زدن «انتقال به گزارش روزانه» مستقیم به فرم گزارش شما اضافه می‌شود.</p>'}
-    </div>`;
+      <div class="timer-ring">
+        <svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/><circle id="hallArc" cx="110" cy="110" r="96" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,ratio)).toFixed(1)} ${c.toFixed(1)}"/></svg>
+        <div class="timer-digits"><b id="hallDigits">${fmtHMS(shown)}</b><span>${esc(hall.subj)}</span></div>
+      </div>
+      <div class="hall-ctrls">
+        <button class="hall-btn ${hall.running?'pause':'start'}" onclick="hallToggle()">${hall.running?'توقف موقت':'شروع'}</button>
+        <button class="hall-btn reset" onclick="hallReset()">ریست</button>
+        <button class="hall-btn" onclick="hallSaveToLog()">انتقال به گزارش روزانه</button>
+      </div>
+    </div></div>
+    <div class="card" style="margin-top:14px"><h3>نشست‌های ثبت‌شده در این سالن</h3>${hall.sessionsDone.length?hall.sessionsDone.map(s=>`<div class="it"><div><b>${esc(s.subj)}</b><span class="muted">${fa(s.mins)} دقیقه (${fa(s.hrs)} ساعت) · ساعت ${esc(s.at)}</span></div><span class="chip ok">افزوده‌شده</span></div>`).join(''):'<p class="muted">بعد از پایان هر پارت مطالعه، با زدن «انتقال به گزارش روزانه» مستقیم به فرم گزارش شما اضافه می‌شود.</p>'}</div>`;
 }
 
-// ---------- تقویم شمسی تعاملی با ثبت رویداد ----------
+// ---------- تقویم شمسی تعاملی ----------
 function calShiftMonth(delta){
-  let{jy,jm}=calState;
-  jm+=delta;
-  if(jm>12){jm=1;jy++;}
-  if(jm<1){jm=12;jy--;}
+  let{jy,jm}=calState;jm+=delta;if(jm>12){jm=1;jy++;}if(jm<1){jm=12;jy--;}
   calState.jy=jy;calState.jm=jm;
   if(me.role==='adv')rCal('p-acal','ADV');else rCal('p-cal',me.code);
 }
 function calSelectDay(jk){
-  calState.sel=jk;
-  if(me.role==='adv')rCal('p-acal','ADV');else rCal('p-cal',me.code);
+  calState.sel=jk;if(me.role==='adv')rCal('p-acal','ADV');else rCal('p-cal',me.code);
 }
 function addCalEvent(owner){
   const title=$('evTitle').value.trim();if(!title)return toast('عنوان رویداد را بنویسید.');
   const e={id:uid('ev_'),owner,jday:calState.sel,title,time:$('evTime').value||'',note:$('evNote').value.trim().slice(0,200),ts:Date.now()};
-  S.events.push(e);
-  save();
-  toast('رویداد در تقویم ثبت شد ✓');
+  S.events.push(e);save();toast('رویداد در تقویم ثبت شد ✓');
   if(me.role==='adv')rCal('p-acal','ADV');else rCal('p-cal',me.code);
 }
 function delCalEvent(id){
-  S.events=S.events.filter(x=>x.id!==id);
-  save();
+  S.deletedEventIds=[...new Set([...(S.deletedEventIds||[]),id])];
+  S.events=S.events.filter(x=>x.id!==id);save();
   if(me.role==='adv')rCal('p-acal','ADV');else rCal('p-cal',me.code);
   toast('رویداد حذف شد.');
 }
 function rCal(targetId,owner){
-  const{jy,jm,sel}=calState;
-  const today=tsToJKey();
-  const dim=jDaysInMonth(jy,jm);
-  const firstTs=jKeyToTs(`${jy}-${pad2(jm)}-01`);
-  const firstDow=(new Date(firstTs).getDay()+1)%7; // شنبه=0 ... جمعه=6
+  const{jy,jm,sel}=calState,today=tsToJKey(),dim=jDaysInMonth(jy,jm);
+  const firstDow=(new Date(jKeyToTs(`${jy}-${pad2(jm)}-01`)).getDay()+1)%7;
   const visibleEvs=S.events.filter(ev=>owner==='ADV'?true:(ev.owner===owner||ev.owner==='ADV'));
   const dayLogs=owner==='ADV'?S.logs:S.logs.filter(l=>l.code===owner);
-
-  let cells='';
-  for(let i=0;i<firstDow;i++)cells+=`<div></div>`;
+  let cells='';for(let i=0;i<firstDow;i++)cells+=`<div></div>`;
   for(let d=1;d<=dim;d++){
     const jk=`${jy}-${pad2(jm)}-${pad2(d)}`;
-    const hasEv=visibleEvs.some(e=>e.jday===jk);
-    const hasLg=dayLogs.some(l=>l.jday===jk);
-    cells+=`<div class="cal-day ${jk===today?'today':''} ${jk===sel?'sel':''}" onclick="calSelectDay('${jk}')">
-      <b>${fa(d)}</b>
-      <div class="cal-dots">${hasEv?'<i class="ev"></i>':''}${hasLg?'<i class="lg"></i>':''}</div>
-    </div>`;
+    const hasEv=visibleEvs.some(e=>e.jday===jk),hasLg=dayLogs.some(l=>l.jday===jk);
+    cells+=`<div class="cal-day ${jk===today?'today':''} ${jk===sel?'sel':''}" onclick="calSelectDay('${jk}')"><b>${fa(d)}</b><div class="cal-dots">${hasEv?'<i class="ev"></i>':''}${hasLg?'<i class="lg"></i>':''}</div></div>`;
   }
-
-  const selEvs=visibleEvs.filter(e=>e.jday===sel);
-  const selLogs=dayLogs.filter(l=>l.jday===sel);
-
+  const selEvs=visibleEvs.filter(e=>e.jday===sel),selLogs=dayLogs.filter(l=>l.jday===sel);
   $(targetId).innerHTML=`
-    <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <button class="gh sm" onclick="calShiftMonth(-1)">ماه قبل</button>
-        <h3 style="margin:0">${JMONTHS[jm-1]} ${fa(jy)}</h3>
-        <button class="gh sm" onclick="calShiftMonth(1)">ماه بعد</button>
-      </div>
-      <div class="cal-grid">
-        ${JDOW.map(x=>`<div class="cal-dow">${x}</div>`).join('')}
-        ${cells}
-      </div>
-      <div class="row muted" style="margin-top:10px;font-size:.72rem">
-        <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c1)"></i> رویداد</span>
-        <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c3)"></i> گزارش ثبت‌شده</span>
-      </div>
+    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="gh sm" onclick="calShiftMonth(-1)">ماه قبل</button><h3 style="margin:0">${JMONTHS[jm-1]} ${fa(jy)}</h3><button class="gh sm" onclick="calShiftMonth(1)">ماه بعد</button></div>
+      <div class="cal-grid">${JDOW.map(x=>`<div class="cal-dow">${x}</div>`).join('')}${cells}</div>
+      <div class="row muted" style="margin-top:10px;font-size:.72rem"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c1)"></i> رویداد</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c3)"></i> گزارش ثبت‌شده</span></div>
     </div>
-    <div class="card">
-      <h3>رویدادهای ${jKeyToLabel(sel)}</h3>
+    <div class="card"><h3>رویدادهای ${jKeyToLabel(sel)}</h3>
       ${selEvs.length?selEvs.map(e=>`<div class="it"><div><b>${esc(e.title)}</b> ${e.owner==='ADV'?'<span class="chip t2">مشاور</span>':`<span class="chip t1">${esc(e.owner)}</span>`}<span class="muted">${e.time?'ساعت '+esc(e.time)+' · ':''}${esc(e.note||'')}</span></div>${(e.owner===owner||owner==='ADV')?`<button class="del sm" onclick="delCalEvent('${esc(e.id)}')">حذف</button>`:''}</div>`).join(''):'<p class="muted">رویدادی برای این تاریخ ثبت نشده است.</p>'}
-      <hr style="border:none;border-top:1px solid var(--b);margin:12px 0">
-      <h3 style="font-size:.86rem">افزودن رویداد جدید در ${jKeyToLabel(sel)}</h3>
-      <div class="g2">
-        <div><label>عنوان رویداد</label><input id="evTitle" placeholder="مثلاً آزمون، مرور فصل ۲، جلسه مشاوره…"></div>
-        <div><label>ساعت (اختیاری)</label><input id="evTime" type="time"></div>
-      </div>
-      <label>یادداشت</label><input id="evNote" placeholder="توضیح کوتاه…">
-      <button class="pri" onclick="addCalEvent('${esc(owner)}')">ثبت رویداد در این تاریخ</button>
+      <hr style="border:none;border-top:1px solid var(--b);margin:12px 0"><h3 style="font-size:.86rem">افزودن رویداد جدید در ${jKeyToLabel(sel)}</h3>
+      <div class="g2"><div><label>عنوان رویداد</label><input id="evTitle" placeholder="مثلاً آزمون، مرور فصل ۲…"></div><div><label>ساعت (اختیاری)</label><input id="evTime" type="time"></div></div>
+      <label>یادداشت</label><input id="evNote" placeholder="توضیح کوتاه…"><button class="pri" onclick="addCalEvent('${esc(owner)}')">ثبت رویداد در این تاریخ</button>
     </div>
     ${selLogs.length?`<div class="card"><h3>گزارش‌های ثبت‌شده در ${jKeyToLabel(sel)}</h3>${selLogs.map(logHtml).join('')}</div>`:''}`;
 }
@@ -853,15 +815,10 @@ function rCal(targetId,owner){
 // ---------- پارت‌های درسی ----------
 let sesCounter=0;
 function addSessionRow(pref={}){
-  const id='ses_'+(++sesCounter);
-  const subjects=Object.keys(CURRICULUM);
-  const div=document.createElement('div');
+  const id='ses_'+(++sesCounter),subjects=Object.keys(CURRICULUM),div=document.createElement('div');
   div.className='subcard';div.id=id;div.dataset.ses='1';
   div.innerHTML=`
-    <div class="row" style="justify-content:space-between;margin-bottom:6px">
-      <b style="font-size:.82rem;color:var(--c1)">پارت درسی #${fa(sesCounter)}</b>
-      <button type="button" class="del" onclick="removeSes('${id}')">حذف</button>
-    </div>
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:.82rem;color:var(--c1)">پارت درسی #${fa(sesCounter)}</b><button type="button" class="del" onclick="removeSes('${id}')">حذف</button></div>
     <div class="g2">
       <div><label>درس و پایه</label><select class="s-subj" onchange="fillChapters('${id}')">${subjects.map(s=>`<option value="${esc(s)}" ${pref.subj===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
       <div><label>فصل / مبحث</label><select class="s-chap" onchange="fillTopics('${id}')"></select></div>
@@ -877,23 +834,20 @@ function addSessionRow(pref={}){
       <div><label>تست غلط</label><input class="s-wr" type="number" min="0" value="${pref.wr||''}" oninput="calcSesSummary()" placeholder="۰"></div>
       <div><label>تست نزده</label><input class="s-bl" type="number" min="0" value="${pref.bl||''}" oninput="calcSesSummary()" placeholder="۰"></div>
       <div><label>تمرین تشریحی</label><input class="s-ex" type="number" min="0" value="${pref.ex||''}" oninput="calcSesSummary()" placeholder="۰"></div>
-    </div>`;
-  $('sesWrap').appendChild(div);
-  fillChapters(id,pref.chap,pref.topic);
-  calcSesSummary();
+    </div>
+    <div style="margin-top:6px"><label>علت اصلی غلط‌ها (اختیاری)</label><select class="s-wreason" onchange="saveDraft()"><option value="">انتخاب نشده</option>${WRONG_REASONS.filter(Boolean).map(r=>`<option value="${esc(r)}" ${pref.wreason===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>`;
+  $('sesWrap').appendChild(div);fillChapters(id,pref.chap,pref.topic);calcSesSummary();
 }
 function fillChapters(id,selChap,selTopic){
   const el=$(id);if(!el)return;
-  const subj=el.querySelector('.s-subj').value;
-  const chaps=Object.keys(CURRICULUM[subj]||{});
+  const subj=el.querySelector('.s-subj').value,chaps=Object.keys(CURRICULUM[subj]||{});
   el.querySelector('.s-chap').innerHTML=chaps.map(c=>`<option value="${esc(c)}" ${selChap===c?'selected':''}>${esc(c)}</option>`).join('');
   fillTopics(id,selTopic);
 }
 function fillTopics(id,selTopic){
   const el=$(id);if(!el)return;
   const subj=el.querySelector('.s-subj').value,chap=el.querySelector('.s-chap').value;
-  const topics=(CURRICULUM[subj]||{})[chap]||[];
-  el.querySelector('.s-topic').innerHTML=topics.map(t=>`<option value="${esc(t)}" ${selTopic===t?'selected':''}>${esc(t)}</option>`).join('');
+  el.querySelector('.s-topic').innerHTML=((CURRICULUM[subj]||{})[chap]||[]).map(t=>`<option value="${esc(t)}" ${selTopic===t?'selected':''}>${esc(t)}</option>`).join('');
 }
 function removeSes(id){
   const el=$(id);if(!el)return;
@@ -902,14 +856,13 @@ function removeSes(id){
 }
 function readSessions(){
   return [...document.querySelectorAll('#sesWrap [data-ses]')].map(el=>{
-    const ok=cl(el.querySelector('.s-ok').value,0,1000);
-    const wr=cl(el.querySelector('.s-wr').value,0,1000);
-    const bl=cl(el.querySelector('.s-bl').value,0,1000);
+    const ok=cl(el.querySelector('.s-ok').value,0,1000),wr=cl(el.querySelector('.s-wr').value,0,1000),bl=cl(el.querySelector('.s-bl').value,0,1000);
     return{
       subj:el.querySelector('.s-subj').value,chap:el.querySelector('.s-chap').value,topic:el.querySelector('.s-topic').value,
       subtopic:el.querySelector('.s-subtopic').value.trim().slice(0,120),src:el.querySelector('.s-src').value.trim().slice(0,60),
       stype:el.querySelector('.s-stype').value,ttype:el.querySelector('.s-ttype').value,
-      hours:cl(el.querySelector('.s-hrs').value,0,16),ok,wr,bl,tests:ok+wr+bl,pct:calcPct(ok,wr,bl),ex:cl(el.querySelector('.s-ex').value,0,500)
+      hours:cl(el.querySelector('.s-hrs').value,0,16),ok,wr,bl,tests:ok+wr+bl,pct:calcPct(ok,wr,bl),ex:cl(el.querySelector('.s-ex').value,0,500),
+      wreason:el.querySelector('.s-wreason')?el.querySelector('.s-wreason').value:''
     };
   });
 }
@@ -920,11 +873,15 @@ function calcSesSummary(){
   $('sesSummary').innerHTML=`مجموع: <b>${fa(h)} ساعت</b> · <b>${fa(tot)} تست</b> (درست: <b>${fa(ok)}</b> | غلط: <b>${fa(wr)}</b> | نزده: <b>${fa(bl)}</b>) · درصد: <b>${pct!==null?fa(pct)+'%':'—'}</b> · تمرین: <b>${fa(ex)}</b>`;
 }
 
-// ---------- ابزارها ----------
+// ---------- ابزارها، ریسک و تشخیص داده مشکوک ----------
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),3200)}
 const mine=()=>S.logs.filter(l=>l.code===me.code);
 const hrs=(L,jk)=>L.filter(l=>l.jday===jk).reduce((a,l)=>a+Number(l.hours||0),0);
-const streak=L=>{let s=0,today=tsToJKey(),i=hrs(L,today)>0?0:1;while(L.some(l=>l.jday===addDaysJKey(today,-i))){s++;i++}return s};
+const streak=(L,goal=8)=>{
+  const req=Math.max(0.1,(Number(goal)||8)*0.7),hit=jk=>hrs(L,jk)>=req;
+  let s=0,today=tsToJKey(),i=hit(today)?0:1;
+  while(hit(addDaysJKey(today,-i))){s++;i++}return s;
+};
 const bars=(L,goal=8,cls='')=>{
   let h='',today=tsToJKey();
   for(let i=6;i>=0;i--){
@@ -933,6 +890,58 @@ const bars=(L,goal=8,cls='')=>{
   }
   return`<div class="bars ${cls}">${h}</div>`;
 };
+function parseHMToMins(hm){
+  if(!hm||!/^\d{1,2}:\d{2}$/.test(hm))return null;
+  const[h,m]=hm.split(':').map(Number);return h*60+m;
+}
+function awakeWindowHours(l){
+  const w=parseHMToMins(l.wake),s=parseHMToMins(l.sleep);
+  if(w===null||s===null)return null;
+  let diff=s-w;if(diff<=0)diff+=1440;return diff/60;
+}
+function isSuspiciousLog(l){
+  const reasons=[],h=Number(l.hours||0),t=Number(l.tests||0);
+  if(h>0&&(t/h)>80)reasons.push('تست بیش از ۸۰ در ساعت');
+  const win=awakeWindowHours(l);
+  if(win!==null&&h>win+0.25)reasons.push('ساعت مطالعه بیش از بازه بیداری');
+  return reasons;
+}
+function computeStudentRisk(code){
+  const st=S.students[code]||{},goal=Number(st.goal||8);
+  const L=(S.logs||[]).filter(l=>l.code===code).sort((a,b)=>a.jday.localeCompare(b.jday));
+  let score=0;const factors=[];
+  const gapDays=L.length?Math.max(0,jKeyDiffDays(tsToJKey(),L[L.length-1].jday)):7;
+  if(gapDays>=3){score+=30;factors.push(`${fa(gapDays)} روز بدون گزارش`);}
+  else if(gapDays>=1){score+=15;factors.push(`${fa(gapDays)} روز بدون گزارش`);}
+  const recent=L.slice(-7);
+  if(recent.length){
+    const avgH=recent.reduce((a,l)=>a+Number(l.hours||0),0)/recent.length;
+    if(avgH<goal*0.65){score+=25;factors.push(`افت شدید ساعت (${fa(avgH)} از ${fa(goal)})`);}
+    else if(avgH<goal*0.85){score+=12;factors.push('افت ساعت نسبت به هدف');}
+  }else score+=15;
+  if(L.length>=2){
+    const half=Math.max(1,Math.floor(L.length/2)),prev=L.slice(0,-half),curr=L.slice(-half);
+    const rate=arr=>{const t=arr.reduce((a,x)=>a+Number(x.tests||0),0),w=arr.reduce((a,x)=>a+Number(x.wrong||0),0);return t?w/t:0;};
+    const diffRate=rate(curr)-rate(prev);
+    if(diffRate>=0.12){score+=20;factors.push('افزایش نرخ غلط');}
+    else if(diffRate>=0.05){score+=10;factors.push('رشد خفیف غلط');}
+  }
+  if(recent.length>=2){
+    const mid=Math.floor(recent.length/2);
+    const q1=recent.slice(0,mid).reduce((a,l)=>a+Number(l.quality||0),0)/mid;
+    const q2=recent.slice(mid).reduce((a,l)=>a+Number(l.quality||0),0)/(recent.length-mid);
+    if(q1-q2>=1.8){score+=15;factors.push('افت تمرکز');}
+  }
+  const wakes=recent.map(l=>parseHMToMins(l.wake)).filter(x=>x!==null);
+  if(wakes.length>=3){
+    const spread=Math.max(...wakes)-Math.min(...wakes);
+    if(spread>=120){score+=15;factors.push('خواب نامنظم');}
+    else if(spread>=75){score+=8;factors.push('نوسان خواب');}
+  }
+  score=Math.min(100,score);
+  const level=score>=55?['ریسک بالا','d']:score>=28?['ریسک متوسط','w']:['ریسک پایین','ok'];
+  return{score,level:level[0],cls:level[1],factors};
+}
 function status(L){
   if(!L.length)return['بدون گزارش',''];
   const last=L.reduce((a,l)=>l.jday>a?l.jday:a,''),d=jKeyDiffDays(tsToJKey(),last);
@@ -943,123 +952,131 @@ function status(L){
 function openLogDetail(logId){
   const l=S.logs.find(x=>x.id===logId);if(!l)return;
   const st=S.students[l.code]||{name:l.name,code:l.code,grade:''};
-  const pct=calcPct(l.correct,l.wrong,l.blank);
-  const cs=S.comments.filter(c=>c.logId===l.id);
+  const pct=calcPct(l.correct,l.wrong,l.blank),cs=S.comments.filter(c=>c.logId===l.id);
+  const susp=isSuspiciousLog(l);
   const sesHtml=(l.sessions&&l.sessions.length)?l.sessions.map((s,i)=>`
     <div class="subcard" style="margin-bottom:8px">
       <b>${fa(i+1)}) ${esc(s.subj)} — ${esc(s.chap)} (${esc(s.topic)})</b>
       ${s.subtopic?`<div class="muted">ریز مبحث: ${esc(s.subtopic)}</div>`:''}
-      ${s.src?`<div class="muted">منبع: <b>${esc(s.src)}</b></div>`:''}
+      ${s.src?`<div class="muted">منبع: <b>${esc(s.src)}</b></div>`:''}${s.wreason?`<div class="muted">علت اصلی غلط‌ها: <b>${esc(s.wreason)}</b></div>`:''}
       <div class="muted" style="margin-top:4px">${esc(s.stype)} · <b>${fa(s.hours)} ساعت</b> · تست (${esc(s.ttype)}): <b>${fa(s.tests)}</b> [✓${fa(s.ok)} ✗${fa(s.wr)} ○${fa(s.bl)} | <b>${s.pct!==null?fa(s.pct)+'%':'—'}</b>]${s.ex?' · تمرین: '+fa(s.ex):''}</div>
     </div>`).join(''):'<p class="muted">پارت درسی ثبت نشده است.</p>';
   sheet(`
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <div><h3 style="margin:0">گزارش ${jKeyToLabel(l.jday)}</h3><span class="muted">${esc(st.name)} (${esc(st.code)})</span></div>
-      <span class="chip t1">${fa(l.hours)} ساعت</span>
+      <div class="row">${susp.length?`<span class="chip d">نیاز به بررسی: ${esc(susp.join('، '))}</span>`:``}<span class="chip t1">${fa(l.hours)} ساعت</span></div>
     </div>
-    <div class="summary-strip" style="margin-bottom:10px">
-      <span>بیداری: <b>${esc(l.wake||'—')}</b></span>
-      <span>شروع: <b>${esc(l.start||'—')}</b></span>
-      <span>خواب: <b>${esc(l.sleep||'—')}</b></span>
-      <span>تمرکز: <b>${fa(l.quality)}/۱۰</b></span>
-    </div>
-    <div class="kp" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">
-      <div><span class="muted">کل تست</span><b>${fa(l.tests)}</b></div>
-      <div><span class="muted">درست</span><b style="color:var(--c3)">${fa(l.correct||0)}</b></div>
-      <div><span class="muted">غلط</span><b style="color:var(--c5)">${fa(l.wrong||0)}</b></div>
-      <div><span class="muted">درصد</span><b>${pct!==null?fa(pct)+'%':'—'}</b></div>
-    </div>
-    <h3 style="font-size:.86rem">پارت‌های درسی</h3>
-    ${sesHtml}
+    <div class="summary-strip" style="margin-bottom:10px"><span>بیداری: <b>${esc(l.wake||'—')}</b></span><span>شروع: <b>${esc(l.start||'—')}</b></span><span>خواب: <b>${esc(l.sleep||'—')}</b></span><span>تمرکز: <b>${fa(l.quality)}/۱۰</b></span></div>
+    <div class="kp" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px"><div><span class="muted">کل تست</span><b>${fa(l.tests)}</b></div><div><span class="muted">درست</span><b style="color:var(--c3)">${fa(l.correct||0)}</b></div><div><span class="muted">غلط</span><b style="color:var(--c5)">${fa(l.wrong||0)}</b></div><div><span class="muted">درصد</span><b>${pct!==null?fa(pct)+'%':'—'}</b></div></div>
+    <h3 style="font-size:.86rem">پارت‌های درسی</h3>${sesHtml}
     ${l.notes?`<div class="subcard"><b style="font-size:.8rem;color:var(--c1)">یادداشت و تعهدات:</b><p style="font-size:.84rem;margin-top:4px">${esc(l.notes)}</p></div>`:''}
     ${cs.length?`<h3 style="font-size:.84rem;margin-top:8px">پیام‌های مشاور</h3>${cs.map(c=>`<div class="cm">${ic('msg',14)}<span>${esc(c.text)}</span></div>`).join('')}`:''}
     <div class="row" style="margin-top:12px">
       <button class="gh sm" onclick="exportLogModal('${esc(l.code)}','${esc(l.id)}')">متن خروجی</button>
-      ${me.role==='adv'?`<button class="gh sm" onclick="cmtSheet('${esc(l.code)}','${esc(l.id)}')">ثبت کامنت</button><button class="del sm" onclick="deleteLog('${esc(l.id)}')">حذف گزارش</button>`:''}
+      ${(me.role==='adv'||(me.role==='stu'&&l.code===me.code&&(Date.now()-l.ts<=864e5)))?`<button class="gh sm" onclick="editLog('${esc(l.id)}')">ویرایش گزارش</button><button class="del sm" onclick="deleteLog('${esc(l.id)}')">حذف گزارش</button>`:''}${me.role==='adv'?`<button class="gh sm" onclick="cmtSheet('${esc(l.code)}','${esc(l.id)}')">ثبت کامنت</button>`:''}
       <button class="gh sm" style="margin-right:auto" onclick="closeSheet()">بستن</button>
-    </div>
-  `);
+    </div>`);
 }
 function deleteLog(logId){
   if(!confirm('آیا از حذف این گزارش مطمئن هستید؟'))return;
+  S.deletedLogIds=[...new Set([...(S.deletedLogIds||[]),logId])];
   S.logs=S.logs.filter(x=>x.id!==logId);
+  S.notifs.filter(x=>x.logId===logId).forEach(n=>{S.deletedNotifIds=[...new Set([...(S.deletedNotifIds||[]),n.id])]});
   S.notifs=S.notifs.filter(x=>x.logId!==logId);
   save();closeSheet();render();toast('گزارش حذف شد.');
 }
+function deleteExam(examId){
+  if(!confirm('آیا از حذف این آزمون مطمئن هستید؟'))return;
+  S.deletedExamIds=[...new Set([...(S.deletedExamIds||[]),examId])];
+  S.exams=S.exams.filter(x=>x.id!==examId);save();render();toast('آزمون حذف شد.');
+}
+function deleteComment(commentId){
+  S.deletedCommentIds=[...new Set([...(S.deletedCommentIds||[]),commentId])];
+  S.comments=S.comments.filter(x=>x.id!==commentId);save();render();toast('پیام حذف شد.');
+}
 function logHtml(l){
-  const[d,m]=jKeyShort(l.jday);
-  const pct=calcPct(l.correct,l.wrong,l.blank);
-  const sesCount=(l.sessions||[]).length;
+  const[d,m]=jKeyShort(l.jday),pct=calcPct(l.correct,l.wrong,l.blank),sesCount=(l.sessions||[]).length,susp=isSuspiciousLog(l);
   return`<div class="it clickable" onclick="openLogDetail('${esc(l.id)}')">
     <div class="dt"><b>${d}</b><span>${m}</span></div>
-    <div>
-      <b>${esc(l.name||'')}</b> ${sesCount?`<span class="chip">${fa(sesCount)} پارت</span>`:''}
-      <span class="muted">${fa(l.hours)} ساعت · ${fa(l.tests)} تست${pct!==null?' ('+fa(pct)+'%)':''} · تمرکز ${fa(l.quality)}/۱۰</span>
-      ${l.notes?`<span class="muted" style="font-size:.74rem">${esc(l.notes.slice(0,90))}${l.notes.length>90?'…':''}</span>`:''}
-    </div>
-    <span class="chip t1">${fa(l.hours)}h</span>
+    <div><b>${esc(l.name||'')}</b> ${sesCount?`<span class="chip">${fa(sesCount)} پارت</span>`:''}<span class="muted">${fa(l.hours)} ساعت · ${fa(l.tests)} تست${pct!==null?' ('+fa(pct)+'%)':''} · تمرکز ${fa(l.quality)}/۱۰</span>${l.notes?`<span class="muted" style="font-size:.74rem">${esc(l.notes.slice(0,90))}${l.notes.length>90?'…':''}</span>`:''}</div>
+    <div class="row" style="gap:4px">${susp.length?`<span class="chip d" title="${esc(susp.join('، '))}">نیاز به بررسی</span>`:``}<span class="chip t1">${fa(l.hours)}h</span></div>
   </div>`;
 }
 
 // ---------- رندر اصلی ----------
 function go(p){
-  pane=p;
-  document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('hidden',e.id!=='p-'+p));
-  renderNav();
+  pane=p;document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('hidden',e.id!=='p-'+p));renderNav();
   if(p==='card'){populateCardSel();drawCard();renderTextExport();}
-  if(p==='anl')rAnl();
-  if(p==='cartable')rCartable();
-  if(p==='hall')rHall();
-  if(p==='cal')rCal('p-cal',me.code);
-  if(p==='acal')rCal('p-acal','ADV');
-  scrollTo(0,0);
+  if(p==='anl')rAnl();if(p==='cartable')rCartable();if(p==='hall')rHall();
+  if(p==='cal')rCal('p-cal',me.code);if(p==='acal')rCal('p-acal','ADV');scrollTo(0,0);
 }
 function renderNav(){
-  const t=TABS[me.role]||[];
-  $('nav').classList.toggle('hidden',!t.length);
+  const t=TABS[me.role]||[];$('nav').classList.toggle('hidden',!t.length);
   $('nav').innerHTML=t.map(([k,i,n])=>`<button class="${k===pane||(pane==='cartable'&&k==='kids')?'on':''}" onclick="go('${k}')">${ic(i,19)}${n}</button>`).join('');
+}
+function scopeDataForStudent(){
+  if(me.role!=='stu'||!me.code)return;const c=me.code;
+  S.students=S.students[c]?{[c]:S.students[c]}:{};
+  S.logs=(S.logs||[]).filter(l=>l.code===c);S.exams=(S.exams||[]).filter(e=>e.code===c);
+  S.comments=(S.comments||[]).filter(cm=>cm.code===c);S.events=(S.events||[]).filter(ev=>ev.owner===c||ev.owner==='ADV');S.notifs=[];
 }
 function render(){
   const r=me.role;
-  if(r==='stu'&&!S.students[me.code]){logout();return}
+  if(r==='stu'){if(!S.students[me.code]){logout();return}scopeDataForStudent();}
   $('auth').classList.toggle('hidden',!!r);$('stu').classList.toggle('hidden',r!=='stu');$('adv').classList.toggle('hidden',r!=='adv');$('out').classList.toggle('hidden',!r);
   if(r&&!pane)go(r==='stu'?'home':'live');
   if(r==='stu'){rStu();rStuExams();rCov(me.code,'p-cov');if(pane==='hall')rHall();if(pane==='cal')rCal('p-cal',me.code);}
   if(r==='adv'){rAdv();rAdvExams();if(pane==='anl')rAnl();if(pane==='cartable')rCartable();if(pane==='acal')rCal('p-acal','ADV');}
   renderNav();
 }
+function computeWeakTopics(code){
+  const today=tsToJKey(),map={};
+  (S.logs||[]).filter(l=>l.code===code).forEach(l=>(l.sessions||[]).forEach(s=>{
+    const key=`${s.subj} | ${s.chap} | ${s.topic}`;
+    if(!map[key])map[key]={key,subj:s.subj,chap:s.chap,topic:s.topic,ok:0,wr:0,bl:0,lastJday:l.jday,fromExam:false};
+    const m=map[key];m.ok+=Number(s.ok||0);m.wr+=Number(s.wr||0);m.bl+=Number(s.bl||0);
+    if(l.jday>m.lastJday)m.lastJday=l.jday;
+  }));
+  (S.exams||[]).filter(e=>e.code===code).forEach(e=>(e.wrongTopics||[]).forEach(wt=>{
+    const t=(wt||'').trim();if(!t)return;
+    const key=`آزمون | ${e.title} | ${t}`;
+    if(!map[key])map[key]={key,subj:e.title,chap:'مبحث غلط آزمون',topic:t,ok:0,wr:1,bl:0,lastJday:e.jday,fromExam:true};
+    else map[key].fromExam=true;
+  }));
+  return Object.values(map).map(m=>{
+    const pct=calcPct(m.ok,m.wr,m.bl),daysSince=jKeyDiffDays(today,m.lastJday),reasons=[];
+    if(m.fromExam)reasons.push('غلط در آزمون');
+    if(pct!==null&&pct<50)reasons.push(`درصد ${fa(pct)}%`);
+    if(daysSince>=7)reasons.push(`${fa(daysSince)} روز بدون مرور`);
+    return{...m,pct,daysSince,reasons};
+  }).filter(x=>x.reasons.length>0);
+}
+function reviewDueCard(code){
+  const items=computeWeakTopics(code);if(!items.length)return'';
+  return`<div class="card"><div class="hd"><span class="ic t5">${ic('alert')}</span><h3 style="margin:0">این هفته مرور کن (${fa(items.length)})</h3></div>
+    ${items.slice(0,8).map(x=>`<div class="it" style="border-right:4px solid var(--c5)"><div><b>${esc(x.topic)}</b><span class="muted">${esc(x.subj)} · ${esc(x.chap)}</span></div><span class="chip d">${esc(x.reasons.join(' · '))}</span></div>`).join('')}</div>`;
+}
 function rStu(){
   const st=S.students[me.code],L=mine(),goal=st.goal||8,t=hrs(L,tsToJKey()),c=2*Math.PI*52;
-  const tot=L.reduce((a,l)=>a+Number(l.hours||0),0),tests=L.reduce((a,l)=>a+Number(l.tests||0),0);
-  const exTot=L.reduce((a,l)=>a+Number(l.ex||0),0);
+  const tot=L.reduce((a,l)=>a+Number(l.hours||0),0),tests=L.reduce((a,l)=>a+Number(l.tests||0),0),exTot=L.reduce((a,l)=>a+Number(l.ex||0),0);
   const avgQ=L.length?Math.round(L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length*10)/10:0;
   const co=L.reduce((a,l)=>a+Number(l.correct||0),0),wr=L.reduce((a,l)=>a+Number(l.wrong||0),0),bl=L.reduce((a,l)=>a+Number(l.blank||0),0);
-  const pct=calcPct(co,wr,bl),s=streak(L);
+  const pct=calcPct(co,wr,bl),s=streak(L,goal);
   $('p-home').innerHTML=`<div class="card hero"><div><div class="o8">${esc(st.grade)} · ${esc(st.code)}</div><h2>${esc(st.name)}</h2><div class="chip" style="margin-top:8px">${jKeyToLabel(tsToJKey())}</div></div>
   <svg class="ring" viewBox="0 0 120 120"><defs><linearGradient id="rg"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" stroke="url(#rg)" stroke-dasharray="${c*Math.min(1,t/goal)} ${c}"/><text class="rv" x="60" y="62" text-anchor="middle">${fa(t)}</text><text class="rl" x="60" y="80" text-anchor="middle">از ${fa(goal)} ساعت امروز</text></svg></div>
-  ${cmCard()}
-  <div class="kp">
-    ${kpi('book','t1','مجموع مطالعه',fa(tot)+' ساعت')}
-    ${kpi('target','t3','مجموع تست',fa(tests))}
-    ${kpi('edit','t2','مجموع تمرین',fa(exTot))}
-    ${kpi('flame','t4','میانگین تمرکز',L.length?fa(avgQ)+'/۱۰':'—')}
-  </div>
-  <div class="kp" style="grid-template-columns:repeat(2,1fr)">
-    ${kpi('check','t3','میانگین درصد کل',pct!==null?fa(pct)+'%':'—')}
-    ${kpi('clock','t1','استمرار ثبت',fa(s)+' روز')}
-  </div>
+  ${cmCard()}${reviewDueCard(me.code)}
+  <div class="kp">${kpi('book','t1','مجموع مطالعه',fa(tot)+' ساعت')}${kpi('target','t3','مجموع تست',fa(tests))}${kpi('edit','t2','مجموع تمرین',fa(exTot))}${kpi('flame','t4','میانگین تمرکز',L.length?fa(avgQ)+'/۱۰':'—')}</div>
+  <div class="kp" style="grid-template-columns:repeat(2,1fr)">${kpi('check','t3','میانگین درصد کل',pct!==null?fa(pct)+'%':'—')}${kpi('clock','t1','استمرار (≥۷۰٪ هدف)',fa(s)+' روز')}</div>
   <div class="card"><h3>ساعت مطالعه در ۷ روز اخیر</h3>${bars(L,goal)}</div>`;
   $('p-hist').innerHTML=L.length?L.slice().reverse().map(logHtml).join(''):`<div class="card">${empty('هنوز گزارشی ثبت نشده است.')}</div>`;
 }
 
 // ---------- پیشرفت و پوشش دروس ----------
 function rCov(code,targetId){
-  const L=S.logs.filter(l=>l.code===code);
-  const map={};
+  const L=S.logs.filter(l=>l.code===code),map={};
   L.forEach(l=>(l.sessions||[]).forEach(s=>{
     if(!map[s.subj])map[s.subj]={hours:0,tests:0,ok:0,wr:0,bl:0,ex:0,topics:{}};
-    const m=map[s.subj];
-    m.hours+=Number(s.hours||0);m.tests+=Number(s.tests||0);m.ok+=Number(s.ok||0);m.wr+=Number(s.wr||0);m.bl+=Number(s.bl||0);m.ex+=Number(s.ex||0);
+    const m=map[s.subj];m.hours+=Number(s.hours||0);m.tests+=Number(s.tests||0);m.ok+=Number(s.ok||0);m.wr+=Number(s.wr||0);m.bl+=Number(s.bl||0);m.ex+=Number(s.ex||0);
     const tk=`${s.chap} ← ${s.topic}`;
     if(!m.topics[tk])m.topics[tk]={hours:0,tests:0,ok:0,wr:0,bl:0};
     m.topics[tk].hours+=Number(s.hours||0);m.topics[tk].tests+=Number(s.tests||0);m.topics[tk].ok+=Number(s.ok||0);m.topics[tk].wr+=Number(s.wr||0);m.topics[tk].bl+=Number(s.bl||0);
@@ -1067,13 +1084,10 @@ function rCov(code,targetId){
   const subjs=Object.keys(map);
   if(!subjs.length){$(targetId).innerHTML=`<div class="card">${empty('هنوز هیچ پارت درسی ثبت نشده است.')}</div>`;return;}
   $(targetId).innerHTML=subjs.map(sj=>{
-    const m=map[sj],pct=calcPct(m.ok,m.wr,m.bl);
-    const totalTopics=Object.values(CURRICULUM[sj]||{}).reduce((a,b)=>a+b.length,0)||1;
-    const doneTopics=Object.keys(m.topics).length;
-    const covPct=Math.min(100,Math.round(doneTopics/totalTopics*100));
+    const m=map[sj],pct=calcPct(m.ok,m.wr,m.bl),totalTopics=Object.values(CURRICULUM[sj]||{}).reduce((a,b)=>a+b.length,0)||1;
+    const doneTopics=Object.keys(m.topics).length,covPct=Math.min(100,Math.round(doneTopics/totalTopics*100));
     return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(sj)}</h3><span class="chip ok">${fa(doneTopics)} از ${fa(totalTopics)} مبحث (${fa(covPct)}%)</span></div>
-    <div class="prog"><i style="width:${covPct}%"></i></div>
-    <div class="muted" style="margin:8px 0">مجموع مطالعه: <b>${fa(m.hours)} ساعت</b> · تست: <b>${fa(m.tests)}</b> · درصد: <b>${pct!==null?fa(pct)+'%':'—'}</b> · تمرین: <b>${fa(m.ex)}</b></div>
+    <div class="prog"><i style="width:${covPct}%"></i></div><div class="muted" style="margin:8px 0">مجموع مطالعه: <b>${fa(m.hours)} ساعت</b> · تست: <b>${fa(m.tests)}</b> · درصد: <b>${pct!==null?fa(pct)+'%':'—'}</b> · تمرین: <b>${fa(m.ex)}</b></div>
     ${Object.entries(m.topics).map(([tk,v])=>{const tp=calcPct(v.ok,v.wr,v.bl);return`<div class="ses-tag"><b>${esc(tk)}</b> — ${fa(v.hours)} ساعت · ${fa(v.tests)} تست (${tp!==null?fa(tp)+'%':'—'})</div>`}).join('')}</div>`;
   }).join('');
 }
@@ -1086,8 +1100,7 @@ function rStuExams(){
   const bestT=exs.length?Math.max(...exs.map(e=>Number(e.taraz||0))):0;
   $('p-exams').innerHTML=`
     <div class="kp">${kpi('award','t1','تعداد آزمون',fa(exs.length))}${kpi('chart','t3','میانگین تراز',avgT?fa(avgT):'—')}${kpi('flame','t2','بیشترین تراز',bestT?fa(bestT):'—')}${kpi('target','t4','میانگین درصد',exs.length?fa(avgP)+'%':'—')}</div>
-    <div class="card">
-      <h3>ثبت نتیجه کوییز یا آزمون</h3>
+    <div class="card"><h3>ثبت نتیجه کوییز یا آزمون</h3>
       <div class="g2">
         <div><label>عنوان آزمون / کوییز</label><input id="exTitle" placeholder="مثلاً قلم‌چی ۵ دی"></div>
         <div><label>تاریخ شمسی آزمون</label><div class="jdate" id="ex-date"></div></div>
@@ -1100,6 +1113,7 @@ function rStuExams(){
         <div><label>درصد فیزیک</label><input id="exPhys" type="number" min="-33" max="100" placeholder="%"></div>
         <div><label>درصد ریاضی</label><input id="exMath" type="number" min="-33" max="100" placeholder="%"></div>
       </div>
+      <label>مباحثی که در آزمون غلط شده‌اند (با کاما یا اینتر جدا کنید)</label><textarea id="exWrongTopics" style="min-height:56px" placeholder="مثلاً فصل ۲ گفتار ۱، مشتق کاربردی…"></textarea>
       <label>تحلیل و یادداشت آزمون</label><textarea id="exNote" placeholder="علت غلط‌ها، مدیریت زمان…"></textarea>
       <button class="pri" onclick="addExam()">ثبت نتیجه آزمون</button>
     </div>
@@ -1110,17 +1124,16 @@ function rStuExams(){
 function examHtml(e){
   const[d,m]=jKeyShort(e.jday);
   const subs=[['زیست',e.bio],['شیمی',e.chem],['فیزیک',e.phys],['ریاضی',e.math]].filter(([,v])=>v!==''&&v!=null).map(([k,v])=>`${k}: <b>${fa(v)}%</b>`).join(' · ');
-  return`<div class="it"><div class="dt"><b>${d}</b><span>${m}</span></div><div><b>${esc(e.title)}</b> <span class="chip">${esc(e.type)}</span>${e.studentName&&me.role==='adv'?` <span class="chip t4">${esc(e.studentName)}</span>`:''}<span class="muted">تراز: <b>${e.taraz?fa(e.taraz):'—'}</b> · میانگین درصد: <b>${fa(e.avgPct)}%</b></span>${subs?`<div class="ses-tag">${subs}</div>`:''}${e.note?`<div class="muted" style="margin-top:4px">${esc(e.note)}</div>`:''}</div></div>`;
+  return`<div class="it"><div class="dt"><b>${d}</b><span>${m}</span></div><div><b>${esc(e.title)}</b> <span class="chip">${esc(e.type)}</span>${e.studentName&&me.role==='adv'?` <span class="chip t4">${esc(e.studentName)}</span>`:''}<span class="muted">تراز: <b>${e.taraz?fa(e.taraz):'—'}</b> · میانگین درصد: <b>${fa(e.avgPct)}%</b></span>${subs?`<div class="ses-tag">${subs}</div>`:''}${(e.wrongTopics&&e.wrongTopics.length)?`<div class="ses-tag">مباحث غلط (منتقل‌شده به مرور): <b>${esc(e.wrongTopics.join('، '))}</b></div>`:''}${e.note?`<div class="muted" style="margin-top:4px">${esc(e.note)}</div>`:''}</div>${me.role==='adv'?`<button class="del sm" onclick="deleteExam('${esc(e.id)}')">حذف</button>`:''}</div>`;
 }
 function addExam(){
   const st=S.students[me.code];if(!st)return;
   const title=$('exTitle').value.trim();if(!title)return toast('عنوان آزمون را وارد کنید.');
   const vals=['exBio','exChem','exPhys','exMath'].map(i=>$(i).value===''?null:cl($(i).value,-33,100));
-  const valid=vals.filter(v=>v!==null);
-  const avgPct=valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length*10)/10:0;
-  const e={id:uid('e_'),code:st.code,studentName:st.name,title,type:$('exType').value,jday:getJPicker('ex-date'),taraz:cl($('exTaraz').value,0,12000),bio:vals[0],chem:vals[1],phys:vals[2],math:vals[3],avgPct,note:$('exNote').value.trim().slice(0,400),ts:Date.now()};
-  S.exams.push(e);
-  S.notifs.push({id:uid('n_'),code:st.code,name:st.name,msg:`نتیجه ${e.type} «${e.title}» (میانگین ${fa(e.avgPct)}%) ثبت شد.`,ts:e.ts,read:false});
+  const valid=vals.filter(v=>v!==null),avgPct=valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length*10)/10:0;
+  const wrongTopics=($('exWrongTopics')?$('exWrongTopics').value:'').split(/[\n،,]+/).map(s=>s.trim()).filter(Boolean).slice(0,25);
+  const e={id:uid('e_'),code:st.code,studentName:st.name,title,type:$('exType').value,jday:getJPicker('ex-date'),taraz:cl($('exTaraz').value,0,12000),bio:vals[0],chem:vals[1],phys:vals[2],math:vals[3],avgPct,wrongTopics,note:$('exNote').value.trim().slice(0,400),ts:Date.now()};
+  S.exams.push(e);S.notifs.push({id:uid('n_'),code:st.code,name:st.name,msg:`نتیجه ${e.type} «${e.title}» (میانگین ${fa(e.avgPct)}%) ثبت شد.`,ts:e.ts,read:false});
   save();toast('نتیجه آزمون ثبت شد ✓');rStuExams();
 }
 
@@ -1128,149 +1141,90 @@ function addExam(){
 function renderLineChart(pts){
   if(!pts.length)return'<p class="muted">داده‌ای برای رسم نمودار نیست.</p>';
   const W=620,H=165,P=28,vals=pts.map(p=>p.val),mx=Math.max(...vals,1),mn=Math.min(...vals,0),span=(mx-mn)||1;
-  const coords=pts.map((p,i)=>{
-    const x=pts.length===1?W/2:P+i*(W-2*P)/(pts.length-1);
-    const y=H-P-((p.val-mn)/span)*(H-2*P);
-    return{x,y,...p};
-  });
+  const coords=pts.map((p,i)=>{const x=pts.length===1?W/2:P+i*(W-2*P)/(pts.length-1),y=H-P-((p.val-mn)/span)*(H-2*P);return{x,y,...p};});
   const d=coords.map((c,i)=>(i?'L':'M')+c.x.toFixed(1)+','+c.y.toFixed(1)).join(' ');
   const area=d+` L${coords[coords.length-1].x.toFixed(1)},${H-P} L${coords[0].x.toFixed(1)},${H-P} Z`;
-  return`<svg class="chart-svg" viewBox="0 0 ${W} ${H}">
-    <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5ef4" stop-opacity=".35"/><stop offset="1" stop-color="#5b5ef4" stop-opacity="0"/></linearGradient></defs>
-    <path d="${area}" fill="url(#cg)"/>
-    <path d="${d}" fill="none" stroke="#5b5ef4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    ${coords.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#fff" stroke="#5b5ef4" stroke-width="2.5"/><text x="${c.x}" y="${c.y-9}" text-anchor="middle" font-size="10" fill="currentColor" font-weight="700">${fa(c.val)}</text><text x="${c.x}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="var(--m)">${esc(c.label)}</text>`).join('')}
-  </svg>`;
+  return`<svg class="chart-svg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5ef4" stop-opacity=".35"/><stop offset="1" stop-color="#5b5ef4" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#cg)"/><path d="${d}" fill="none" stroke="#5b5ef4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${coords.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#fff" stroke="#5b5ef4" stroke-width="2.5"/><text x="${c.x}" y="${c.y-9}" text-anchor="middle" font-size="10" fill="currentColor" font-weight="700">${fa(c.val)}</text><text x="${c.x}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="var(--m)">${esc(c.label)}</text>`).join('')}</svg>`;
 }
 
-// ---------- افزودن و حذف دانش‌آموز در پنل مشاور ----------
+// ---------- افزودن و حذف دانش‌آموز ----------
 function addStudentSheet(){
-  sheet(`
-    <div class="hd"><span class="ic t1">${ic('plus')}</span><h3 style="margin:0">افزودن دانش‌آموز جدید</h3></div>
+  sheet(`<div class="hd"><span class="ic t1">${ic('plus')}</span><h3 style="margin:0">افزودن دانش‌آموز جدید</h3></div>
     <label>نام و نام خانوادگی</label><input id="asName" placeholder="مثلاً زهرا رضایی">
-    <div class="g2">
-      <div><label>پایه تحصیلی</label><select id="asGrade"><option>دهم تجربی</option><option>یازدهم تجربی</option><option>دوازدهم تجربی</option><option>پشت‌کنکوری تجربی</option></select></div>
-      <div><label>هدف روزانه (ساعت)</label><input id="asGoal" type="number" step=".5" min="1" max="16" value="8"></div>
-    </div>
-    <label>کد اختصاصی (اختیاری)</label><input id="asCode" dir="ltr" placeholder="مثلاً EXP-301">
-    <button class="pri" onclick="addStudentByAdvisor()">ثبت دانش‌آموز</button>
-  `);
+    <div class="g2"><div><label>پایه تحصیلی</label><select id="asGrade"><option>دهم تجربی</option><option>یازدهم تجربی</option><option>دوازدهم تجربی</option><option>پشت‌کنکوری تجربی</option></select></div><div><label>هدف روزانه (ساعت)</label><input id="asGoal" type="number" step=".5" min="1" max="16" value="8"></div></div>
+    <label>کد اختصاصی (اختیاری)</label><input id="asCode" dir="ltr" placeholder="مثلاً EXP-301"><button class="pri" onclick="addStudentByAdvisor()">ثبت دانش‌آموز</button>`);
 }
 function addStudentByAdvisor(){
   const name=$('asName').value.trim();if(!name)return toast('نام دانش‌آموز را وارد کنید.');
   let code=($('asCode').value.trim()||'EXP-'+Math.floor(100+Math.random()*900)).toUpperCase().replace(/[^A-Z0-9_-]/g,'')||'EXP-'+Math.floor(1000+Math.random()*9000);
   if(S.students[code])return toast('این کد قبلاً استفاده شده است.');
   S.students[code]={code,name,grade:$('asGrade').value,goal:cl($('asGoal').value,1,16),createdAt:Date.now()};
-  S.deletedCodes=(S.deletedCodes||[]).filter(x=>x!==code);
-  save();closeSheet();render();toast(`دانش‌آموز با کد ${code} اضافه شد ✓`);
+  S.deletedCodes=(S.deletedCodes||[]).filter(x=>x!==code);save();closeSheet();render();toast(`دانش‌آموز با کد ${code} اضافه شد ✓`);
 }
 function deleteStudent(code){
   const s=S.students[code];if(!s)return;
   if(!confirm(`آیا از حذف کامل «${s.name}» (${code}) و تمام گزارش‌ها و آزمون‌هایش مطمئن هستید؟`))return;
   delete S.students[code];
-  S.logs=S.logs.filter(x=>x.code!==code);
-  S.exams=S.exams.filter(x=>x.code!==code);
-  S.notifs=S.notifs.filter(x=>x.code!==code);
-  S.comments=S.comments.filter(x=>x.code!==code);
-  S.events=S.events.filter(x=>x.owner!==code);
+  S.logs=S.logs.filter(x=>x.code!==code);S.exams=S.exams.filter(x=>x.code!==code);
+  S.notifs=S.notifs.filter(x=>x.code!==code);S.comments=S.comments.filter(x=>x.code!==code);S.events=S.events.filter(x=>x.owner!==code);
   S.deletedCodes=[...new Set([...(S.deletedCodes||[]),code])];
   if(activeCartableCode===code){activeCartableCode='';go('kids');}
   save();render();toast('دانش‌آموز حذف شد.');
 }
 
 // ---------- کارتابل اختصاصی هر دانش‌آموز ----------
-function openCartable(code){
-  activeCartableCode=code;
-  cartableSub='overview';
-  go('cartable');
-}
+function openCartable(code){activeCartableCode=code;cartableSub='overview';go('cartable');}
 function openCartableDate(code){
-  const jk=getJPicker('cartDatePick');
-  const found=S.logs.filter(l=>l.code===code&&l.jday===jk);
-  if(!found.length)return toast(`گزارشی برای ${jKeyToLabel(jk)} ثبت نشده است.`);
-  openLogDetail(found[0].id);
+  const jk=getJPicker('cartDatePick'),found=S.logs.filter(l=>l.code===code&&l.jday===jk);
+  if(!found.length)return toast(`گزارشی برای ${jKeyToLabel(jk)} ثبت نشده است.`);openLogDetail(found[0].id);
 }
 function rCartable(){
-  const s=S.students[activeCartableCode];
-  if(!s){go('kids');return;}
+  const s=S.students[activeCartableCode];if(!s){go('kids');return;}
   const L=S.logs.filter(l=>l.code===s.code).sort((a,b)=>b.jday.localeCompare(a.jday));
   const exs=S.exams.filter(e=>e.code===s.code).sort((a,b)=>b.jday.localeCompare(a.jday));
-  const totH=L.reduce((a,l)=>a+Number(l.hours||0),0);
-  const totT=L.reduce((a,l)=>a+Number(l.tests||0),0);
-  const totEx=L.reduce((a,l)=>a+Number(l.ex||0),0);
+  const totH=L.reduce((a,l)=>a+Number(l.hours||0),0),totT=L.reduce((a,l)=>a+Number(l.tests||0),0),totEx=L.reduce((a,l)=>a+Number(l.ex||0),0);
   const avgQ=L.length?Math.round(L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length*10)/10:0;
   const co=L.reduce((a,l)=>a+Number(l.correct||0),0),wr=L.reduce((a,l)=>a+Number(l.wrong||0),0),bl=L.reduce((a,l)=>a+Number(l.blank||0),0);
-  const pct=calcPct(co,wr,bl);
-  const [stTxt,stCls]=status(L);
+  const pct=calcPct(co,wr,bl),risk=computeStudentRisk(s.code);
 
   let bodyHtml='';
   if(cartableSub==='overview'){
-    bodyHtml=`
-      <div class="kp">
-        ${kpi('book','t1','مجموع مطالعه',fa(totH)+' ساعت')}
-        ${kpi('target','t3','مجموع تست',fa(totT))}
-        ${kpi('edit','t2','مجموع تمرین',fa(totEx))}
-        ${kpi('flame','t4','میانگین تمرکز',L.length?fa(avgQ)+'/۱۰':'—')}
-      </div>
-      <div class="card">
-        <h3>مشاهده گزارش بر اساس تاریخ شمسی</h3>
-        <div class="jdate" id="cartDatePick"></div>
-        <button class="gh" style="width:100%;margin-top:8px" onclick="openCartableDate('${esc(s.code)}')">باز کردن گزارش این تاریخ</button>
-      </div>
+    bodyHtml=`<div class="kp">${kpi('book','t1','مجموع مطالعه',fa(totH)+' ساعت')}${kpi('target','t3','مجموع تست',fa(totT))}${kpi('edit','t2','مجموع تمرین',fa(totEx))}${kpi('flame','t4','میانگین تمرکز',L.length?fa(avgQ)+'/۱۰':'—')}</div>
+      <div class="card"><h3>مشاهده گزارش بر اساس تاریخ شمسی</h3><div class="jdate" id="cartDatePick"></div><button class="gh" style="width:100%;margin-top:8px" onclick="openCartableDate('${esc(s.code)}')">باز کردن گزارش این تاریخ</button></div>
       <div class="card"><h3>روند ۷ روز اخیر</h3>${bars(L,s.goal||8)}</div>
-      <div class="card"><h3>آخرین گزارش‌ها (برای جزئیات روی هر گزارش بزنید)</h3>${L.length?L.slice(0,5).map(logHtml).join(''):empty('هنوز گزارشی ثبت نشده است.')}</div>`;
+      <div class="card"><h3>آخرین گزارش‌ها</h3>${L.length?L.slice(0,5).map(logHtml).join(''):empty('هنوز گزارشی ثبت نشده است.')}</div>`;
   }else if(cartableSub==='logs'){
     bodyHtml=`<div class="card"><h3>همه گزارش‌های ${esc(s.name)} (${fa(L.length)})</h3>${L.length?L.map(logHtml).join(''):empty('گزارشی ثبت نشده است.')}</div>`;
-  }else if(cartableSub==='cov'){
-    bodyHtml=`<div id="cartCovBody"></div>`;
-  }else if(cartableSub==='exams'){
-    bodyHtml=`${exs.length?`<div class="card"><h3>روند پیشرفت آزمون‌ها</h3>${renderLineChart(exs.slice().reverse().map(e=>({label:jKeyShort(e.jday).join(' '),val:Number(e.taraz||e.avgPct||0)})))}</div>`:''}
-    <div class="card"><h3>کوییزها و آزمون‌ها</h3>${exs.length?exs.map(examHtml).join(''):empty('آزمونی ثبت نشده است.')}</div>`;
+  }else if(cartableSub==='cov'){bodyHtml=`<div id="cartCovBody"></div>`;}
+  else if(cartableSub==='exams'){
+    bodyHtml=`${exs.length?`<div class="card"><h3>روند پیشرفت آزمون‌ها</h3>${renderLineChart(exs.slice().reverse().map(e=>({label:jKeyShort(e.jday).join(' '),val:Number(e.taraz||e.avgPct||0)})))}</div>`:''}<div class="card"><h3>کوییزها و آزمون‌ها</h3>${exs.length?exs.map(examHtml).join(''):empty('آزمونی ثبت نشده است.')}</div>`;
   }
-
   $('p-cartable').innerHTML=`
-    <div class="card">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
-        <div class="row" style="flex-wrap:nowrap">
-          ${av(s)}
-          <div><h2 style="margin:0">${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)} · درصد کل: <b>${pct!==null?fa(pct)+'%':'—'}</b></span> <span class="chip ${stCls}">${stTxt}</span></div>
-        </div>
-        <div class="row">
-          <button class="gh sm" onclick="go('kids')">بازگشت به لیست</button>
-          <button class="del sm" onclick="deleteStudent('${esc(s.code)}')">حذف دانش‌آموز</button>
-        </div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="pri sm" style="width:auto;margin:0" onclick="openStudentAnalytics('${esc(s.code)}')">تحلیل و خروجی PDF</button>
-        <button class="gh sm" onclick="cmtSheet('${esc(s.code)}')">ارسال پیام</button>
-        ${L.length?`<button class="gh sm" onclick="exportLogModal('${esc(s.code)}','${esc(L[0].id)}')">خروجی آخرین گزارش</button>`:''}
-      </div>
+    <div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div class="row" style="flex-wrap:nowrap">${av(s)}<div><h2 style="margin:0">${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)} · درصد کل: <b>${pct!==null?fa(pct)+'%':'—'}</b></span> <span class="chip ${risk.cls}">${risk.level} (${fa(risk.score)})</span></div></div>
+      <div class="row"><button class="gh sm" onclick="go('kids')">بازگشت به لیست</button><button class="del sm" onclick="deleteStudent('${esc(s.code)}')">حذف دانش‌آموز</button></div>
     </div>
-    <div class="subtabs">
-      <button class="subtab ${cartableSub==='overview'?'on':''}" onclick="cartableSub='overview';rCartable()">خلاصه کارتابل</button>
-      <button class="subtab ${cartableSub==='logs'?'on':''}" onclick="cartableSub='logs';rCartable()">گزارش‌های روزانه</button>
-      <button class="subtab ${cartableSub==='cov'?'on':''}" onclick="cartableSub='cov';rCartable()">دروس خوانده‌شده</button>
-      <button class="subtab ${cartableSub==='exams'?'on':''}" onclick="cartableSub='exams';rCartable()">آزمون‌ها</button>
-    </div>
-    ${bodyHtml}`;
+    ${risk.factors.length?`<div class="muted" style="margin-top:8px;font-size:.76rem">عوامل ریسک: ${esc(risk.factors.join(' · '))}</div>`:''}
+    <div class="row" style="margin-top:12px"><button class="pri sm" style="width:auto;margin:0" onclick="openStudentAnalytics('${esc(s.code)}')">تحلیل و خروجی PDF</button><button class="gh sm" onclick="cmtSheet('${esc(s.code)}')">ارسال پیام</button>${L.length?`<button class="gh sm" onclick="exportLogModal('${esc(s.code)}','${esc(L[0].id)}')">خروجی آخرین گزارش</button>`:''}</div></div>
+    <div class="subtabs"><button class="subtab ${cartableSub==='overview'?'on':''}" onclick="cartableSub='overview';rCartable()">خلاصه کارتابل</button><button class="subtab ${cartableSub==='logs'?'on':''}" onclick="cartableSub='logs';rCartable()">گزارش‌های روزانه</button><button class="subtab ${cartableSub==='cov'?'on':''}" onclick="cartableSub='cov';rCartable()">دروس خوانده‌شده</button><button class="subtab ${cartableSub==='exams'?'on':''}" onclick="cartableSub='exams';rCartable()">آزمون‌ها</button></div>${bodyHtml}`;
   if(cartableSub==='overview')renderJPicker('cartDatePick',L.length?L[0].jday:tsToJKey());
   if(cartableSub==='cov')rCov(s.code,'cartCovBody');
 }
 
 // ---------- پنل مشاور ----------
 function rAdv(){
-  const un=S.notifs.filter(n=>!n.read),ks=Object.values(S.students),today=tsToJKey();
-  const lg=s=>S.logs.filter(l=>l.code===s.code);
-  const td=ks.filter(s=>hrs(lg(s),today)>0).length,risk=ks.filter(s=>status(lg(s))[1]==='d').length;
-  $('p-live').innerHTML=`<div class="kp">${kpi('users','t1','دانش‌آموزان',fa(ks.length))}${kpi('check','t3','امروز ثبت کرده',fa(td))}${kpi('alert','t5','نیازمند پیگیری',fa(risk))}${kpi('bell','t4','اعلان تازه',fa(un.length))}</div>
-  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">فید زنده</h3>${un.length?'<button class="gh sm" onclick="readAll()">همه خوانده شد</button>':''}</div>${un.length?un.slice().reverse().map(n=>`<div class="it live">${av(S.students[n.code]||{code:n.code,name:n.name})}<div><b>${esc(n.name)}</b> <span class="muted" style="display:inline">(${esc(n.code)})</span><span class="muted">${esc(n.msg)} · ${fts(n.ts)}</span></div><button class="gh sm" data-c="${esc(n.id)}" onclick="markRead(this.dataset.c)">دیدم</button></div>`).join(''):empty('اعلان تازه‌ای نیست.')}</div>`;
+  const un=S.notifs.filter(n=>!n.read),ks=Object.values(S.students),today=tsToJKey(),lg=s=>S.logs.filter(l=>l.code===s.code);
+  const td=ks.filter(s=>hrs(lg(s),today)>0).length,riskCnt=ks.filter(s=>computeStudentRisk(s.code).cls==='d').length;
+  $('p-live').innerHTML=`<div class="kp">${kpi('users','t1','دانش‌آموزان',fa(ks.length))}${kpi('check','t3','امروز ثبت کرده',fa(td))}${kpi('alert','t5','ریسک بالا',fa(riskCnt))}${kpi('bell','t4','اعلان تازه',fa(un.length))}</div>
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">فید زنده</h3>${un.length?'<button class="gh sm" onclick="readAll()">همه خوانده شد</button>':''}</div>${un.length?un.slice().reverse().map(n=>`<div class="it live">${av(S.students[n.code]||{code:n.code,name:n.name})}<div><b>${esc(n.name)}</b> <span class="muted" style="display:inline">(${esc(n.code)})</span><span class="muted">${esc(n.msg)} · ${fts(n.ts)}</span></div><button class="gh sm" data-c="${esc(n.id)}" onclick="markRead(this.dataset.c)">دیدم</button></div>`).join(''):empty('اعلان تازه‌ای نیست.')}</div>
+  ${(()=>{const reps=S.comments.filter(c=>c.reply&&!c.replySeen).slice().reverse();return reps.length?`<div class="card"><h3>پاسخ‌های دانش‌آموزان به پیام‌ها</h3>${reps.map(c=>`<div class="it live"><div><b>${esc((S.students[c.code]||{}).name||c.code)}</b> <span class="muted" style="display:inline">به پیام: «${esc(c.text.slice(0,45))}»</span><div class="cm"><span>${esc(c.reply)}</span></div></div><button class="gh sm" onclick="markReplySeen('${esc(c.id)}')">دیدم</button></div>`).join('')}</div>`:''})()}`;
 
   $('p-kids').innerHTML=`
-    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">لیست دانش‌آموزان (${fa(ks.length)})</h3><span class="muted">روی کارت هر دانش‌آموز بزنید تا کارتابل کاملش باز شود.</span></div><div class="row"><button class="gh sm" onclick="loadDemoStudent()">بارگذاری دانش‌آموز نمونه</button><button class="pri sm" style="width:auto;margin:0" onclick="addStudentSheet()">+ افزودن دانش‌آموز</button></div></div></div>
-    ${ks.length?ks.map(s=>{
-      const L=lg(s),[tx,c]=status(L),q=L.length?L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length:0;
+    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">لیست دانش‌آموزان (${fa(ks.length)})</h3><span class="muted">مرتب‌شده بر اساس امتیاز ریسک (بالاترین اول).</span></div><div class="row"><button class="gh sm" onclick="loadDemoStudent()">بارگذاری دانش‌آموز نمونه</button><button class="pri sm" style="width:auto;margin:0" onclick="addStudentSheet()">+ افزودن دانش‌آموز</button></div></div></div>
+    ${ks.length?ks.map(s=>({s,r:computeStudentRisk(s.code)})).sort((a,b)=>b.r.score-a.r.score).map(({s,r})=>{
+      const L=lg(s),q=L.length?L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length:0;
       const co=L.reduce((a,l)=>a+Number(l.correct||0),0),wr=L.reduce((a,l)=>a+Number(l.wrong||0),0),bl=L.reduce((a,l)=>a+Number(l.blank||0),0),pct=calcPct(co,wr,bl);
-      return`<div class="card kid-card" onclick="openCartable('${esc(s.code)}')"><div class="row" style="flex-wrap:nowrap">${av(s)}<div style="flex:1"><h2>${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)}</span></div><span class="chip ${c}">${tx}</span></div>${bars(L,s.goal||8,'mini')}<div class="muted" style="margin-top:8px">${fa(L.length)} گزارش · درصد کل: ${pct!==null?fa(pct)+'%':'—'} · میانگین تمرکز ${L.length?fa(q):'—'}</div><div class="row" style="margin-top:10px" onclick="event.stopPropagation()"><button class="gh sm" onclick="openCartable('${esc(s.code)}')">ورود به کارتابل</button><button class="gh sm" onclick="openStudentAnalytics('${esc(s.code)}')">تحلیل و PDF</button><button class="del sm" onclick="deleteStudent('${esc(s.code)}')">حذف</button></div></div>`;
+      return`<div class="card kid-card" onclick="openCartable('${esc(s.code)}')"><div class="row" style="flex-wrap:nowrap">${av(s)}<div style="flex:1"><h2>${esc(s.name)}</h2><span class="muted">${esc(s.grade)} · ${esc(s.code)}</span></div><span class="chip ${r.cls}">${r.level} (${fa(r.score)})</span></div>${r.factors.length?`<div class="muted" style="margin-top:6px;font-size:.73rem">عوامل ریسک: ${esc(r.factors.join(' · '))}</div>`:''}${bars(L,s.goal||8,'mini')}<div class="muted" style="margin-top:8px">${fa(L.length)} گزارش · درصد کل: ${pct!==null?fa(pct)+'%':'—'} · میانگین تمرکز ${L.length?fa(q):'—'}</div><div class="row" style="margin-top:10px" onclick="event.stopPropagation()"><button class="gh sm" onclick="openCartable('${esc(s.code)}')">ورود به کارتابل</button><button class="gh sm" onclick="openStudentAnalytics('${esc(s.code)}')">تحلیل و PDF</button><button class="del sm" onclick="deleteStudent('${esc(s.code)}')">حذف</button></div></div>`;
     }).join(''):`<div class="card">${empty('هنوز دانش‌آموزی ثبت نشده است.')}</div>`}`;
   rRep();
 }
@@ -1281,15 +1235,11 @@ function rAdvExams(){
 }
 function rRep(){
   const q=($('q').value||'').trim().toLowerCase();
-  const L=S.logs.filter(l=>{
-    if(!q)return true;
-    const sesText=(l.sessions||[]).map(s=>`${s.subj} ${s.chap} ${s.topic} ${s.src||''}`).join(' ');
-    return`${l.name||''} ${l.code||''} ${sesText}`.toLowerCase().includes(q);
-  }).slice().reverse().slice(0,60);
+  const L=S.logs.filter(l=>{if(!q)return true;const sesText=(l.sessions||[]).map(s=>`${s.subj} ${s.chap} ${s.topic} ${s.src||''}`).join(' ');return`${l.name||''} ${l.code||''} ${sesText}`.toLowerCase().includes(q);}).slice().reverse().slice(0,60);
   $('repList').innerHTML=L.map(logHtml).join('')||'<p class="muted">گزارشی پیدا نشد.</p>';
 }
 
-// ---------- سیستم تحلیل، آنالیز، نمودار و خروجی PDF ----------
+// ---------- تحلیل، تفسیر گسترش‌یافته و خروجی PDF ----------
 function rAnl(){
   const ks=Object.values(S.students);
   if(!ks.length){$('p-anl').innerHTML=`<div class="card">${empty('دانش‌آموزی وجود ندارد.')}</div>`;return;}
@@ -1298,14 +1248,10 @@ function rAnl(){
   const ranges=[['1','روزانه (امروز)'],['3','۳ روزه'],['7','۷ روزه'],['14','۲ هفته'],['30','۱ ماهه'],['60','۲ ماهه'],['90','۳ ماهه'],['180','۶ ماهه'],['custom','بازه دستی شمسی']];
   let from=anlState.from,to=anlState.to;
   if(anlState.range!=='custom'){const d=Number(anlState.range);to=today;from=addDaysJKey(today,-(d-1));}
-
   const L=S.logs.filter(l=>l.code===st.code&&l.jday>=from&&l.jday<=to).sort((a,b)=>a.jday.localeCompare(b.jday));
-  const totH=L.reduce((a,l)=>a+Number(l.hours||0),0);
-  const totT=L.reduce((a,l)=>a+Number(l.tests||0),0);
+  const totH=L.reduce((a,l)=>a+Number(l.hours||0),0),totT=L.reduce((a,l)=>a+Number(l.tests||0),0);
   const totC=L.reduce((a,l)=>a+Number(l.correct||0),0),totW=L.reduce((a,l)=>a+Number(l.wrong||0),0),totB=L.reduce((a,l)=>a+Number(l.blank||0),0);
-  const netPct=calcPct(totC,totW,totB);
-  const avgH=L.length?Math.round(totH/L.length*10)/10:0;
-  const avgQ=L.length?Math.round(L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length*10)/10:0;
+  const netPct=calcPct(totC,totW,totB),avgH=L.length?Math.round(totH/L.length*10)/10:0,avgQ=L.length?Math.round(L.reduce((a,l)=>a+Number(l.quality||0),0)/L.length*10)/10:0;
 
   const bySubj={};
   L.forEach(l=>(l.sessions||[]).forEach(s=>{
@@ -1317,70 +1263,61 @@ function rAnl(){
   const insights=[];
   if(L.length>=2){
     const mid=Math.floor(L.length/2);
-    const h1=L.slice(0,mid).reduce((a,l)=>a+l.hours,0)/mid;
-    const h2=L.slice(mid).reduce((a,l)=>a+l.hours,0)/(L.length-mid);
-    const diff=Math.round((h2-h1)*10)/10;
-    if(diff>=0.5)insights.push(['good',`روند پیشرفت ساعت مطالعه: میانگین نیمه دوم بازه (+${fa(diff)} ساعت) نسبت به نیمه اول افزایش داشته است.`]);
-    else if(diff<=-0.5)insights.push(['bad',`هشدار پسرفت ساعت مطالعه: میانگین نیمه دوم بازه (${fa(diff)} ساعت) کاهش یافته است.`]);
-    else insights.push(['',`ثبات ساعت مطالعه: میانگین مطالعه در طول بازه پایدار (${fa(avgH)} ساعت در روز) بوده است.`]);
+    const q1=L.slice(0,mid).reduce((a,l)=>a+Number(l.quality||0),0)/mid;
+    const q2=L.slice(mid).reduce((a,l)=>a+Number(l.quality||0),0)/(L.length-mid);
+    if(q1-q2>=1.2)insights.push(['bad',`افت تمرکز (${fa(q1)} ← ${fa(q2)}): اجرای بازه‌های Retrieval Practice کوتاه (۲۵–۳۰ دقیقه)، قطع اعلان‌ها و ثبت «علت حواس‌پرتی» کنار هر پارت (الهام‌گرفته از Dunlosky & Bjork و Cal Newport).`]);
+    else if(q2-q1>=1.0)insights.push(['good',`رشد تمرکز (${fa(q1)} ← ${fa(q2)}): تثبیت ریتم مطالعه عمیق در نیمه دوم بازه.`]);
   }
-  const tested=subjRows.filter(r=>r.pct!==null);
-  if(tested.length){
-    const best=tested.reduce((a,b)=>b.pct>a.pct?b:a);
-    const worst=tested.reduce((a,b)=>b.pct<a.pct?b:a);
-    insights.push(['good',`نقطه قوت تستی: درس «${best.subj}» با میانگین درصد ${fa(best.pct)}% (${fa(best.tot)} تست).`]);
-    if(worst.subj!==best.subj)insights.push(['warn',`نقطه نیازمند تقویت: درس «${worst.subj}» با میانگین درصد ${fa(worst.pct)}% و ${fa(worst.wr)} تست غلط.`]);
+  const subjErrMap={};
+  L.forEach(l=>(l.sessions||[]).forEach(s=>{
+    const t=Number(s.ok||0)+Number(s.wr||0)+Number(s.bl||0);if(!t)return;
+    if(!subjErrMap[s.subj])subjErrMap[s.subj]={t:0,w:0,reasons:{}};
+    subjErrMap[s.subj].t+=t;subjErrMap[s.subj].w+=Number(s.wr||0);
+    if(s.wreason)subjErrMap[s.subj].reasons[s.wreason]=(subjErrMap[s.subj].reasons[s.wreason]||0)+1;
+  }));
+  Object.entries(subjErrMap).forEach(([sj,v])=>{
+    const wrRate=v.t?v.w/v.t:0;
+    if(v.t>=15&&wrRate>=0.25){
+      const topR=Object.entries(v.reasons).sort((a,b)=>b[1]-a[1])[0]?.[0]||'ترکیبی';
+      insights.push(['warn',`افزایش غلط در «${sj}» (${fa(Math.round(wrRate*100))}% غلط · عامل غالب: ${topR}): ساخت Error Log تفکیک‌شده با برچسب علت و بازآزمایی همان سوالات غلط پس از ۴۸ ساعت (Spacing + Desirable Difficulties).`]);
+    }
+  });
+  let eduOk=0,eduWr=0,eduBl=0,tmOk=0,tmWr=0,tmBl=0;
+  L.forEach(l=>(l.sessions||[]).forEach(s=>{
+    if(s.ttype==='تست زمان‌دار'||s.ttype==='تست سنجشی/آزمون'){tmOk+=s.ok;tmWr+=s.wr;tmBl+=s.bl;}
+    else{eduOk+=s.ok;eduWr+=s.wr;eduBl+=s.bl;}
+  }));
+  const eduPct=calcPct(eduOk,eduWr,eduBl),tmPct=calcPct(tmOk,tmWr,tmBl);
+  if(eduPct!==null&&tmPct!==null&&(eduPct-tmPct)>=15){
+    insights.push(['warn',`شکاف تست آموزشی (${fa(eduPct)}%) با زمان‌دار (${fa(tmPct)}%): اجرای قانون Triage (عبور سریع از سوال بالای ۹۰ ثانیه)، تمرین ست‌های زمان‌دار کوچک و شبیه‌سازی Testing Effect تحت محدودیت زمان.`]);
   }
-  if(totT>0&&(totW/totT)>0.25)insights.push(['bad',`نرخ غلط بالا: ${fa(Math.round(totW/totT*100))}% از تست‌های این بازه غلط بوده‌اند (نیاز به کاهش بی‌دقتی یا مطالعه عمقی‌تر).`]);
-  if(!insights.length)insights.push(['','برای تولید تحلیل مقایسه‌ای، حداقل ۲ گزارش در این بازه ثبت شود.']);
+  const wakes=L.map(l=>parseHMToMins(l.wake)).filter(x=>x!==null);
+  if(wakes.length>=3&&(Math.max(...wakes)-Math.min(...wakes))>=90){
+    insights.push(['bad',`بی‌نظمی خواب (اختلاف بیداری ${fa(Math.round((Math.max(...wakes)-Math.min(...wakes))/60*10)/10)} ساعت): تثبیت ساعت بیداری ثابت، کاهش نور آبی ۶۰ دقیقه قبل خواب و پرهیز از جبران خواب طولانی آخر هفته (Matthew Walker / Sleep Regularity).`]);
+  }
+  const suspCount=L.filter(l=>isSuspiciousLog(l).length>0).length;
+  if(suspCount>0)insights.push(['warn',`${fa(suspCount)} گزارش مشکوک («نیاز به بررسی») در این بازه ثبت شده؛ صحت شمارش تست و ساعت را در کارتابل بررسی کنید.`]);
+  if(!insights.length)insights.push(['good','عملکرد کلی در بازه انتخاب‌شده متعادل است؛ تداوم Interleaving و مرور فاصله‌دار توصیه می‌شود.']);
 
   const dayPts=L.map(l=>({label:jKeyShort(l.jday).join(' '),val:l.hours}));
   const pctPts=L.filter(l=>calcPct(l.correct,l.wrong,l.blank)!==null).map(l=>({label:jKeyShort(l.jday).join(' '),val:calcPct(l.correct,l.wrong,l.blank)}));
-
   $('p-anl').innerHTML=`
-    <div class="card no-print">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <h3 style="margin:0">تنظیمات گزارش و تحلیل</h3>
-        <button class="pri" style="width:auto;margin:0;padding:8px 14px" onclick="window.print()">خروجی PDF / چاپ گزارش</button>
-      </div>
-      <div class="g2">
-        <div><label>انتخاب دانش‌آموز</label><select id="anlStu" onchange="anlState.code=this.value;rAnl()">${ks.map(k=>`<option value="${esc(k.code)}" ${k.code===st.code?'selected':''}>${esc(k.name)} (${esc(k.code)})</option>`).join('')}</select></div>
-        <div><label>بازه زمانی</label><select id="anlRng" onchange="anlState.range=this.value;rAnl()">${ranges.map(([v,t])=>`<option value="${v}" ${anlState.range===v?'selected':''}>${t}</option>`).join('')}</select></div>
-      </div>
+    <div class="card no-print"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">تنظیمات گزارش و تحلیل</h3><button class="pri" style="width:auto;margin:0;padding:8px 14px" onclick="window.print()">خروجی PDF / چاپ گزارش</button></div>
+      <div class="g2"><div><label>انتخاب دانش‌آموز</label><select id="anlStu" onchange="anlState.code=this.value;rAnl()">${ks.map(k=>`<option value="${esc(k.code)}" ${k.code===st.code?'selected':''}>${esc(k.name)} (${esc(k.code)})</option>`).join('')}</select></div><div><label>بازه زمانی</label><select id="anlRng" onchange="anlState.range=this.value;rAnl()">${ranges.map(([v,t])=>`<option value="${v}" ${anlState.range===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
       ${anlState.range==='custom'?`<div class="g2" style="margin-top:8px"><div><label>از تاریخ شمسی</label><div class="jdate" id="anl-from"></div></div><div><label>تا تاریخ شمسی</label><div class="jdate" id="anl-to"></div></div></div><button class="gh sm" style="margin-top:8px" onclick="applyCustomAnl()">اعمال بازه دستی</button>`:''}
     </div>
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <div><h2>گزارش تحلیلی ${esc(st.name)}</h2><span class="muted">${esc(st.grade)} · کد ${esc(st.code)}</span></div>
-        <span class="chip t1">${jKeyToLabel(from)} تا ${jKeyToLabel(to)}</span>
-      </div>
-      <div class="kp" style="margin-top:12px">
-        ${kpi('book','t1','مجموع مطالعه',fa(totH)+' ساعت')}
-        ${kpi('clock','t4','میانگین روزانه',fa(avgH)+' ساعت')}
-        ${kpi('target','t3','مجموع تست',fa(totT))}
-        ${kpi('check','t2','درصد خالص',netPct!==null?fa(netPct)+'%':'—')}
-      </div>
+    <div class="card"><div class="row" style="justify-content:space-between"><div><h2>گزارش تحلیلی ${esc(st.name)}</h2><span class="muted">${esc(st.grade)} · کد ${esc(st.code)}</span></div><span class="chip t1">${jKeyToLabel(from)} تا ${jKeyToLabel(to)}</span></div>
+      <div class="kp" style="margin-top:12px">${kpi('book','t1','مجموع مطالعه',fa(totH)+' ساعت')}${kpi('clock','t4','میانگین روزانه',fa(avgH)+' ساعت')}${kpi('target','t3','مجموع تست',fa(totT))}${kpi('check','t2','درصد خالص',netPct!==null?fa(netPct)+'%':'—')}</div>
       <div class="muted">درست: <b>${fa(totC)}</b> · غلط: <b>${fa(totW)}</b> · نزده: <b>${fa(totB)}</b> · میانگین تمرکز: <b>${fa(avgQ)}/۱۰</b> · تعداد روزهای گزارش‌شده: <b>${fa(L.length)}</b></div>
     </div>
-    <div class="card">
-      <h3>تفسیر و پیشنهادهای خودکار</h3>
-      ${insights.map(([cls,txt])=>`<div class="insight ${cls}">${txt}</div>`).join('')}
-    </div>
-    <div class="g2">
-      <div class="card"><h3>منحنی روند ساعت مطالعه</h3>${renderLineChart(dayPts)}</div>
-      <div class="card"><h3>منحنی روند درصد تست</h3>${renderLineChart(pctPts)}</div>
-    </div>
-    <div class="card">
-      <h3>جدول آماری تفکیک دروس</h3>
-      ${subjRows.length?`<div class="tbl-wrap"><table><thead><tr><th>درس</th><th>ساعت</th><th>کل تست</th><th>درست</th><th>غلط</th><th>نزده</th><th>درصد</th><th>تمرین</th></tr></thead><tbody>
-      ${subjRows.map(r=>`<tr><td><b>${esc(r.subj)}</b></td><td>${fa(r.h)}</td><td>${fa(r.tot)}</td><td>${fa(r.ok)}</td><td>${fa(r.wr)}</td><td>${fa(r.bl)}</td><td><b>${r.pct!==null?fa(r.pct)+'%':'—'}</b></td><td>${fa(r.ex)}</td></tr>`).join('')}
-      </tbody></table></div>`:'<p class="muted">پارت درسی در این بازه ثبت نشده است.</p>'}
-    </div>`;
+    <div class="card"><h3>تفسیر و پیشنهادهای عملی خودکار</h3>${insights.map(([cls,txt])=>`<div class="insight ${cls}">${txt}</div>`).join('')}</div>
+    <div class="g2"><div class="card"><h3>منحنی روند ساعت مطالعه</h3>${renderLineChart(dayPts)}</div><div class="card"><h3>منحنی روند درصد تست</h3>${renderLineChart(pctPts)}</div></div>
+    <div class="card"><h3>جدول آماری تفکیک دروس</h3>${subjRows.length?`<div class="tbl-wrap"><table><thead><tr><th>درس</th><th>ساعت</th><th>کل تست</th><th>درست</th><th>غلط</th><th>نزده</th><th>درصد</th><th>تمرین</th></tr></thead><tbody>${subjRows.map(r=>`<tr><td><b>${esc(r.subj)}</b></td><td>${fa(r.h)}</td><td>${fa(r.tot)}</td><td>${fa(r.ok)}</td><td>${fa(r.wr)}</td><td>${fa(r.bl)}</td><td><b>${r.pct!==null?fa(r.pct)+'%':'—'}</b></td><td>${fa(r.ex)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">پارت درسی در این بازه ثبت نشده است.</p>'}</div>`;
   if(anlState.range==='custom'){renderJPicker('anl-from',anlState.from);renderJPicker('anl-to',anlState.to);}
 }
 function applyCustomAnl(){anlState.from=getJPicker('anl-from');anlState.to=getJPicker('anl-to');rAnl();}
 
-// ---------- اکشن‌ها ----------
+// ---------- اکشن‌ها، ویرایش ۲۴ ساعته و پیش‌نویس ----------
 function start(r,code){me={role:r,code};localStorage.setItem(KEY+'_s',JSON.stringify(me));pane=null;primed=false;render();sync()}
 function logout(){me={};pane=null;localStorage.removeItem(KEY+'_s');render()}
 async function stuLogin(){if(cfg())await sync();const c=$('lc').value.trim().toUpperCase();if(!S.students[c])return toast('این کد پیدا نشد؛ ابتدا حساب بسازید.');start('stu',c)}
@@ -1396,21 +1333,74 @@ async function stuReg(){
 }
 function advLogin(){if($('ap').value.trim()!==ADV)return toast('رمز اشتباه است.');start('adv')}
 function saveCfg(){S.cfg={b:$('cb').value.trim(),k:$('ck').value.trim()};localStorage.setItem(KEY,JSON.stringify(S));sync(true).then(()=>toast('تنظیمات ذخیره شد.'))}
+
+let editingLogId='';
+function editLog(logId){
+  const l=S.logs.find(x=>x.id===logId);if(!l)return;
+  if(me.role==='stu'&&(l.code!==me.code||(Date.now()-l.ts>864e5)))return toast('مهلت ۲۴ ساعته ویرایش این گزارش به پایان رسیده است.');
+  editingLogId=l.id;closeSheet();go('log');renderJPicker('ld-picker',l.jday);
+  $('lwake').value=l.wake||'06:30';$('lstart').value=l.start||'07:30';$('lsleep').value=l.sleep||'23:30';
+  $('lq').value=l.quality||8;$('lqv').textContent=fa(l.quality||8);$('ln').value=l.notes||'';
+  $('sesWrap').innerHTML='';sesCounter=0;
+  if(l.sessions&&l.sessions.length)l.sessions.forEach(s=>addSessionRow({subj:s.subj,chap:s.chap,topic:s.topic,subtopic:s.subtopic,src:s.src,hrs:s.hours,ok:s.ok,wr:s.wr,bl:s.bl,ex:s.ex,wreason:s.wreason}));
+  else addSessionRow();
+  const btn=document.querySelector('#p-log button.pri');if(btn)btn.textContent='ذخیره تغییرات گزارش';
+  toast('حالت ویرایش فعال شد؛ پس از تغییر، ذخیره را بزنید.');
+}
+const DRAFT_KEY='momentum_log_draft_v1';
+function saveDraft(){
+  if(me.role!=='stu'||editingLogId)return;
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({jday:getJPicker('ld-picker'),wake:$('lwake').value,start:$('lstart').value,sleep:$('lsleep').value,quality:$('lq').value,notes:$('ln').value,sessions:readSessions(),at:Date.now()}));}catch{}
+}
+function loadDraft(){
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);if(!raw)return false;
+    const d=JSON.parse(raw);if(!d)return false;
+    if(d.jday)renderJPicker('ld-picker',d.jday);
+    if(d.wake)$('lwake').value=d.wake;if(d.start)$('lstart').value=d.start;if(d.sleep)$('lsleep').value=d.sleep;
+    if(d.quality){$('lq').value=d.quality;$('lqv').textContent=fa(d.quality);}
+    if(typeof d.notes==='string')$('ln').value=d.notes;
+    if(Array.isArray(d.sessions)&&d.sessions.length){
+      $('sesWrap').innerHTML='';sesCounter=0;
+      d.sessions.forEach(s=>addSessionRow({subj:s.subj,chap:s.chap,topic:s.topic,subtopic:s.subtopic,src:s.src,hrs:s.hours||'',ok:s.ok||'',wr:s.wr||'',bl:s.bl||'',ex:s.ex||'',wreason:s.wreason||''}));
+    }
+    return true;
+  }catch{return false}
+}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch{}}
+setInterval(()=>{if(me.role==='stu'&&pane==='log'&&!editingLogId)saveDraft();},4000);
+
 function addLog(){
   const st=S.students[me.code];if(!st)return;
   const sessions=readSessions().filter(s=>s.hours>0||s.tests>0||s.ex>0||s.subtopic||s.src);
-  const totalHours=sessions.reduce((a,s)=>a+s.hours,0);
-  const totalOk=sessions.reduce((a,s)=>a+s.ok,0),totalWr=sessions.reduce((a,s)=>a+s.wr,0),totalBl=sessions.reduce((a,s)=>a+s.bl,0);
-  const totalTests=totalOk+totalWr+totalBl,totalEx=sessions.reduce((a,s)=>a+s.ex,0);
-  const notes=$('ln').value.trim().slice(0,600);
+  const totalHours=sessions.reduce((a,s)=>a+s.hours,0),totalOk=sessions.reduce((a,s)=>a+s.ok,0),totalWr=sessions.reduce((a,s)=>a+s.wr,0),totalBl=sessions.reduce((a,s)=>a+s.bl,0);
+  const totalTests=totalOk+totalWr+totalBl,totalEx=sessions.reduce((a,s)=>a+s.ex,0),notes=$('ln').value.trim().slice(0,600);
   if(!sessions.length&&!notes)return toast('حداقل یک پارت درسی یا یادداشت را پر کنید.');
   const jday=getJPicker('ld-picker');
-  const e={id:uid('l_'),code:st.code,name:st.name,jday,wake:$('lwake').value,start:$('lstart').value,sleep:$('lsleep').value,hours:cl(totalHours,0,24),tests:totalTests,correct:totalOk,wrong:totalWr,blank:totalBl,ex:totalEx,quality:cl($('lq').value,1,10),notes,sessions,ts:Date.now()};
-  S.logs.push(e);
-  S.notifs.push({id:uid('n_'),logId:e.id,code:st.code,name:st.name,msg:`گزارش ${jKeyToLabel(e.jday)} (${fa(e.hours)} ساعت · ${fa(e.tests)} تست) ثبت شد.`,ts:e.ts,read:false});
-  save();$('ln').value='';$('lq').value=8;$('lqv').textContent=fa(8);$('sesWrap').innerHTML='';sesCounter=0;addSessionRow();toast('گزارش ثبت شد ✓');render();go('home');
+  if(editingLogId){
+    const idx=S.logs.findIndex(x=>x.id===editingLogId);
+    if(idx!==-1)S.logs[idx]={...S.logs[idx],jday,wake:$('lwake').value,start:$('lstart').value,sleep:$('lsleep').value,hours:cl(totalHours,0,24),tests:totalTests,correct:totalOk,wrong:totalWr,blank:totalBl,ex:totalEx,quality:cl($('lq').value,1,10),notes,sessions,updatedAt:Date.now()};
+    editingLogId='';const btn=document.querySelector('#p-log button.pri');if(btn)btn.textContent='ثبت گزارش و ارسال به مشاور';toast('تغییرات گزارش ذخیره شد ✓');
+  }else{
+    const e={id:uid('l_'),code:st.code,name:st.name,jday,wake:$('lwake').value,start:$('lstart').value,sleep:$('lsleep').value,hours:cl(totalHours,0,24),tests:totalTests,correct:totalOk,wrong:totalWr,blank:totalBl,ex:totalEx,quality:cl($('lq').value,1,10),notes,sessions,ts:Date.now()};
+    S.logs.push(e);S.notifs.push({id:uid('n_'),logId:e.id,code:st.code,name:st.name,msg:`گزارش ${jKeyToLabel(e.jday)} (${fa(e.hours)} ساعت · ${fa(e.tests)} تست) ثبت شد.`,ts:e.ts,read:false});
+    toast('گزارش ثبت شد ✓');
+  }
+  clearDraft();save();$('ln').value='';$('lq').value=8;$('lqv').textContent=fa(8);$('sesWrap').innerHTML='';sesCounter=0;addSessionRow();render();go('home');
 }
-function cmCard(){const c=S.comments.filter(x=>x.code===me.code).slice(-4).reverse();if(!c.length)return'';const un=c.some(x=>!x.read);return`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="hd" style="margin:0"><span class="ic t2">${ic('msg')}</span><h3 style="margin:0">پیام‌های مشاور</h3></div>${un?'<button class="gh sm" onclick="markCmt()">دیدم</button>':''}</div>${c.map(x=>`<div class="it ${x.read?'':'live'}"><div><b>${esc(x.text)}</b><span class="muted">${fts(x.ts)}</span></div></div>`).join('')}</div>`}
+function replyToComment(cid){
+  const inp=$('rep_'+cid);if(!inp)return;
+  const txt=inp.value.trim().slice(0,400);if(!txt)return toast('پاسخ کوتاه را بنویسید.');
+  const c=S.comments.find(x=>x.id===cid);if(!c)return;
+  c.reply=txt;c.replyTs=Date.now();c.replySeen=false;
+  S.notifs.push({id:uid('n_'),code:me.code,name:(S.students[me.code]||{}).name||me.code,msg:`پاسخ به پیام مشاور: «${txt}»`,ts:Date.now(),read:false});
+  save();toast('پاسخ شما ارسال شد ✓');render();
+}
+function cmCard(){
+  const c=S.comments.filter(x=>x.code===me.code).slice(-4).reverse();if(!c.length)return'';
+  const un=c.some(x=>!x.read);
+  return`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="hd" style="margin:0"><span class="ic t2">${ic('msg')}</span><h3 style="margin:0">پیام‌های مشاور</h3></div>${un?'<button class="gh sm" onclick="markCmt()">دیدم</button>':''}</div>${c.map(x=>`<div class="it ${x.read?'':'live'}" style="flex-direction:column;align-items:stretch"><div><b>${esc(x.text)}</b><span class="muted">${fts(x.ts)}</span></div>${x.reply?`<div class="cm"><span>پاسخ شما: ${esc(x.reply)}</span></div>`:`<div class="row" style="margin-top:6px"><input id="rep_${esc(x.id)}" placeholder="پاسخ کوتاه به مشاور…" style="flex:1;padding:7px 10px;font-size:.82rem"><button class="gh sm" onclick="replyToComment('${esc(x.id)}')">ارسال پاسخ</button></div>`}</div>`).join('')}</div>`;
+}
 function markCmt(){S.comments.forEach(c=>{if(c.code===me.code)c.read=true});save();render()}
 function sheet(h){$('sh').innerHTML=`<div class="sb" onclick="event.stopPropagation()">${h}</div>`;$('sh').classList.remove('hidden')}
 const closeSheet=()=>$('sh').classList.add('hidden');
@@ -1418,10 +1408,11 @@ function cmtSheet(code,lid=''){const s=S.students[code];if(!s)return;sheet(`<div
 function sendCmt(code,lid){const t=$('ct').value.trim().slice(0,600);if(!t)return toast('متن را بنویسید.');S.comments.push({id:uid('c_'),code,logId:lid,text:t,ts:Date.now(),read:false});save();closeSheet();toast('ارسال شد ✓');render()}
 function markRead(id){const n=S.notifs.find(x=>x.id===id);if(n)n.read=true;save();render()}
 function readAll(){S.notifs.forEach(n=>n.read=true);save();render()}
+function markReplySeen(cid){const c=S.comments.find(x=>x.id===cid);if(c)c.replySeen=true;save();render()}
 
 // ---------- بکاپ ----------
 function backupSheet(){
-  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments,exams:S.exams,events:S.events,deletedCodes:S.deletedCodes}))));
+  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify({students:S.students,logs:S.logs,notifs:S.notifs,comments:S.comments,exams:S.exams,events:S.events,deletedCodes:S.deletedCodes,deletedLogIds:S.deletedLogIds,deletedExamIds:S.deletedExamIds,deletedEventIds:S.deletedEventIds,deletedCommentIds:S.deletedCommentIds,deletedNotifIds:S.deletedNotifIds}))));
   sheet(`<div class="hd"><span class="ic t4">${ic('shield')}</span><h3 style="margin:0">کد انتقال و بکاپ</h3></div><label>کد فعلی</label><textarea id="exBox" class="codebox" readonly>${encoded}</textarea><button class="gh sm" style="margin-top:8px" onclick="copyBackup()">کپی کد</button><label>وارد کردن کد دریافتی</label><textarea id="imBox" class="codebox" placeholder="کد را جایگذاری کنید…"></textarea><button class="pri" onclick="importBackup()">ادغام در پلتفرم</button>`);
 }
 function copyBackup(){const b=$('exBox');b.select();if(navigator.clipboard)navigator.clipboard.writeText(b.value).then(()=>toast('کپی شد ✓'),()=>{document.execCommand('copy');toast('کپی شد ✓')});else{document.execCommand('copy');toast('کپی شد ✓')}}
@@ -1440,6 +1431,7 @@ function formatLogText(st,l){
       out+=`\n${fa(i+1)}) ${s.subj} — ${s.chap} (${s.topic})\n`;
       if(s.subtopic)out+=`   ▫️ ریز مبحث: ${s.subtopic}\n`;
       if(s.src)out+=`   ▫️ منبع: ${s.src}\n`;
+      if(s.wreason)out+=`   ▫️ علت اصلی غلط‌ها: ${s.wreason}\n`;
       out+=`   ▫️ نوع مطالعه: ${s.stype} | مدت: ${fa(s.hours)} ساعت\n`;
       if(s.tests>0||s.ex>0)out+=`   ▫️ تست (${s.ttype}): ${fa(s.tests)} [✓${fa(s.ok)} ✗${fa(s.wr)} ○${fa(s.bl)} | ${s.pct!==null?fa(s.pct)+'%':'—'}]${s.ex?' | تمرین: '+fa(s.ex):''}\n`;
     });
@@ -1452,117 +1444,55 @@ function exportLogModal(code,logId){
   const txt=formatLogText(st,l);
   sheet(`<h3>خروجی گزارش ${jKeyToLabel(l.jday)}</h3><textarea id="modalTxt" class="txtbox" readonly>${esc(txt)}</textarea><div class="row" style="margin-top:10px"><button class="pri" style="margin:0;flex:1" onclick="copyTextStr($('modalTxt').value)">کپی متن گزارش</button><button class="gh" style="flex:1" onclick="closeSheet()">بستن</button></div>`);
 }
-function copyTextStr(t){
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('کپی شد ✓'),()=>toast('متن انتخاب نشد'));
-  else toast('کپی شد ✓');
-}
+function copyTextStr(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('کپی شد ✓'),()=>toast('متن انتخاب نشد'));else toast('کپی شد ✓');}
 function populateCardSel(){
   const L=mine().slice().reverse();
   $('cardLogSel').innerHTML=L.length?L.map(l=>`<option value="${esc(l.id)}">${jKeyToLabel(l.jday)} (${fa(l.hours)}h)</option>`).join(''):'<option value="">گزارشی نیست</option>';
 }
 function getSelectedLog(){const id=$('cardLogSel').value;return mine().find(l=>l.id===id)||mine().slice(-1)[0]||null;}
-function renderTextExport(){
-  const st=S.students[me.code],l=getSelectedLog();
-  $('txtExport').value=(st&&l)?formatLogText(st,l):'هنوز گزارشی ثبت نشده است.';
-}
+function renderTextExport(){const st=S.students[me.code],l=getSelectedLog();$('txtExport').value=(st&&l)?formatLogText(st,l):'هنوز گزارشی ثبت نشده است.';}
 function copyTextExport(){copyTextStr($('txtExport').value)}
-
 function drawCard(){document.fonts.ready.then(()=>{
   const st=S.students[me.code],l=getSelectedLog();if(!st)return;
-  const x=$('cv').getContext('2d');
-  x.direction='rtl';
-  // پس‌زمینه بیرونی
-  const bg=x.createLinearGradient(0,0,1080,1760);
-  bg.addColorStop(0,'#e8ecf9');bg.addColorStop(1,'#f3eefc');
-  x.fillStyle=bg;x.fillRect(0,0,1080,1760);
-
-  // کارت سفید اصلی با سایه نرم
-  x.save();
-  x.shadowColor='rgba(40,48,120,0.14)';x.shadowBlur=38;x.shadowOffsetY=14;
-  x.beginPath();x.roundRect(36,36,1008,1688,46);x.fillStyle='#ffffff';x.fill();
-  x.restore();
-
+  const x=$('cv').getContext('2d');x.direction='rtl';
+  const bg=x.createLinearGradient(0,0,1080,1760);bg.addColorStop(0,'#e8ecf9');bg.addColorStop(1,'#f3eefc');x.fillStyle=bg;x.fillRect(0,0,1080,1760);
+  x.save();x.shadowColor='rgba(40,48,120,0.14)';x.shadowBlur=38;x.shadowOffsetY=14;x.beginPath();x.roundRect(36,36,1008,1688,46);x.fillStyle='#ffffff';x.fill();x.restore();
   x.save();x.beginPath();x.roundRect(36,36,1008,1688,46);x.clip();
-  // هدر گرادیانت
-  const hg=x.createLinearGradient(36,36,1044,330);
-  hg.addColorStop(0,'#3b38d6');hg.addColorStop(0.55,'#635bff');hg.addColorStop(1,'#8b5cf6');
-  x.fillStyle=hg;x.fillRect(36,36,1008,294);
-  // اشکال تزئینی هدر
-  x.fillStyle='rgba(255,255,255,0.1)';x.beginPath();x.arc(140,80,160,0,7);x.fill();
-  x.fillStyle='rgba(255,194,71,0.28)';x.beginPath();x.arc(920,310,110,0,7);x.fill();
-  x.restore();
-
+  const hg=x.createLinearGradient(36,36,1044,330);hg.addColorStop(0,'#3b38d6');hg.addColorStop(0.55,'#635bff');hg.addColorStop(1,'#8b5cf6');x.fillStyle=hg;x.fillRect(36,36,1008,294);
+  x.fillStyle='rgba(255,255,255,0.1)';x.beginPath();x.arc(140,80,160,0,7);x.fill();x.fillStyle='rgba(255,194,71,0.28)';x.beginPath();x.arc(920,310,110,0,7);x.fill();x.restore();
   const T=(s,X,Y,sz,w,col,al='right')=>{x.textAlign=al;x.fillStyle=col;x.font=`${w} ${sz}px Vazirmatn,sans-serif`;x.fillText(s,X,Y)};
-  mark(x,892,58,.78,'#fff','#ffd27a');
-  T('MOMENTUM',872,124,34,700,'#fff');
-  T('گزارش کار روزانه',992,162,21,500,'rgba(255,255,255,.8)');
-  T(st.name,992,222,48,800,'#fff');
-  T(`${st.grade}  ·  کد: ${st.code}`,992,272,24,400,'rgba(255,255,255,.9)');
-
-  // بج تاریخ شمسی
-  x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.roundRect(72,228,280,58,29);x.fill();
-  T(l?jKeyToLabel(l.jday):jKeyToLabel(tsToJKey()),212,265,24,700,'#fff','center');
-
-  // پارتیشن ۱: زمان‌بندی
-  x.fillStyle='#f4f6fc';x.beginPath();x.roundRect(68,358,944,96,24);x.fill();
-  x.strokeStyle='#e1e6f4';x.lineWidth=2;x.stroke();
+  mark(x,892,58,.78,'#fff','#ffd27a');T('MOMENTUM',872,124,34,700,'#fff');T('گزارش کار روزانه',992,162,21,500,'rgba(255,255,255,.8)');
+  T(st.name,992,222,48,800,'#fff');T(`${st.grade}  ·  کد: ${st.code}`,992,272,24,400,'rgba(255,255,255,.9)');
+  x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.roundRect(72,228,280,58,29);x.fill();T(l?jKeyToLabel(l.jday):jKeyToLabel(tsToJKey()),212,265,24,700,'#fff','center');
+  x.fillStyle='#f4f6fc';x.beginPath();x.roundRect(68,358,944,96,24);x.fill();x.strokeStyle='#e1e6f4';x.lineWidth=2;x.stroke();
   T(`⏰  بیداری: ${l?.wake||'—'}      |      شروع مطالعه: ${l?.start||'—'}      |      خواب شب: ${l?.sleep||'—'}`,540,415,25,700,'#1d2144','center');
-
-  // پارتیشن ۲: ۴ کارت آمار کلیدی
   const pct=l?calcPct(l.correct,l.wrong,l.blank):null;
-  const stats=[
-    [fa(l?l.hours:0)+' ساعت','مجموع مطالعه','#5b5ef4','#eef0ff'],
-    [fa(l?l.tests:0),'مجموع تست','#0b9c70','#e7f8f2'],
-    [pct!==null?fa(pct)+'%':'—','درصد خالص','#f06a1f','#fff2ea'],
-    [fa(l?l.quality:0)+'/۱۰','کیفیت تمرکز','#1f86e8','#eaf4ff']
-  ];
-  stats.forEach(([v,k,col,bgc],i)=>{
-    const X=68+i*241;
-    x.fillStyle=bgc;x.beginPath();x.roundRect(X,478,221,142,26);x.fill();
-    x.fillStyle=col;x.fillRect(X+34,478,153,7);
-    T(v,X+110,552,36,800,col,'center');
-    T(k,X+110,594,21,600,'#4b5563','center');
+  [[fa(l?l.hours:0)+' ساعت','مجموع مطالعه','#5b5ef4','#eef0ff'],[fa(l?l.tests:0),'مجموع تست','#0b9c70','#e7f8f2'],[pct!==null?fa(pct)+'%':'—','درصد خالص','#f06a1f','#fff2ea'],[fa(l?l.quality:0)+'/۱۰','کیفیت تمرکز','#1f86e8','#eaf4ff']].forEach(([v,k,col,bgc],i)=>{
+    const X=68+i*241;x.fillStyle=bgc;x.beginPath();x.roundRect(X,478,221,142,26);x.fill();x.fillStyle=col;x.fillRect(X+34,478,153,7);T(v,X+110,552,36,800,col,'center');T(k,X+110,594,21,600,'#4b5563','center');
   });
-
-  // نوار تفکیک درست / غلط / نزده / تمرین + نمودار نواری درصد
-  x.fillStyle='#f8f9fd';x.beginPath();x.roundRect(68,642,944,104,22);x.fill();
-  x.strokeStyle='#e6e8f4';x.lineWidth=2;x.stroke();
+  x.fillStyle='#f8f9fd';x.beginPath();x.roundRect(68,642,944,104,22);x.fill();x.strokeStyle='#e6e8f4';x.lineWidth=2;x.stroke();
   const cN=Number(l?.correct||0),wN=Number(l?.wrong||0),bN=Number(l?.blank||0),totN=(cN+wN+bN)||1;
   T(`✓ درست: ${fa(cN)}      ✗ غلط: ${fa(wN)}      ○ نزده: ${fa(bN)}      ✎ تمرین: ${fa(l?.ex||0)}`,540,686,23,700,'#1d2144','center');
-  const barX=104,barY=706,barW=872,barH=18;
-  x.fillStyle='#e5e7eb';x.beginPath();x.roundRect(barX,barY,barW,barH,9);x.fill();
+  const barX=104,barY=706,barW=872,barH=18;x.fillStyle='#e5e7eb';x.beginPath();x.roundRect(barX,barY,barW,barH,9);x.fill();
   const cw=barW*(cN/totN),ww=barW*(wN/totN);
   if(cN>0){x.fillStyle='#12b886';x.beginPath();x.roundRect(barX+barW-cw,barY,cw,barH,9);x.fill();}
   if(wN>0){x.fillStyle='#f03e5f';x.fillRect(barX+barW-cw-ww,barY,ww,barH);}
-
-  // پارتیشن ۳: پارت‌های درسی
   T('پارت‌های درسی و منابع',992,796,28,800,'#1d2144');
   const ses=(l&&l.sessions||[]).slice(0,5);let y=820;
-  if(!ses.length){
-    x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,y,944,96,22);x.fill();
-    T('پارت درسی ثبت نشده است',540,y+56,24,400,'#6b7194','center');y+=118;
-  }else ses.forEach((s,idx)=>{
-    const colors=['#5b5ef4','#0b9c70','#f06a1f','#1f86e8','#8b5cf6'];
-    const sc=colors[idx%colors.length];
-    x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,y,944,122,22);x.fill();
-    x.fillStyle=sc;x.beginPath();x.roundRect(994,y+16,10,90,5);x.fill();
+  if(!ses.length){x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,y,944,96,22);x.fill();T('پارت درسی ثبت نشده است',540,y+56,24,400,'#6b7194','center');y+=118;}
+  else ses.forEach((s,idx)=>{
+    const colors=['#5b5ef4','#0b9c70','#f06a1f','#1f86e8','#8b5cf6'],sc=colors[idx%colors.length];
+    x.fillStyle='#f6f7fd';x.beginPath();x.roundRect(68,y,944,122,22);x.fill();x.fillStyle=sc;x.beginPath();x.roundRect(994,y+16,10,90,5);x.fill();
     T(`${fa(idx+1)}) ${s.subj}  ·  ${s.chap}`,974,y+44,24,800,'#1d2144');
     T(`${s.topic}${s.subtopic?' — '+s.subtopic:''}`.slice(0,66),974,y+76,20,500,'#4b5563');
     T(`${s.stype}${s.src?'  |  منبع: '+s.src:''}  |  ${fa(s.hours)} ساعت  |  تست: ${fa(s.tests)} (${s.pct!==null?fa(s.pct)+'%':'—'})`.slice(0,78),974,y+106,19,600,sc);
     y+=136;
   });
-
-  // پارتیشن ۴: یادداشت و تعهدات
-  const ny=Math.max(y+14,1510);
-  x.fillStyle='#f3f4ff';x.beginPath();x.roundRect(68,ny,944,152,24);x.fill();
-  x.strokeStyle='#d6d9fb';x.lineWidth=2;x.stroke();
+  const ny=Math.max(y+14,1510);x.fillStyle='#f3f4ff';x.beginPath();x.roundRect(68,ny,944,152,24);x.fill();x.strokeStyle='#d6d9fb';x.lineWidth=2;x.stroke();
   T('📝  یادداشت و تعهدات فردا',982,ny+42,24,800,'#4f46e5');
-  const note=(l&&l.notes||'ثبت نشده').slice(0,180);
-  x.font='400 22px Vazirmatn,sans-serif';let ln='',lines=[];
+  const note=(l&&l.notes||'ثبت نشده').slice(0,180);x.font='400 22px Vazirmatn,sans-serif';let ln='',lines=[];
   for(const w of note.split(/\s+/)){const n=ln?ln+' '+w:w;if(x.measureText(n).width>880&&ln){lines.push(ln);ln=w}else ln=n}lines.push(ln);
   lines.slice(0,2).forEach((q,i)=>T(q,982,ny+86+i*38,22,400,'#1d2144'));
-
-  // فوتر
   T('MOMENTUM  ·  پلتفرم پایش و گزارش‌کار',540,1696,19,700,'#9aa0bd','center');
 })}
 function dl(){const a=document.createElement('a');a.download=`momentum-${me.code}-${tsToJKey()}.png`;a.href=$('cv').toDataURL('image/png');a.click()}
@@ -1575,11 +1505,14 @@ function dl(){const a=document.createElement('a');a.download=`momentum-${me.code
   setTh(document.documentElement.dataset.th);
   renderJPicker('ld-picker',tsToJKey());
   addSessionRow();
+  loadDraft();
+  if(hall.running)startHallInterval();
   const tick=()=>{const tm=new Date().toLocaleTimeString('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit'});$('cd').textContent=`${jKeyToLabel(tsToJKey())} · ${tm}`;};
   tick();setInterval(tick,30000);
   badge(cfg()?'wait':'off');
   render();
   if(cfg())sync();
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('./service-worker.js').catch(()=>{});}
 })();
 </script>
 </body>
